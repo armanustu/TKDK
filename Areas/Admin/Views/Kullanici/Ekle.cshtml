@@ -1,0 +1,257 @@
+﻿@model TKDK.Areas.Admin.Models.KullaniciEkleViewModel
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .user-create-page {
+        max-width: 850px;
+        margin: 35px auto;
+        padding: 0 15px;
+    }
+
+    .user-create-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .09);
+        border: 1px solid #e8eee9;
+    }
+
+    .user-create-header {
+        background: linear-gradient(135deg, #173d2b, #286044);
+        color: white;
+        padding: 28px 32px;
+    }
+
+        .user-create-header h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .user-create-header p {
+            margin: 0;
+            color: rgba(255,255,255,.8);
+            font-size: 14px;
+        }
+
+    .user-create-body {
+        padding: 32px;
+    }
+
+    .form-label {
+        color: #244b35;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 48px;
+        border: 1px solid #d9e3dc;
+        border-radius: 9px;
+        padding: 10px 14px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #286044;
+            box-shadow: 0 0 0 .2rem rgba(40, 96, 68, .13);
+        }
+
+    .form-group {
+        margin-bottom: 23px;
+    }
+
+    .form-hint {
+        display: block;
+        color: #77847b;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .role-info {
+        background: #f1f7f3;
+        border-left: 4px solid #286044;
+        padding: 14px 16px;
+        border-radius: 8px;
+        color: #385844;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .btn-create {
+        background: #1d5136;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 24px;
+        font-weight: 600;
+        min-height: 46px;
+    }
+
+        .btn-create:hover {
+            background: #123b26;
+            color: white;
+        }
+
+    .btn-back {
+        background: #eef2ef;
+        color: #294b36;
+        border: 1px solid #dce5df;
+        border-radius: 9px;
+        padding: 12px 22px;
+        font-weight: 600;
+        min-height: 46px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-back:hover {
+            background: #e1eae4;
+            color: #173d2b;
+        }
+
+    @@media (max-width: 576px) {
+        .user-create-page {
+            margin: 20px auto;
+        }
+
+        .user-create-header,
+        .user-create-body {
+            padding: 22px 18px;
+        }
+
+            .user-create-header h2 {
+                font-size: 21px;
+            }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+        }
+
+            .form-actions a,
+            .form-actions button {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="user-create-page">
+
+    <div class="user-create-card">
+
+        <div class="user-create-header">
+            <h2>Yeni Kullanıcı Ekle</h2>
+            <p>TKDK yönetim paneline yeni bir personel hesabı tanımlayın.</p>
+        </div>
+
+        <div class="user-create-body">
+
+            <div asp-validation-summary="All"
+                 class="alert alert-danger"
+                 role="alert"></div>
+
+            <form asp-area="Admin"
+                  asp-controller="Kullanici"
+                  asp-action="Ekle"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label asp-for="KullaniciAdi" class="form-label">
+                        Kullanıcı Adı
+                    </label>
+
+                    <input asp-for="KullaniciAdi"
+                           class="form-control"
+                           placeholder="Kullanıcı adını giriniz"
+                           autocomplete="username" />
+
+                    <span asp-validation-for="KullaniciAdi"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">
+                        E-posta Adresi
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="ornek@tkdk.gov.tr"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Sifre" class="form-label">
+                        Başlangıç Şifresi
+                    </label>
+
+                    <input asp-for="Sifre"
+                           type="password"
+                           class="form-control"
+                           placeholder="En az 8 karakter"
+                           autocomplete="new-password" />
+
+                    <span asp-validation-for="Sifre"
+                          class="text-danger"></span>
+
+                    <small class="form-hint">
+                        Şifre, sistemin Identity parola güvenlik kurallarına uygun olmalıdır.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Rol" class="form-label">
+                        Kullanıcı Rolü
+                    </label>
+
+                    <select asp-for="Rol" class="form-select">
+                        <option value="">Rol seçiniz</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Okuyucu">Okuyucu</option>
+                    </select>
+
+                    <span asp-validation-for="Rol"
+                          class="text-danger"></span>
+
+                    <div class="role-info">
+                        <strong>Editor:</strong> İçerikleri görüntüleyebilir, ekleyebilir ve güncelleyebilir.
+                        <br />
+                        <strong>Okuyucu:</strong> İçerikleri yalnızca görüntüleyebilir.
+                    </div>
+                </div>
+
+                <div class="form-actions d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-create">
+                        Kullanıcı Oluştur
+                    </button>
+
+                    <a asp-area="Admin"
+                       asp-controller="Kullanici"
+                       asp-action="Index"
+                       class="btn-back">
+                        Geri Dön
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,587 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model TKDK.Entity.Entities.Yonetim
+
+@{
+    ViewData["Title"] = "Detay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="detay-container">
+
+    <!-- ÜST BAŞLIK -->
+    <div class="detay-header">
+        <div>
+            <h1>Yönetim Detayı</h1>
+            <p>Yönetim kaydının detaylı bilgileri</p>
+        </div>
+
+        <div class="header-buttons">
+            <a asp-area="Admin"
+               asp-controller="Yonetim"
+               asp-action="Guncelle"
+               asp-route-id="@Model.Id"
+               class="btn btn-update">
+                ✏ Güncelle
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Yonetim"
+               asp-action="Index"
+               class="btn btn-back">
+                ← Listeye Dön
+            </a>
+        </div>
+    </div>
+
+
+    <!-- ANA KART -->
+    <div class="detay-card">
+
+        <!-- SOL TARAF - RESİM -->
+        <div class="detay-image-section">
+
+            @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+            {
+                <img src="@Model.ResimUrl"
+                     alt="@Model.AdSoyad"
+                     class="detay-image" />
+            }
+            else
+            {
+                <div class="no-image">
+                    <span>👤</span>
+                    <p>Resim bulunmuyor</p>
+                </div>
+            }
+
+            <div class="status-box">
+                @if (Model.Aktif)
+                {
+                    <span class="status active">
+                        ● Aktif
+                    </span>
+                }
+                else
+                {
+                    <span class="status passive">
+                        ● Pasif
+                    </span>
+                }
+            </div>
+
+        </div>
+
+
+        <!-- SAĞ TARAF - BİLGİLER -->
+        <div class="detay-content">
+
+            <div class="person-title">
+                <span class="small-title">Görev / Pozisyon</span>
+
+                <h2>
+                    @Model.Baslik
+                </h2>
+            </div>
+
+
+            <div class="info-grid">
+
+                <!-- AD SOYAD -->
+                <div class="info-box">
+                    <div class="info-icon">
+                        👤
+                    </div>
+
+                    <div>
+                        <span>Ad Soyad</span>
+                        <strong>
+                            @Model.AdSoyad
+                        </strong>
+                    </div>
+                </div>
+
+
+                <!-- ÜNVAN -->
+                <div class="info-box">
+                    <div class="info-icon">
+                        💼
+                    </div>
+
+                    <div>
+                        <span>Ünvan</span>
+                        <strong>
+                            @Model.Unvan
+                        </strong>
+                    </div>
+                </div>
+
+
+                <!-- ID -->
+                <div class="info-box">
+                    <div class="info-icon">
+                        #️⃣
+                    </div>
+
+                    <div>
+                        <span>Kayıt ID</span>
+                        <strong>
+                            @Model.Id
+                        </strong>
+                    </div>
+                </div>
+
+
+                <!-- DURUM -->
+                <div class="info-box">
+                    <div class="info-icon">
+                        ●
+                    </div>
+
+                    <div>
+                        <span>Durum</span>
+
+                        @if (Model.Aktif)
+                        {
+                            <strong class="text-active">
+                                Aktif
+                            </strong>
+                        }
+                        else
+                        {
+                            <strong class="text-passive">
+                                Pasif
+                            </strong>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- AÇIKLAMA -->
+            @if (!string.IsNullOrWhiteSpace(Model.Aciklama))
+            {
+                <div class="text-section">
+
+                    <div class="section-title">
+                        <span>📄</span>
+                        Açıklama
+                    </div>
+
+                    <div class="section-content">
+                        @Html.Raw(Model.Aciklama)
+                    </div>
+
+                </div>
+            }
+
+
+            <!-- İKİNCİ AÇIKLAMA -->
+            @if (!string.IsNullOrWhiteSpace(Model.Aciklama2))
+            {
+                <div class="text-section">
+
+                    <div class="section-title">
+                        <span>📝</span>
+                        Ek Açıklama
+                    </div>
+
+                    <div class="section-content">
+                        @Html.Raw(Model.Aciklama2)
+                    </div>
+
+                </div>
+            }
+
+
+            <!-- GÖREV YETKİ SORUMLULUKLAR -->
+            @if (!string.IsNullOrWhiteSpace(Model.GorevYetkiSorumluluklar))
+            {
+                <div class="text-section">
+
+                    <div class="section-title">
+                        <span>📋</span>
+                        Görev, Yetki ve Sorumluluklar
+                    </div>
+
+                    <div class="section-content gorevler">
+                        @Html.Raw(Model.GorevYetkiSorumluluklar)
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- ALT BUTONLAR -->
+    <div class="bottom-actions">
+
+        <a asp-area="Admin"
+           asp-controller="Yonetim"
+           asp-action="Guncelle"
+           asp-route-id="@Model.Id"
+           class="btn btn-update">
+            ✏ Kaydı Güncelle
+        </a>
+
+        <a asp-area="Admin"
+           asp-controller="Yonetim"
+           asp-action="Index"
+           class="btn btn-back">
+            ← Listeye Dön
+        </a>
+
+    </div>
+
+</div>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .detay-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+
+    /* HEADER */
+
+    .detay-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .detay-header h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .detay-header p {
+        margin: 6px 0 0;
+        color: #777;
+        font-size: 14px;
+    }
+
+
+    /* BUTTONS */
+
+    .header-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .btn-update {
+        background: #6d9224;
+        color: white;
+    }
+
+    .btn-update:hover {
+        background: #58791b;
+        color: white;
+    }
+
+    .btn-back {
+        background: #eeeeee;
+        color: #444;
+    }
+
+    .btn-back:hover {
+        background: #dddddd;
+        color: #222;
+    }
+
+
+    /* ANA KART */
+
+    .detay-card {
+        display: flex;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+
+    /* RESİM */
+
+    .detay-image-section {
+        width: 280px;
+        min-width: 280px;
+        background: #f7f7f7;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-right: 1px solid #ddd;
+    }
+
+    .detay-image {
+        width: 190px;
+        height: 235px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .no-image {
+        width: 190px;
+        height: 235px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #eaeaea;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        color: #888;
+    }
+
+    .no-image span {
+        font-size: 55px;
+        margin-bottom: 10px;
+    }
+
+    .no-image p {
+        margin: 0;
+        font-size: 13px;
+    }
+
+
+    /* STATUS */
+
+    .status-box {
+        margin-top: 20px;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 7px 18px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .status.active {
+        background: #e8f5df;
+        color: #5f861d;
+    }
+
+    .status.passive {
+        background: #f5e5e5;
+        color: #a33b3b;
+    }
+
+
+    /* CONTENT */
+
+    .detay-content {
+        flex: 1;
+        padding: 35px;
+    }
+
+    .person-title {
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .small-title {
+        display: block;
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+    }
+
+    .person-title h2 {
+        margin: 0;
+        font-size: 25px;
+        color: #333;
+        font-weight: 500;
+    }
+
+
+    /* INFO GRID */
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .info-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        background: #f8f8f8;
+        border: 1px solid #e4e4e4;
+        border-radius: 6px;
+    }
+
+    .info-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf4e3;
+        border-radius: 6px;
+        font-size: 18px;
+    }
+
+    .info-box span {
+        display: block;
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 4px;
+    }
+
+    .info-box strong {
+        display: block;
+        color: #333;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .text-active {
+        color: #64901f !important;
+    }
+
+    .text-passive {
+        color: #a33b3b !important;
+    }
+
+
+    /* TEXT SECTIONS */
+
+    .text-section {
+        margin-top: 20px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .section-title {
+        padding: 13px 16px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #ddd;
+        color: #444;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .section-title span {
+        margin-right: 8px;
+    }
+
+    .section-content {
+        padding: 18px;
+        color: #555;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .gorevler {
+        background: #fff;
+    }
+
+
+    /* ALT BUTONLAR */
+
+    .bottom-actions {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 800px) {
+
+        .detay-container {
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+        .detay-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .header-buttons {
+            width: 100%;
+        }
+
+        .header-buttons .btn {
+            flex: 1;
+        }
+
+        .detay-card {
+            flex-direction: column;
+        }
+
+        .detay-image-section {
+            width: 100%;
+            min-width: 100%;
+            border-right: none;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detay-content {
+            padding: 22px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .person-title h2 {
+            font-size: 21px;
+        }
+
+        .bottom-actions {
+            justify-content: stretch;
+        }
+
+        .bottom-actions .btn {
+            flex: 1;
+        }
+    }
+
+</style>

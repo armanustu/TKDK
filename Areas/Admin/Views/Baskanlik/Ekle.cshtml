@@ -1,0 +1,292 @@
+﻿@model TKDK.Entity.Entities.Baskanlik
+
+<style>
+    .page-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+        .page-container h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+        }
+
+    textarea.form-control {
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .image-info {
+        margin-top: 7px;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+    .button-area {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .btn-custom {
+        min-width: 120px;
+        height: 42px;
+        padding: 0 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        box-sizing: border-box;
+    }
+
+    .btn-save {
+        background: #007bff;
+        color: white;
+    }
+
+        .btn-save:hover {
+            background: #0069d9;
+            color: white;
+        }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+    }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+
+        .page-container {
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+
+        .button-area {
+            flex-direction: column;
+        }
+
+        .btn-custom {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="page-container">
+
+    <h2>Başkanlık Ekle</h2>
+
+    <div class="form-card">
+
+        <form asp-area="Admin"
+              asp-controller="Baskanlik"
+              asp-action="Ekle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+
+            <!-- Başlık -->
+            <div class="form-group">
+
+                <label asp-for="Baslik">
+                    Başlık
+                </label>
+
+                <input asp-for="Baslik"
+                       class="form-control"
+                       value="Başkanlık" />
+
+            </div>
+
+
+            <!-- Ad Soyad -->
+            <div class="form-group">
+
+                <label asp-for="AdSoyad">
+                    Ad Soyad
+                </label>
+
+                <input asp-for="AdSoyad"
+                       class="form-control"
+                       placeholder="Başkanın adını ve soyadını giriniz" />
+
+            </div>
+
+
+            <!-- Unvan -->
+            <div class="form-group">
+
+                <label asp-for="Unvan">
+                    Unvan
+                </label>
+
+                <input asp-for="Unvan"
+                       class="form-control"
+                       placeholder="Örneğin: Başkan" />
+
+            </div>
+
+
+            <!-- Açıklama -->
+            <div class="form-group">
+
+                <label asp-for="Aciklama">
+                    Açıklama
+                </label>
+
+                <textarea asp-for="Aciklama"
+                          class="form-control"
+                          rows="8"
+                          placeholder="Başkan hakkında açıklama giriniz..."></textarea>
+
+            </div>
+
+
+            <!-- Açıklama 2 -->
+            <div class="form-group">
+
+                <label asp-for="Aciklama2">
+                    Açıklama 2
+                </label>
+
+                <textarea asp-for="Aciklama2"
+                          class="form-control"
+                          rows="6"
+                          placeholder="İkinci açıklama alanını giriniz..."></textarea>
+
+            </div>
+
+
+            <!-- Resim -->
+            <div class="form-group">
+
+                <label>
+                    Başkan Fotoğrafı
+                </label>
+
+                <input type="file"
+                       name="resim"
+                       class="form-control"
+                       accept="image/*" />
+
+                <div class="image-info">
+                    Resim seçtiğinizde wwwroot/resimler klasörüne kaydedilir.
+                </div>
+
+            </div>
+
+
+            <!-- Görev Yetki Sorumluluk -->
+            <div class="form-group">
+
+                <label asp-for="GorevYetkiSorumluluklar">
+                    Görev, Yetki ve Sorumluluklar
+                </label>
+
+                <textarea asp-for="GorevYetkiSorumluluklar"
+                          class="form-control"
+                          rows="10"
+                          placeholder="Görev, yetki ve sorumlulukları giriniz..."></textarea>
+
+            </div>
+
+
+            <!-- Aktif -->
+            <div class="form-group">
+
+                <label class="checkbox-group">
+
+                    <input asp-for="Aktif" />
+
+                    <span>Aktif</span>
+
+                </label>
+
+            </div>
+
+
+            <!-- Butonlar -->
+            <div class="button-area">
+
+                <button type="submit"
+                        class="btn-custom btn-save">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn-custom btn-cancel">
+                    İptal
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

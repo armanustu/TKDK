@@ -1,0 +1,102 @@
+﻿@model TKDK.Entity.Entities.CagriIlani
+
+@{
+    ViewData["Title"] = "Çağrı İlanı Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .detail-container {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 25px;
+        font-family: Arial,Helvetica,sans-serif;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px #0000000d;
+    }
+
+        .detail-container h1 {
+            color: #174d35;
+            font-size: 26px;
+            margin-top: 0;
+        }
+
+    .detail-row {
+        padding: 14px 0;
+        border-bottom: 1px solid #e8ece9;
+        overflow-wrap: anywhere;
+    }
+
+        .detail-row strong {
+            display: inline-block;
+            min-width: 145px;
+            color: #344054;
+        }
+
+    .btn {
+        display: inline-block;
+        margin: 18px 6px 0 0;
+        padding: 10px 17px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        background: #d99717;
+    }
+
+    .btn-back {
+        background: #667085;
+    }
+
+    .status-active {
+        color: #187344;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #c73535;
+        font-weight: bold;
+    }
+</style>
+
+<div class="detail-container">
+    <h1>Çağrı İlanı Detayı</h1>
+
+    <div class="detail-row"><strong>ID:</strong> @Model.Id</div>
+    <div class="detail-row"><strong>Başlık:</strong> @Model.Baslik</div>
+    <div class="detail-row"><strong>Yayın Tarihi:</strong> @Model.YayinTarihi.ToString("dd.MM.yyyy")</div>
+    <div class="detail-row"><strong>Sıra:</strong> @Model.Sira</div>
+    <div class="detail-row">
+        <strong>Durum:</strong>
+        @if (Model.Aktif)
+        {
+            <span class="status-active">Aktif</span>
+        }
+        else
+        {
+            <span class="status-passive">Pasif</span>
+        }
+    </div>
+    <div class="detail-row">
+        <strong>PDF Dosyası:</strong>
+        @if (!string.IsNullOrWhiteSpace(Model.DosyaUrl))
+        {
+            <a href="@Model.DosyaUrl" target="_blank"
+               rel="noopener noreferrer">PDF'yi görüntüle</a>
+        }
+        else
+        {
+            <span>Dosya eklenmemiş.</span>
+        }
+    </div>
+
+    <a asp-area="Admin" asp-controller="CagriIlanlari"
+       asp-action="Guncelle" asp-route-id="@Model.Id"
+       class="btn btn-edit">Güncelle</a>
+
+    <a asp-area="Admin" asp-controller="CagriIlanlari"
+       asp-action="Index" class="btn btn-back">Listeye Dön</a>
+</div>

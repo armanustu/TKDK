@@ -1,0 +1,295 @@
+﻿@model TKDK.Entity.Entities.IrtibatOfisi
+
+@{
+    ViewData["Title"] = "İrtibat Ofisi Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ild-page, .ild-page * {
+        box-sizing: border-box;
+    }
+
+    .ild-page {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263445;
+        background: #f3f6fa;
+    }
+
+    .ild-card {
+        width: 100%;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid #e3e9f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 15px rgba(20,45,75,.08);
+    }
+
+    .ild-header {
+        width: 100%;
+        background: #1e3a5f;
+        color: #fff;
+        padding: 25px 30px;
+    }
+
+        .ild-header h1 {
+            margin: 0 0 8px;
+            color: #fff;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .ild-header p {
+            margin: 0;
+            color: #dce6f2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+    .ild-form {
+        padding: 25px 30px 30px;
+        background: #fff;
+    }
+
+    .ild-validation-summary {
+        color: #b42318;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    .ild-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    .ild-form-group {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .ild-form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .ild-form-group label {
+            color: #263f5c;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+    .ild-input {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 13px;
+        border: 1px solid #ccd6e2;
+        border-radius: 6px;
+        background: #fff;
+        color: #263445;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .ild-input:focus {
+            border-color: #3978b8;
+            box-shadow: 0 0 0 3px rgba(57,120,184,.12);
+        }
+
+    textarea.ild-input {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .ild-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        cursor: pointer;
+    }
+
+        .ild-check input {
+            width: 18px;
+            height: 18px;
+            accent-color: #245b96;
+        }
+
+    .ild-validation {
+        color: #b42318;
+        font-size: 12px;
+    }
+
+    .ild-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .ild-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: filter .2s ease;
+    }
+
+        .ild-btn:hover {
+            filter: brightness(.94);
+        }
+
+    .ild-edit {
+        background: #fff0cc;
+        color: #805500;
+    }
+
+    .ild-secondary {
+        background: #e8edf3;
+        color: #34465b;
+    }
+
+    @@media (max-width: 768px) {
+        .ild-page {
+            padding: 15px;
+        }
+
+        .ild-header {
+            padding: 20px 17px;
+        }
+
+            .ild-header h1 {
+                font-size: 21px;
+            }
+
+        .ild-form {
+            padding: 20px 17px;
+        }
+
+        .ild-form-grid {
+            grid-template-columns: 1fr;
+            gap: 17px;
+        }
+
+        .ild-form-group.full {
+            grid-column: auto;
+        }
+
+        .ild-form-actions {
+            flex-direction: column;
+        }
+
+            .ild-form-actions .ild-btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="ild-page">
+    <div class="ild-card">
+
+        <div class="ild-header">
+            <h1>İrtibat Ofisi Güncelle</h1>
+            <p>Mevcut irtibat ofisi bilgilerini düzenleyiniz.</p>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Iletisim"
+              asp-action="IrtibatOfisiGuncelle"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="ild-form">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="ild-validation-summary"></div>
+
+            <div class="ild-form-grid">
+
+                <div class="ild-form-group">
+                    <label asp-for="Sehir">Şehir</label>
+                    <input asp-for="Sehir" class="ild-input" required />
+                    <span asp-validation-for="Sehir" class="ild-validation"></span>
+                </div>
+
+                <div class="ild-form-group">
+                    <label asp-for="Telefon">Telefon</label>
+                    <input asp-for="Telefon" class="ild-input" />
+                    <span asp-validation-for="Telefon" class="ild-validation"></span>
+                </div>
+
+                <div class="ild-form-group">
+                    <label asp-for="Faks">Faks</label>
+                    <input asp-for="Faks" class="ild-input" />
+                    <span asp-validation-for="Faks" class="ild-validation"></span>
+                </div>
+
+                <div class="ild-form-group">
+                    <label asp-for="WebSitesi">Web Sitesi</label>
+                    <input asp-for="WebSitesi" class="ild-input" />
+                    <span asp-validation-for="WebSitesi" class="ild-validation"></span>
+                </div>
+
+                <div class="ild-form-group">
+                    <label asp-for="Sira">Sıra</label>
+                    <input asp-for="Sira" type="number" min="0" class="ild-input" />
+                    <span asp-validation-for="Sira" class="ild-validation"></span>
+                </div>
+
+                <div class="ild-form-group">
+                    <label class="ild-check">
+                        <input asp-for="Aktif" />
+                        Aktif
+                    </label>
+                </div>
+
+                <div class="ild-form-group full">
+                    <label asp-for="Adres">Adres</label>
+                    <textarea asp-for="Adres"
+                              class="ild-input"
+                              rows="4"></textarea>
+                    <span asp-validation-for="Adres" class="ild-validation"></span>
+                </div>
+
+            </div>
+
+            <div class="ild-form-actions">
+                <button type="submit" class="ild-btn ild-edit">
+                    Değişiklikleri Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Iletisim"
+                   asp-action="IrtibatOfisleri"
+                   class="ild-btn ild-secondary">
+                    Vazgeç
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

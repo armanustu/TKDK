@@ -1,0 +1,142 @@
+﻿
+@model TKDK.Entity.Entities.Protokol
+
+@{
+    ViewData["Title"] = "Protokol Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000d;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #bd3030;
+        }
+
+        .warning {
+            padding: 15px;
+            background: #fff0f0;
+            border: 1px solid #f0caca;
+            border-radius: 5px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .detail {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            overflow-wrap: anywhere;
+        }
+
+            .detail strong {
+                display: inline-block;
+                min-width: 130px;
+            }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete {
+            background: #c9302c;
+        }
+
+        .back {
+            background: #687580;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @@media(max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .detail strong {
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+
+<body>
+    <div class="container">
+        <h2>Protokol Kaydını Sil</h2>
+
+        <div class="warning">
+            <strong>Dikkat!</strong> Aşağıdaki banka kaydını silmek istediğinizden emin misiniz?
+            Bu işlem geri alınamayabilir.
+        </div>
+
+        <div class="detail">
+            <strong>Banka Adı:</strong> @Model.BankaAdi
+        </div>
+
+        <div class="detail">
+            <strong>Açıklama:</strong>
+            @(string.IsNullOrWhiteSpace(Model.Aciklama) ? "Açıklama bulunmuyor." : Model.Aciklama)
+        </div>
+
+        <div class="detail">
+            <strong>Web Adresi:</strong>
+            @(string.IsNullOrWhiteSpace(Model.WebAdresi) ? "Belirtilmemiş" : Model.WebAdresi)
+        </div>
+
+        <div class="actions">
+            <form asp-area="Admin"
+                  asp-controller="Destekler"
+                  asp-action="ProtokolSil"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Bu banka kaydını silmek istediğinize emin misiniz?');">
+
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn delete">Evet, Sil</button>
+            </form>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="ProtokolIndex"
+               class="btn back">Vazgeç</a>
+        </div>
+    </div>
+</body>
+

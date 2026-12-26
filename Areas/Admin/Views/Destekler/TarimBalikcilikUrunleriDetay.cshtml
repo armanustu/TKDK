@@ -1,0 +1,174 @@
+﻿
+@model TKDK.Entity.Entities.TarimBalikcilikUrunu
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Sektör Detayı";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sektör Detayı</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            background: #f3f6fa;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263445;
+        }
+
+        .detail-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px #0000000d;
+        }
+
+        h1 {
+            color: #174a78;
+            margin-top: 0;
+        }
+
+        .sector-image {
+            display: block;
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin: 20px 0;
+        }
+
+        .info-row {
+            padding: 14px 0;
+            border-bottom: 1px solid #e7edf3;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .label {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .edit {
+            background: #d99a19;
+        }
+
+        .delete {
+            background: #c62828;
+        }
+
+        .back {
+            background: #64748b;
+        }
+
+        @@media(max-width: 550px) {
+            .detail-card {
+                padding: 20px;
+            }
+
+            .btn {
+                text-align: center;
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-card">
+
+        <h1>Sektör Detayı</h1>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+        {
+            <img class="sector-image"
+                 src="@Url.Content(Model.ResimUrl)"
+                 alt="@Model.Baslik" />
+        }
+
+        <div class="info-row">
+            <span class="label">Kayıt numarası</span>
+            <span class="value">@Model.Id</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Sektör başlığı</span>
+            <span class="value">@Model.Baslik</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Açıklama</span>
+            <span class="value">@Model.Aciklama</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Resim yolu</span>
+            <span class="value">@Model.ResimUrl</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Gösterim sırası</span>
+            <span class="value">@Model.Sira</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Durum</span>
+            <span class="value">@(Model.Aktif ? "Aktif" : "Pasif")</span>
+        </div>
+
+        <div class="actions">
+            <a asp-area="Admin"
+               asp-controller="TarimBalikcilikUrunleri"
+               asp-action="Guncelle"
+               asp-route-id="@Model.Id"
+               class="btn edit">Güncelle</a>
+
+            <a asp-area="Admin"
+               asp-controller="TarimBalikcilikUrunleri"
+               asp-action="Sil"
+               asp-route-id="@Model.Id"
+               class="btn delete">Sil</a>
+
+            <a asp-area="Admin"
+               asp-controller="TarimBalikcilikUrunleri"
+               asp-action="Index"
+               class="btn back">Listeye Dön</a>
+        </div>
+    </div>
+</body>
+</html>
+```

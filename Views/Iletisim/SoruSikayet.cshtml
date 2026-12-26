@@ -1,0 +1,256 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Soru ve Şikayet Girişi</title>
+
+    <link rel="stylesheet"
+          href="~/css/sorusikayet.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="soru-sikayet-page">
+
+        <div class="soru-sikayet-baslik">
+            Soru ve Şikayet Girişi
+        </div>
+
+
+        <form>
+
+            <!-- KİŞİ TANIMLAMA BİLGİLERİ -->
+            <section class="form-panel">
+
+                <div class="panel-title">
+                    Kişi Tanımlama Bilgileri
+                </div>
+
+                <div class="kisi-tipi">
+
+                    <label>
+                        <input type="radio"
+                               name="kisiTipi"
+                               value="gercek"
+                               checked />
+
+                        Gerçek Kişi
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="kisiTipi"
+                               value="tuzel" />
+
+                        Tüzel Kişi
+                    </label>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>TC Kimlik No</label>
+                        <input type="text" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Ad</label>
+                        <input type="text" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Soyad</label>
+                        <input type="text" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Doğum Tarihi</label>
+                        <input type="date" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Tel</label>
+                        <input type="text" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>E-Posta</label>
+                        <input type="email" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>İl</label>
+
+                        <select>
+                            <option>Seçiniz...</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>İlçe</label>
+
+                        <select>
+                            <option>Seçiniz...</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>Adres</label>
+
+                        <textarea rows="3"></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SORU VE ŞİKAYET BİLGİLERİ -->
+            <section class="form-panel">
+
+                <div class="panel-title">
+                    Soru ve Şikayet Bilgileri
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Başvuru Türü</label>
+
+                        <select>
+
+                            <option>Seçiniz...</option>
+
+                            <option>Soru</option>
+
+                            <option>Şikayet</option>
+
+                            <option>Öneri</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>Dosya Ekle</label>
+
+                        <input type="file"
+                               class="file-input" />
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>Mesaj</label>
+
+                        <textarea rows="5"></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ONAY KODU -->
+            <div class="guvenlik-alani">
+
+                <div class="captcha-placeholder">
+                    CAPTCHA
+                </div>
+
+
+                <button type="button"
+                        class="yenile-btn">
+
+                    Yenile
+
+                </button>
+
+
+                <label class="captcha-label">
+                    Resimdeki Kod:
+                </label>
+
+
+                <input type="text"
+                       class="captcha-input" />
+
+
+                <p class="captcha-aciklama">
+
+                    Onay kodu Gönder butonuna bastığınızda
+                    belirlediğiniz e-posta adresinize gönderilecektir.
+
+                    <br />
+
+                    Bilgilerinizi üç hatalı durumda soru ve
+                    şikayetiniz işleme alınmayacaktır.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- BUTONLAR -->
+            <div class="form-buttons">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="ana-sayfa-btn">
+
+                    Ana Sayfa'ya Dön
+
+                </a>
+
+
+                <button type="submit"
+                        class="onay-btn">
+
+                    Onay Kodu Gönder
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

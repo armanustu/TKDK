@@ -1,0 +1,208 @@
+﻿@model List<TKDK.Entity.Entities.CagriIlani>
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Başvuru Çağrı İlanları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cagri-page {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333;
+        padding-bottom: 60px;
+    }
+
+    .cagri-hero {
+        height: 165px;
+        background: linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .25)), url('/tkdk_work/assets/hero.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+    }
+
+        .cagri-hero h1 {
+            margin: -7px 15px 0;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+    .cagri-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 25px auto 0;
+        padding: 0 15px;
+    }
+
+    .cagri-breadcrumb {
+        font-size: 11px;
+        color: #777;
+        margin-bottom: 24px;
+    }
+
+        .cagri-breadcrumb a {
+            color: #6b8f35;
+            text-decoration: none;
+        }
+
+    .cagri-description {
+        font-size: 11px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+    }
+
+    .cagri-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .cagri-card {
+        min-height: 90px;
+        padding: 14px 15px;
+        background: #f5f5f5;
+        border: 1px solid #d9d9d9;
+        border-radius: 3px;
+        transition: background .2s ease;
+    }
+
+        .cagri-card:hover {
+            background: #efefef;
+        }
+
+    .cagri-download-icon {
+        display: block;
+        color: #709a2b;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .cagri-card h2 {
+        font-size: 14px;
+        font-weight: 400;
+        margin: 0 0 7px;
+        color: #252525;
+    }
+
+    .cagri-download {
+        display: inline-block;
+        font-size: 11px;
+        color: #719b2e;
+        text-decoration: none;
+    }
+
+        .cagri-download:hover {
+            text-decoration: underline;
+            color: #4e7520;
+        }
+
+    .cagri-empty {
+        padding: 20px;
+        background: #f5f5f5;
+        border: 1px solid #d9d9d9;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 768px) {
+        .cagri-hero {
+            height: 130px;
+        }
+
+            .cagri-hero h1 {
+                font-size: 27px;
+                margin-top: 10px;
+            }
+
+        .cagri-container {
+            margin-top: 20px;
+        }
+
+        .cagri-card {
+            padding: 13px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .cagri-hero h1 {
+            font-size: 23px;
+        }
+
+        .cagri-description {
+            font-size: 12px;
+        }
+
+        .cagri-card h2 {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="cagri-page">
+
+    <section class="cagri-hero">
+        <h1>Başvuru Çağrı İlanları</h1>
+    </section>
+
+    <div class="cagri-container">
+
+        <nav class="cagri-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Anasayfa</a>
+            &nbsp;›&nbsp;
+            <span>Proje İşlemleri</span>
+            &nbsp;›&nbsp;
+            <span>Başvuru Çağrı İlanları</span>
+        </nav>
+
+        <p class="cagri-description">
+            Tarım ve Kırsal Kalkınmayı Destekleme Kurumu’nun Avrupa Birliği ve
+            Türkiye Cumhuriyeti tarafından ortaklaşa finanse edilen Kırsal
+            Kalkınma (IPARD) Programına ilişkin yayımlamış olduğu BAŞVURU
+            ÇAĞRI İLANLARI
+        </p>
+
+        <div class="cagri-list">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var ilan in Model)
+                {
+                    <div class="cagri-card">
+
+                        <span class="cagri-download-icon"
+                              aria-hidden="true">♟</span>
+
+                        <h2>@ilan.Baslik</h2>
+
+                        @if (!string.IsNullOrWhiteSpace(ilan.DosyaUrl))
+                        {
+                            <a class="cagri-download"
+                               href="@ilan.DosyaUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                İndir ›
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="cagri-download">
+                                Dosya henüz eklenmedi.
+                            </span>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="cagri-empty">
+                    Henüz yayımlanmış başvuru çağrı ilanı bulunmuyor.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

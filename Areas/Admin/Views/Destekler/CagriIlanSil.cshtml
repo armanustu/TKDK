@@ -1,0 +1,238 @@
+﻿@model TKDK.Entity.Entities.CagriIlani
+
+@{
+    ViewData["Title"] = "Başvuru Çağrı İlanını Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .delete-container {
+        max-width: 750px;
+        margin: 45px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .delete-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px #00000012;
+        border: 1px solid #e5e7eb;
+    }
+
+    .delete-header {
+        background: #c73535;
+        color: #fff;
+        padding: 22px 25px;
+    }
+
+        .delete-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+    .delete-body {
+        padding: 25px;
+    }
+
+    .warning-box {
+        background: #fff3f3;
+        border: 1px solid #f2c5c5;
+        border-radius: 7px;
+        color: #a12626;
+        padding: 14px 16px;
+        margin-bottom: 22px;
+        line-height: 1.6;
+    }
+
+    .detail-row {
+        display: flex;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+        overflow-wrap: anywhere;
+    }
+
+        .detail-row strong {
+            flex: 0 0 145px;
+            color: #344054;
+        }
+
+    .status-active {
+        color: #187344;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #c73535;
+        font-weight: bold;
+    }
+
+    .pdf-link {
+        color: #2878a8;
+        text-decoration: none;
+    }
+
+        .pdf-link:hover {
+            text-decoration: underline;
+        }
+
+    .delete-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-delete,
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 125px;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-delete {
+        background: #c73535;
+        color: #fff;
+    }
+
+        .btn-delete:hover {
+            background: #a92323;
+        }
+
+    .btn-cancel {
+        background: #667085;
+        color: #fff;
+    }
+
+        .btn-cancel:hover {
+            background: #475467;
+            color: #fff;
+        }
+
+    @@media (max-width: 480px) {
+        .delete-container {
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .delete-header h1 {
+            font-size: 21px;
+        }
+
+        .delete-body {
+            padding: 18px;
+        }
+
+        .detail-row {
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .delete-actions {
+            flex-direction: column;
+        }
+
+        .btn-delete,
+        .btn-cancel {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="delete-container">
+    <div class="delete-card">
+
+        <div class="delete-header">
+            <h1>Başvuru Çağrı İlanını Sil</h1>
+        </div>
+
+        <div class="delete-body">
+
+            <div class="warning-box">
+                <strong>Uyarı!</strong>
+                Bu çağrı ilanını silmek istediğinizden emin misiniz?
+                Bu işlem geri alınamaz.
+            </div>
+
+            <div class="detail-row">
+                <strong>İlan ID:</strong>
+                <span>@Model.Id</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>İlan Başlığı:</strong>
+                <span>@Model.Baslik</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Yayın Tarihi:</strong>
+                <span>@Model.YayinTarihi.ToString("dd.MM.yyyy")</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Durum:</strong>
+                @if (Model.Aktif)
+                {
+                    <span class="status-active">Aktif</span>
+                }
+                else
+                {
+                    <span class="status-passive">Pasif</span>
+                }
+            </div>
+
+            <div class="detail-row">
+                <strong>PDF Dosyası:</strong>
+                @if (!string.IsNullOrWhiteSpace(Model.DosyaUrl))
+                {
+                    <a class="pdf-link"
+                       href="@Model.DosyaUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        PDF dosyasını görüntüle
+                    </a>
+                }
+                else
+                {
+                    <span>Dosya eklenmemiş.</span>
+                }
+            </div>
+
+            <div class="delete-actions">
+                <form asp-area="Admin"
+                      asp-controller="Destekler"
+                      asp-action="CagriIlanSil"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="btn-delete">
+                        Evet, Sil
+                    </button>
+                </form>
+
+                <a asp-area="Admin"
+                   asp-controller="CagriIlanlari"
+                   asp-action="Index"
+                   class="btn-cancel">
+                    Vazgeç
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>>
+

@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"] - TKDK</title>
+
+  
+    <link rel="stylesheet"
+          href="~/css/style.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/kurumsal.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/duyuru-detay.css" />
+  
+
+</head>
+
+<body>
+
+    <!-- ÜST ŞERİT -->
+    <div class="top-strip"></div>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <!-- LOGO -->
+            <a class="brand"
+               asp-controller="Home"
+               asp-action="Index">
+
+                <span class="brand-flags">
+                    <span>🇹🇷</span>
+                    <span>🇪🇺</span>
+                </span>
+
+                <span class="brand-name">
+                    TKDK
+                </span>
+
+            </a>
+
+
+            <!-- MOBİL MENÜ -->
+            <button class="menu-toggle"
+                    aria-label="Menüyü aç/kapat">
+
+                ☰
+
+            </button>
+
+
+            <!-- ANA MENÜ -->
+            <nav class="main-nav"
+                 aria-label="Ana menü">
+
+                <!-- ANASAYFA -->
+                <a asp-controller="Home"
+                   asp-action="Index">
+
+                    ANASAYFA
+
+                </a>
+
+
+                <!-- KURUMSAL -->
+                <div class="nav-item">
+
+                    <button>
+                        KURUMSAL
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown">
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="Baskanlik">
+                            Başkanlık
+                        </a>
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="Yonetim">
+                            Yönetim
+                        </a>
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="Organizasyon">
+                            Organizasyon Şeması
+                        </a>
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="Birimler">
+                            Birimler
+                        </a>
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="Mevzuat">
+                            Mevzuat
+                        </a>
+
+                        <a asp-controller="Kurumsal"
+                           asp-action="PolitikaBelgeleri">
+                            Politika Belgeleri
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESTEKLER -->
+                <div class="nav-item">
+
+                    <button>
+                        DESTEKLER
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown wide">
+
+                        <a asp-controller="Destekler"
+                           asp-action="TarimsalIsletmeler">
+                            Tarımsal İşletmelerin Fiziki Varlıklarına Yönelik Yatırımlar (101)
+                        </a>
+
+                        <a asp-controller="Destekler"
+                           asp-action="TarimBalikcilikUrunleri">
+                            Tarım ve Balıkçılık Ürünlerinin İşlenmesi ve Pazarlanması (103)
+                        </a>
+
+                        <a asp-controller="Destekler"
+                           asp-action="TarimCevreIklimOrganikTarim">
+                            Tarım-Çevre İklim ve Organik Tarım Tedbiri (201)
+                        </a>                  
+
+                        <a asp-controller="Destekler"
+                           asp-action="CagriIlanlariIndex">
+                            Başvuru Çağrı İlanları
+                        </a>
+
+                        <a asp-controller="Destekler"
+                           asp-action="CagriRehberleriIndex">
+                            Başvuru Çağrı Rehberleri
+                        </a>            
+                        <a asp-controller="Destekler"
+                           asp-action="Protokol">
+                            Protokol İmzalayan Bankalar
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- BAŞVURU VE SÖZLEŞME -->
+                <div class="nav-item">
+
+                    <button>
+                        BAŞVURU VE SÖZLEŞME İŞLEMLERİ
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown wide">
+
+                        <a asp-controller="Basvuru"
+                           asp-action="BireyselGiris">
+                            Online Başvuru
+                        </a>
+                        <a asp-controller="Basvuru"
+                           asp-action="SozlesmeIslemleri">
+                            Sözleşme İşlemleri
+                        </a>                    
+                    </div>
+
+                </div>
+
+
+                <!-- ÖDEME -->
+                <div class="nav-item">
+
+                    <button>
+                        ÖDEME İŞLEMLERİ
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown">
+
+                        <a asp-controller="OdemeIslemleri"
+                           asp-action="OdemeTalep">
+                            Ödeme Talep İşlemleri
+                        </a>
+
+                        <a asp-controller="Odeme"
+                           asp-action="YerindeKontrol">
+                            Yerinde Kontrol İşlemleri
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DUYURULAR -->
+                <div class="nav-item">
+
+                    <button>
+                        DUYURULAR
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown">
+
+                        <a asp-controller="Duyurular"
+                           asp-action="DestekDuyurulari">
+                            Destek Duyuruları
+                        </a>
+
+                        <a asp-controller="Duyurular"
+                           asp-action="IlDuyurulari">
+                            İl Koordinatörlükleri Duyuruları
+                        </a>
+
+                    </div>
+
+                </div>
+                <a asp-controller="Haberler"
+                   asp-action="Index">
+                    HABERLER
+                </a>
+                    
+                <!-- İLETİŞİM -->
+                <div class="nav-item">
+
+                    <button>
+                        İLETİŞİM
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown">                      
+
+                        <a asp-controller="Iletisim"
+                           asp-action="IlKoordinatorlukleri">
+                            İl Kordinatörlükleri
+                        </a>
+
+                        <a asp-controller="Iletisim"
+                           asp-action="IrtibatOfisleri">
+                            İrtibat Ofisleri
+                        </a>
+
+                        <a asp-controller="Iletisim"
+                           asp-action="YardimMasasi">
+                            Yardım Masası
+                        </a>
+
+                        <a asp-controller="Iletisim"
+                           asp-action="UyeOl">
+                            Üye Ol
+                        </a>
+
+                    </div>
+
+                </div>
+            </nav>
+
+
+            <!-- DİL -->
+            <div class="language">
+
+                <button>
+                    TR
+                </button>
+
+                <button>
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-area="Admin"
+           asp-controller="AuditLog"
+           asp-action="Index">
+            Denetim Kayıtları
+        </a>
+    }
+
+    <!-- BREADCRUMB -->
+    @if (ViewData["Title"]?.ToString() != "Ana Sayfa")
+    {
+        <div class="breadcrumb">
+
+            <div class="inner">
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Anasayfa
+                </a>
+
+                <span>›</span>
+
+                @{
+                    var controller =
+                    ViewContext.RouteData.Values["controller"]?.ToString();
+
+                    var parentName = controller switch
+                    {
+                        "Kurumsal" => "Kurumsal",
+                        "Destekler" => "Destekler",
+                        "Basvuru" => "Başvuru ve Sözleşme İşlemleri",
+                        "Odeme" => "Ödeme İşlemleri",
+                        "Duyurular" => "Duyurular",
+                        "Iletisim" => "İletişim",
+                        _ => null
+                    };
+                }
+
+                @if (!string.IsNullOrEmpty(parentName))
+                {
+                    <span>
+                        @parentName
+                    </span>
+
+                    <span>›</span>
+                }
+
+                <span>
+                    @ViewData["Title"]
+                </span>
+
+            </div>
+
+        </div>
+    }
+
+
+    <!-- SAYFA İÇERİĞİ -->
+    @RenderBody()
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <!-- KURUM -->
+            <div>
+
+                <h3>
+                    Tarım ve Kırsal Kalkınmayı Destekleme Kurumu
+                </h3>
+
+                <p>
+                    Yukarı Bahçelievler Mah.
+                    Wilhelm Thomsen Cad. No:7
+                    Çankaya / ANKARA
+                </p>
+
+                <p>
+                    444 85 35
+                </p>
+
+                <p>
+                    info@tkdk.gov.tr
+                </p>
+
+            </div>
+
+
+            <!-- HIZLI BAĞLANTILAR -->
+            <div>
+
+                <h3>
+                    Hızlı Bağlantılar
+                </h3>
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Ana Sayfa
+                </a>
+
+                <a asp-controller="Destekler"
+                   asp-action="CagriRehberleri">
+                    Başvuru Rehberleri
+                </a>
+
+                <a asp-controller="Duyurular"
+                   asp-action="DestekDuyurulari">
+                    Duyurular
+                </a>
+
+            </div>
+
+
+            <!-- İLETİŞİM -->
+            <div>
+
+                <h3>
+                    İletişim
+                </h3>
+
+                <a asp-controller="Iletisim"
+                   asp-action="IlKoordinatorlukleri">
+                    İl Koordinatörlükleri
+                </a>
+
+                <a asp-controller="Iletisim"
+                   asp-action="IrtibatOfisleri">
+                    İrtibat Ofisleri
+                </a>
+
+                <a asp-controller="Iletisim"
+                   asp-action="YardimMasasi">
+                    Yardım Masası
+                </a>
+
+            </div>
+
+
+            <!-- 100 -->
+            <div class="footer-mark">
+
+                100
+
+                <span>
+                    ★
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Tarım ve Kırsal Kalkınmayı Destekleme Kurumu
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="~/js/app.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

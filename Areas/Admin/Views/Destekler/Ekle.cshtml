@@ -1,0 +1,213 @@
+﻿@model TKDK.Entity.Entities.TarimsalIsletmeSektor
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Yeni Destek Sektörü Ekle";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yeni Destek Sektörü Ekle</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            background: #f3f6fa;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263445;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-header {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+            .form-header h2 {
+                margin: 0 0 8px;
+                color: #174a78;
+                font-size: 25px;
+            }
+
+            .form-header p {
+                margin: 0;
+                color: #6b7785;
+                font-size: 14px;
+            }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+            .form-control:focus {
+                border-color: #2878bd;
+                box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.12);
+            }
+
+        .validation {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .checkbox-row input {
+                width: 18px;
+                height: 18px;
+            }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-save {
+            background: #1769aa;
+            color: #fff;
+        }
+
+            .btn-save:hover {
+                background: #105487;
+            }
+
+        .btn-back {
+            background: #e7edf3;
+            color: #334155;
+        }
+
+            .btn-back:hover {
+                background: #d6e0e9;
+            }
+
+        @@media (max-width: 600px) {
+            .form-container {
+                padding: 22px 17px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Yeni Destek Sektörü Ekle</h2>
+            <p>Yeni sektör bilgilerini doldurarak kaydedebilirsiniz.</p>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="Ekle"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation"></div>
+
+            <div class="form-group">
+                <label asp-for="Baslik">Sektör Başlığı</label>
+                <input asp-for="Baslik"
+                       class="form-control"
+                       placeholder="Sektör başlığını giriniz" />
+                <span asp-validation-for="Baslik"
+                      class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Sıra</label>
+                <input asp-for="Sira"
+                       type="number"
+                       min="0"
+                       class="form-control"
+                       placeholder="Gösterim sırasını giriniz" />
+                <span asp-validation-for="Sira"
+                      class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-row">
+                    <input asp-for="Aktif" type="checkbox" />
+                    <label asp-for="Aktif" style="margin:0;">
+                        Aktif olarak yayınla
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="Index"
+                   class="btn btn-back">
+                    Listeye Dön
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+```

@@ -1,0 +1,114 @@
+﻿@model TKDK.Entity.Entities.CagriIlani
+
+@{
+    ViewData["Title"] = "Başvuru Çağrı İlanı Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 25px;
+        font-family: Arial,Helvetica,sans-serif;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px #0000000d;
+    }
+
+        .form-container h1 {
+            color: #174d35;
+            font-size: 26px;
+            margin-top: 0;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+    .form-control {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid #d0d5dd;
+        border-radius: 6px;
+    }
+
+    .field-error {
+        color: #c73535;
+        font-size: 13px;
+    }
+
+    .btn-save, .btn-back {
+        display: inline-block;
+        padding: 11px 20px;
+        border: 0;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-save {
+        background: #174d35;
+        color: white;
+    }
+
+    .btn-back {
+        background: #667085;
+        color: white;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Yeni Başvuru Çağrı İlanı</h1>
+
+    <form asp-area="Admin" asp-controller="Destekler"
+          asp-action="CagriIlanıEkle" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+        <div class="form-group">
+            <label asp-for="Baslik">İlan Başlığı</label>
+            <input asp-for="Baslik" class="form-control" required maxlength="250" />
+            <span asp-validation-for="Baslik" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="pdfDosyasi">PDF Dosyası</label>
+            <input type="file" id="pdfDosyasi" name="pdfDosyasi"
+                   class="form-control" accept=".pdf,application/pdf" required />
+            <span asp-validation-for="DosyaUrl" class="field-error"></span>
+            <small>PDF formatında, en fazla 10 MB.</small>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="YayinTarihi">Yayın Tarihi</label>
+            <input asp-for="YayinTarihi" type="date" class="form-control"
+                   value="@Model.YayinTarihi.ToString("yyyy-MM-dd")" required />
+            <span asp-validation-for="YayinTarihi" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Sira">Sıra</label>
+            <input asp-for="Sira" type="number" min="0" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input asp-for="Aktif" /> Aktif olarak yayımla
+            </label>
+        </div>
+
+        <button type="submit" class="btn-save">Kaydet</button>
+        <a asp-area="Admin" asp-controller="Destek"
+           asp-action="CagriIlaniIndex" class="btn-back">Listeye Dön</a>
+    </form>
+</div>

@@ -1,0 +1,433 @@
+﻿@model List<TKDK.Entity.Entities.IrtibatOfisi>
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+@{
+    ViewData["Title"] = "İrtibat Ofisleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ild-page, .ild-page * {
+        box-sizing: border-box;
+    }
+
+    .ild-page {
+        width: 100%;
+        max-width: 1200px;
+        min-width: 0;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263445;
+    }
+
+    .ild-success-message {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+        border-radius: 8px;
+        padding: 15px 18px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .ild-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .ild-header h1 {
+            margin: 0 0 7px;
+            color: #1e3a5f;
+            font-size: 25px;
+        }
+
+        .ild-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+    .ild-table-container {
+        width: 100%;
+        min-width: 0;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    }
+
+    .ild-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .ild-toolbar h2 {
+            margin: 0 0 6px;
+            color: #1e3a5f;
+            font-size: 20px;
+        }
+
+        .ild-toolbar p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+    .ild-table-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ild-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+
+        .ild-table thead {
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+        .ild-table th, .ild-table td {
+            padding: 13px 10px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5e7eb;
+            overflow-wrap: anywhere;
+        }
+
+        .ild-table th {
+            font-size: 13px;
+        }
+
+        .ild-table td {
+            color: #374151;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .ild-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ild-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .ild-table th:nth-child(1) {
+            width: 6%;
+        }
+
+        .ild-table th:nth-child(2) {
+            width: 14%;
+        }
+
+        .ild-table th:nth-child(3) {
+            width: 13%;
+        }
+
+        .ild-table th:nth-child(4) {
+            width: 12%;
+        }
+
+        .ild-table th:nth-child(5) {
+            width: 19%;
+        }
+
+        .ild-table th:nth-child(6) {
+            width: 9%;
+        }
+
+        .ild-table th:nth-child(7) {
+            width: 27%;
+        }
+
+    .ild-actions {
+        display: flex;
+        align-items: stretch;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .ild-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        transition: filter .2s ease;
+    }
+
+        .ild-btn:hover {
+            filter: brightness(.94);
+        }
+
+    .ild-add {
+        background: #16845b;
+        color: #fff;
+    }
+
+    .ild-detail {
+        background: #64748b;
+        color: #fff;
+    }
+
+    .ild-edit {
+        background: #fff0cc;
+        color: #805500;
+    }
+
+    .ild-delete {
+        background: #dc2626;
+        color: #fff;
+    }
+
+    .ild-status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+        .ild-status.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .ild-status.passive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+    .ild-empty {
+        padding: 45px 20px;
+        text-align: center;
+        color: #64748b;
+    }
+
+        .ild-empty h3 {
+            color: #1e3a5f;
+        }
+
+    @@media (max-width: 768px) {
+        .ild-page {
+            padding: 0 15px;
+            margin: 25px auto;
+        }
+
+        .ild-header {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+            .ild-header .ild-btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+        .ild-toolbar {
+            padding: 16px;
+        }
+
+        .ild-table thead {
+            display: none;
+        }
+
+        .ild-table, .ild-table tbody, .ild-table tr,
+        .ild-table td {
+            display: block;
+            width: 100%;
+        }
+
+            .ild-table tr {
+                padding: 12px 15px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .ild-table td {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                padding: 9px 0;
+                border: none;
+                text-align: right;
+            }
+
+                .ild-table td::before {
+                    content: attr(data-label);
+                    color: #1e3a5f;
+                    font-weight: 700;
+                    text-align: left;
+                    flex: 0 0 35%;
+                }
+
+                .ild-table td:last-child {
+                    display: block;
+                    text-align: left;
+                }
+
+                    .ild-table td:last-child::before {
+                        display: block;
+                        margin-bottom: 8px;
+                    }
+
+        .ild-actions {
+            width: 100%;
+        }
+
+            .ild-actions .ild-btn {
+                flex: 1 1 70px;
+            }
+    }
+</style>
+
+<div class="ild-page">
+
+    
+
+    <div class="ild-header">
+        <div>
+            <h1>İrtibat Ofisleri</h1>
+            <p>İrtibat ofislerini görüntüleyebilir ve yönetebilirsiniz.</p>
+        </div>
+
+        @if ((await AuthorizationService.AuthorizeAsync(User, "Write")).Succeeded)
+        {
+            <a asp-area="Admin"
+               asp-controller="Iletisim"
+               asp-action="IrtibatOfisiEkle"
+               class="ild-btn ild-add">
+                + Yeni İrtibat Ofisi Ekle
+            </a>
+        }
+    </div>
+
+    @if (TempData["BasariliMesaj"] != null)
+    {
+        <div class="ild-success-message">
+            @TempData["BasariliMesaj"]
+        </div>
+    }
+
+    <div class="ild-table-container">
+
+        <div class="ild-toolbar">
+            <div>
+                <h2>İrtibat Ofisi Listesi</h2>
+                <p>Sistemde kayıtlı irtibat ofisleri</p>
+            </div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="ild-table-wrap">
+                <table class="ild-table">
+                    <thead>
+                        <tr>
+                            <th>Sıra</th>
+                            <th>Şehir</th>
+                            <th>Telefon</th>
+                            <th>Faks</th>
+                            <th>Adres</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td data-label="Sıra">@item.Sira</td>
+                                <td data-label="Şehir">@item.Sehir</td>
+                                <td data-label="Telefon">
+                                    @(string.IsNullOrWhiteSpace(item.Telefon) ? "-" : item.Telefon)
+                                </td>
+                                <td data-label="Faks">
+                                    @(string.IsNullOrWhiteSpace(item.Faks) ? "-" : item.Faks)
+                                </td>
+                                <td data-label="Adres">
+                                    @(string.IsNullOrWhiteSpace(item.Adres) ? "-" : item.Adres)
+                                </td>
+                                <td data-label="Durum">
+                                    <span class="ild-status @(item.Aktif ? "active" : "passive")">
+                                        @(item.Aktif ? "Aktif" : "Pasif")
+                                    </span>
+                                </td>
+                                <td data-label="İşlemler">
+                                    <div class="ild-actions">
+
+                                        <a asp-area="Admin"
+                                           asp-controller="Iletisim"
+                                           asp-action="IrtibatOfisiDetay"
+                                           asp-route-id="@item.Id"
+                                           class="ild-btn ild-detail">
+                                            Detay
+                                        </a>
+
+                                        @if ((await AuthorizationService.AuthorizeAsync(User, "Write")).Succeeded)
+                                        {
+                                            <a asp-area="Admin"
+                                               asp-controller="Iletisim"
+                                               asp-action="IrtibatOfisiGuncelle"
+                                               asp-route-id="@item.Id"
+                                               class="ild-btn ild-edit">
+                                                Güncelle
+                                            </a>
+                                        }
+
+                                        @if ((await AuthorizationService.AuthorizeAsync(User, "Delete")).Succeeded)
+                                        {
+                                            <form asp-area="Admin"
+                                                  asp-controller="Iletisim"
+                                                  asp-action="IrtibatOfisiSil"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bu irtibat ofisini silmek istediğinizden emin misiniz?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+
+                                                <button type="submit" class="ild-btn ild-delete">
+                                                    Sil
+                                                </button>
+                                            </form>
+                                        }
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="ild-empty">
+                <h3>Henüz kayıt bulunmuyor.</h3>
+                <p>Yeni irtibat ofisi eklemek için yukarıdaki butonu kullanabilirsiniz.</p>
+            </div>
+        }
+    </div>
+</div>

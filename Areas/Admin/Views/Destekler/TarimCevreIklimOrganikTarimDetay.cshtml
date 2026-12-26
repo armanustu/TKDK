@@ -1,0 +1,176 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = "Tedbir Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .detail-container {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .detail-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px #00000014;
+    }
+
+    .detail-header {
+        padding: 22px;
+        color: #fff;
+        background: #244b35;
+    }
+
+        .detail-header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+    .detail-content {
+        padding: 25px;
+    }
+
+    .detail-image {
+        display: block;
+        width: 100%;
+        max-height: 350px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .detail-row {
+        padding: 13px 0;
+        border-bottom: 1px solid #e7e7e7;
+        overflow-wrap: anywhere;
+    }
+
+        .detail-row strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #244b35;
+        }
+
+    .detail-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .detail-btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        background: #2878a8;
+    }
+
+    .back-btn {
+        background: #606a63;
+    }
+
+    .edit-btn {
+        background: #c38a17;
+    }
+</style>
+
+<div class="detail-container">
+    <div class="detail-card">
+        <div class="detail-header">
+            <h1>Tedbir İçerik Detay Paneli</h1>
+        </div>
+
+        <div class="detail-content">
+            @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+            {
+                <img class="detail-image"
+                     src="@Url.Content(Model.ResimUrl)"
+                     alt="@Model.SayfaBasligi" />
+            }
+
+            <div class="detail-row">
+                <strong>ID</strong>
+                @Model.Id
+            </div>
+
+            <div class="detail-row">
+                <strong>Sayfa etiketi</strong>
+                @Model.SayfaEtiketi
+            </div>
+
+            <div class="detail-row">
+                <strong>Sayfa başlığı</strong>
+                @Model.SayfaBasligi
+            </div>
+
+            <div class="detail-row">
+                <strong>Giriş etiketi</strong>
+                @Model.GirisEtiketi
+            </div>
+
+            <div class="detail-row">
+                <strong>Giriş başlığı</strong>
+                @Model.GirisBasligi
+            </div>
+
+            <div class="detail-row">
+                <strong>Giriş açıklaması</strong>
+                @Model.GirisAciklamasi
+            </div>
+
+            <div class="detail-row">
+                <strong>Bölüm 1: @Model.Bolum1Baslik</strong>
+                @Model.Bolum1Aciklama
+            </div>
+
+            <div class="detail-row">
+                <strong>Bölüm 2: @Model.Bolum2Baslik</strong>
+                @Model.Bolum2Aciklama
+            </div>
+
+            <div class="detail-row">
+                <strong>Bölüm 3: @Model.Bolum3Baslik</strong>
+                @Model.Bolum3Aciklama
+            </div>
+
+            <div class="detail-row">
+                <strong>Görsel yolu</strong>
+                @(string.IsNullOrWhiteSpace(Model.ResimUrl)
+                    ? "Görsel yolu tanımlanmamış."
+                    : Model.ResimUrl)
+            </div>
+
+            <div class="detail-row">
+                <strong>Sıra</strong>
+                @Model.Sira
+            </div>
+
+            <div class="detail-row">
+                <strong>Durum</strong>
+                @(Model.Aktif ? "Aktif" : "Pasif")
+            </div>
+
+            <div class="detail-actions">
+                <a class="detail-btn edit-btn"
+                   asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="TarimCevreIklimOrganikTarimGuncelle"
+                   asp-route-id="@Model.Id">Güncelle</a>
+
+                <a class="detail-btn back-btn"
+                   asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="TarimCevreIklimOrganikTarimIndex">Listeye Dön</a>
+            </div>
+        </div>
+    </div>
+</div>
+```

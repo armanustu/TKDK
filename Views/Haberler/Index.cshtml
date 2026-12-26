@@ -1,0 +1,384 @@
+﻿@model List<TKDK.Entity.Entities.Haber>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- =========================================
+     HABERLER HERO
+     ========================================= -->
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/tkdk_work/assets/contracts.jpg')">
+
+    <div>
+        <h1>Haberler</h1>
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HABERLER İÇERİĞİ
+     ========================================= -->
+
+<section class="haberler-page">
+
+    <div class="haberler-container">
+
+        <div class="haberler-table">
+
+            <!-- TABLO BAŞLIĞI -->
+
+
+            <div class="haber-row haber-header">
+                <div class="haber-tarih">Tarih</div>
+                <div class="haber-baslik">Haber</div>
+                <div class="haber-detay">DETAY</div>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var haber in Model)
+                {
+                    <div class="haber-row">
+                        <div class="haber-tarih">
+                            @haber.Tarih.ToString("dd.MM.yyyy")
+                        </div>
+
+                        <div class="haber-baslik">
+                            @haber.Baslik
+                        </div>
+
+                        <div class="haber-detay">
+                            <button type="button"
+                                    class="detay-btn"
+                                    data-id="@haber.Id">
+                                Detay
+                            </button>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="haber-row">
+                    <div class="haber-baslik">
+                        Henüz yayınlanmış haber bulunmuyor.
+                    </div>
+                </div>
+            }
+
+
+        </div>
+
+
+        <!-- =====================================
+             PARTIAL VIEW'IN GELECEĞİ ALAN
+             ===================================== -->
+
+       @*  <div id="haberDetayContainer"
+             class="haber-detay-container">
+        </div> *@
+
+    </div>
+   @*  <div id="haberListesi">
+
+        <div class="haberler-table">
+
+            <!-- mevcut haber satırların burada -->
+
+        </div>
+
+    </div>
+    <div id="haberDetayContainer"
+         style="display:none;">
+    </div> *@
+
+    <div id="haberListesi">
+        <div class="haberler-table">
+            <!-- Başlık satırı ve yukarıdaki foreach burada -->
+        </div>
+    </div>
+
+    <div id="haberDetayContainer"
+         class="haber-detay-container"
+         style="display:none;">
+    </div>
+
+
+
+</section>
+
+
+<!-- =========================================
+     CSS
+     ========================================= -->
+
+<style>
+
+    /* HERO */
+
+    .inner-hero {
+        width: 100%;
+        height: 235px;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+        .inner-hero h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 38px;
+            font-weight: 600;
+        }
+
+
+    /* SAYFA */
+
+    .haberler-page {
+        width: 100%;
+        background: #fff;
+        padding: 35px 20px 70px;
+    }
+
+
+    .haberler-container {
+        width: 100%;
+        max-width: 915px;
+        margin: 0 auto;
+    }
+
+
+    /* TABLO */
+
+    .haber-row {
+        display: grid;
+        grid-template-columns: 90px 1fr 75px;
+        align-items: center;
+        min-height: 42px;
+        border-bottom: 1px solid #ddd;
+        font-size: 12px;
+    }
+
+
+    .haber-header {
+        min-height: 35px;
+        color: #555;
+        font-weight: 500;
+        border-bottom: 1px solid #ccc;
+    }
+
+
+    .haber-tarih {
+        padding: 8px 7px;
+        color: #50657a;
+        white-space: nowrap;
+    }
+
+
+    .haber-baslik {
+        padding: 8px 7px;
+        color: #50657a;
+        line-height: 1.4;
+    }
+
+
+    .haber-detay {
+        padding: 5px;
+        text-align: center;
+    }
+
+
+    /* DETAY BUTONU */
+
+    .detay-btn {
+        border: none;
+        padding: 7px 13px;
+        background: #4db8d8;
+        color: #fff;
+        border-radius: 3px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+
+        .detay-btn:hover {
+            background: #359fbe;
+        }
+
+
+    /* SATIR */
+
+    .haber-row:not(.haber-header):nth-child(even) {
+        background: #fafafa;
+    }
+
+
+    .haber-row:not(.haber-header):hover {
+        background: #f5f5f5;
+    }
+
+
+    /* PARTIAL VIEW ALANI */
+
+    .haber-detay-container {
+        margin-top: 25px;
+    }
+
+
+    /* ========================================
+           MOBİL
+           ======================================== */
+
+    @@media (max-width: 768px) {
+
+        .inner-hero {
+            height: 190px;
+        }
+
+            .inner-hero h1 {
+                font-size: 28px;
+            }
+
+        .haberler-page {
+            padding: 25px 12px 50px;
+        }
+
+        .haber-row {
+            grid-template-columns: 75px 1fr 62px;
+            font-size: 11px;
+        }
+
+        .haber-tarih,
+        .haber-baslik {
+            padding: 7px 4px;
+        }
+
+        .detay-btn {
+            padding: 6px 9px;
+            font-size: 10px;
+        }
+    }
+
+
+    @@media (max-width: 480px) {
+
+        .inner-hero {
+            height: 165px;
+        }
+
+            .inner-hero h1 {
+                font-size: 25px;
+            }
+
+        .haberler-page {
+            padding: 20px 8px 40px;
+        }
+
+        .haber-row {
+            grid-template-columns: 68px 1fr 55px;
+            font-size: 10px;
+        }
+
+        .detay-btn {
+            padding: 5px 7px;
+            font-size: 9px;
+        }
+    }
+
+</style>
+
+
+<!-- =========================================
+     JAVASCRIPT
+     ========================================= -->
+@section Scripts {
+
+    <script>
+
+        document.querySelectorAll(".detay-btn").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const id = this.dataset.id;
+
+                fetch(`/Haberler/Detay/${id}`)
+                    .then(response => {
+
+                        if (!response.ok) {
+                            throw new Error("Haber detayı alınamadı.");
+                        }
+
+                        return response.text();
+
+                    })
+                    .then(data => {
+
+                        // Haber listesini gizle
+                        document.getElementById("haberListesi").style.display = "none";
+
+
+                        // Partial View'ı getir
+                        const detayContainer =
+                            document.getElementById("haberDetayContainer");
+
+                        detayContainer.innerHTML = data;
+
+                        // Detayı göster
+                        detayContainer.style.display = "block";
+
+
+                        // Detay alanına yumuşak kaydır
+                        detayContainer.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    })
+                    .catch(error => {
+
+                        console.error(error);
+
+                    });
+
+            });
+
+        });
+
+        function haberListesineDon() {
+
+            const detayContainer =
+                document.getElementById("haberDetayContainer");
+
+            const haberListesi =
+                document.getElementById("haberListesi");
+
+
+            // Detayı gizle
+            detayContainer.style.display = "none";
+
+            detayContainer.innerHTML = "";
+
+
+            // Haber listesini tekrar göster
+            haberListesi.style.display = "block";
+
+
+            // Listeye geri kaydır
+            haberListesi.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+
+    </script>
+
+}
+

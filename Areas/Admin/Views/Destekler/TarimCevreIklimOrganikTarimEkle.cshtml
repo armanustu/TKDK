@@ -1,0 +1,310 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = "Yeni Tedbir Kaydı Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml"; ;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yeni Tedbir Kaydı Ekle Paneli</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f2f5f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            max-width: 950px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px #00000012;
+        }
+
+        h1 {
+            margin: 0 0 25px;
+            color: #244b35;
+            font-size: 26px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .error {
+            display: block;
+            margin-top: 5px;
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        .image-preview {
+            display: none;
+            width: 100%;
+            max-width: 350px;
+            max-height: 230px;
+            margin: 15px 0;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 7px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-row label {
+            margin: 0;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: #287747;
+        }
+
+        .btn-back {
+            background: #606a63;
+        }
+
+        @@media (max-width: 600px) {
+            .form-container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h1>Yeni Tedbir Kaydı Ekle</h1>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="TarimCevreIklimOrganikTarimEkle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="error"></div>
+
+            <div class="form-group">
+                <label asp-for="SayfaEtiketi">Sayfa Etiketi</label>
+                <input asp-for="SayfaEtiketi" class="form-control" />
+                <span asp-validation-for="SayfaEtiketi" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SayfaBasligi">Sayfa Başlığı *</label>
+                <input asp-for="SayfaBasligi" class="form-control" />
+                <span asp-validation-for="SayfaBasligi" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisEtiketi">Giriş Etiketi</label>
+                <input asp-for="GirisEtiketi" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisBasligi">Giriş Başlığı</label>
+                <input asp-for="GirisBasligi" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisAciklamasi">Giriş Açıklaması</label>
+                <textarea asp-for="GirisAciklamasi" class="form-control"></textarea>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <label asp-for="Bolum1Baslik">Bölüm 1 Başlığı</label>
+                <input asp-for="Bolum1Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum1Aciklama">Bölüm 1 Açıklaması</label>
+                <textarea asp-for="Bolum1Aciklama" class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum2Baslik">Bölüm 2 Başlığı</label>
+                <input asp-for="Bolum2Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum2Aciklama">Bölüm 2 Açıklaması</label>
+                <textarea asp-for="Bolum2Aciklama" class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum3Baslik">Bölüm 3 Başlığı</label>
+                <input asp-for="Bolum3Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum3Aciklama">Bölüm 3 Açıklaması</label>
+                <textarea asp-for="Bolum3Aciklama" class="form-control"></textarea>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <label for="ResimDosyasi">Sayfa Görseli</label>
+
+                <input type="file"
+                       id="ResimDosyasi"
+                       name="ResimDosyasi"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <img id="resimOnizleme"
+                     class="image-preview"
+                     alt="Seçilen görselin önizlemesi" />
+
+                <small class="help-text">
+                    JPG, JPEG, PNG veya WEBP formatı; en fazla 5 MB.
+                    Görsel seçmek zorunlu değildir.
+                </small>
+
+                <span id="resimHata" class="error"></span>
+                <span class="error">@Html.ValidationMessage("ResimDosyasi")</span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Sıra</label>
+                <input asp-for="Sira"
+                       type="number"
+                       min="0"
+                       class="form-control" />
+                <span asp-validation-for="Sira" class="error"></span>
+            </div>
+
+            <div class="form-group checkbox-row">
+                <input asp-for="Aktif" />
+                <label asp-for="Aktif">Aktif olarak yayımla</label>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-save">
+                    Kaydı Ekle
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="TarimCevreIklimOrganikTarimIndex"
+                   class="btn btn-back">
+                    Listeye Dön
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const resimInput = document.getElementById("ResimDosyasi");
+        const onizleme = document.getElementById("resimOnizleme");
+        const hata = document.getElementById("resimHata");
+
+        resimInput.addEventListener("change", function () {
+            hata.textContent = "";
+
+            const dosya = this.files && this.files[0];
+
+            if (!dosya) {
+                onizleme.style.display = "none";
+                onizleme.removeAttribute("src");
+                return;
+            }
+
+            const uzanti = dosya.name.split(".").pop().toLowerCase();
+            const izinliUzantilar = ["jpg", "jpeg", "png", "webp"];
+            const izinliTurler = ["image/jpeg", "image/png", "image/webp"];
+
+            if (!izinliUzantilar.includes(uzanti) ||
+                !izinliTurler.includes(dosya.type)) {
+                hata.textContent = "JPG, JPEG, PNG veya WEBP formatında görsel seçin.";
+                this.value = "";
+                onizleme.style.display = "none";
+                return;
+            }
+
+            if (dosya.size > 5 * 1024 * 1024) {
+                hata.textContent = "Görsel en fazla 5 MB olabilir.";
+                this.value = "";
+                onizleme.style.display = "none";
+                return;
+            }
+
+            onizleme.src = URL.createObjectURL(dosya);
+            onizleme.style.display = "block";
+        });
+    </script>
+</body>
+</html>

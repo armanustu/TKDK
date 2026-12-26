@@ -1,0 +1,231 @@
+﻿@model List<TKDK.Entity.Entities.Birim>
+
+@{
+    ViewData["Title"] = "Birimler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var anaBirimler = Model
+        .Where(x => x.Aktif && x.Kategori == "ana")
+        .OrderBy(x => x.Sira)
+        .ThenBy(x => x.Id)
+        .ToList();
+
+    var danismaBirimler = Model
+        .Where(x => x.Aktif && x.Kategori == "danisma")
+        .OrderBy(x => x.Sira)
+        .ThenBy(x => x.Id)
+        .ToList();
+
+    var yardimBirimler = Model
+        .Where(x => x.Aktif && x.Kategori == "yardim")
+        .OrderBy(x => x.Sira)
+        .ThenBy(x => x.Id)
+        .ToList();
+}
+
+<div class="k-page">
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="k-hero">
+        <div class="k-hero-title">
+            Birimler
+        </div>
+        <div class="k-grass"></div>
+    </section>
+
+    <!-- SOSYAL MEDYA -->
+    <div class="k-social">
+        <span>f</span>
+        <span>♥</span>
+        <span>◎</span>
+        <span>▶</span>
+        <span>➤</span>
+        <span>bp</span>
+    </div>
+
+    <!-- İÇERİK -->
+    <main class="k-content">
+
+        <div class="k-tabs">
+
+            <!-- SEKME BAŞLIKLARI -->
+            <div class="k-tab-head">
+
+                <button class="active"
+                        type="button"
+                        data-tab="ana">
+                    ANA HİZMET BİRİMLERİ
+                </button>
+
+                <button type="button"
+                        data-tab="danisma">
+                    DANIŞMA VE DENETİM BİRİMLERİ
+                </button>
+
+                <button type="button"
+                        data-tab="yardim">
+                    YARDIMCI HİZMET BİRİMLERİ
+                </button>
+
+            </div>
+
+            <!-- ANA HİZMET BİRİMLERİ -->
+            <div class="k-tab-body" id="ana">
+
+                @if (anaBirimler.Any())
+                {
+                    @foreach (var baslikGrubu in anaBirimler
+                   .GroupBy(x => x.Baslik))
+                    {
+                        <h3>@baslikGrubu.Key</h3>
+
+                        @foreach (var altGrup in baslikGrubu
+                       .GroupBy(x => x.AltBaslik))
+                        {
+                            @if (!string.IsNullOrWhiteSpace(altGrup.Key))
+                            {
+                                <h4>• @altGrup.Key</h4>
+                            }
+
+                            var aciklamalar = altGrup
+                            .Where(x => !string.IsNullOrWhiteSpace(x.Aciklama))
+                            .ToList();
+
+                            @if (aciklamalar.Any())
+                            {
+                                <ul>
+                                    @foreach (var birim in aciklamalar)
+                                    {
+                                        <li>@birim.Aciklama</li>
+                                    }
+                                </ul>
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    <p>Bu kategoride henüz aktif birim kaydı bulunmuyor.</p>
+                }
+
+            </div>
+
+            <!-- DANIŞMA VE DENETİM BİRİMLERİ -->
+            <div class="k-tab-body"
+                 id="danisma"
+                 style="display:none;">
+
+                @if (danismaBirimler.Any())
+                {
+                    @foreach (var baslikGrubu in danismaBirimler
+                   .GroupBy(x => x.Baslik))
+                    {
+                        <h3>@baslikGrubu.Key</h3>
+
+                        @foreach (var altGrup in baslikGrubu
+                       .GroupBy(x => x.AltBaslik))
+                        {
+                            @if (!string.IsNullOrWhiteSpace(altGrup.Key))
+                            {
+                                <h4>• @altGrup.Key</h4>
+                            }
+
+                            var aciklamalar = altGrup
+                            .Where(x => !string.IsNullOrWhiteSpace(x.Aciklama))
+                            .ToList();
+
+                            @if (aciklamalar.Any())
+                            {
+                                <ul>
+                                    @foreach (var birim in aciklamalar)
+                                    {
+                                        <li>@birim.Aciklama</li>
+                                    }
+                                </ul>
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    <p>Bu kategoride henüz aktif birim kaydı bulunmuyor.</p>
+                }
+
+            </div>
+
+            <!-- YARDIMCI HİZMET BİRİMLERİ -->
+            <div class="k-tab-body"
+                 id="yardim"
+                 style="display:none;">
+
+                @if (yardimBirimler.Any())
+                {
+                    @foreach (var baslikGrubu in yardimBirimler
+                   .GroupBy(x => x.Baslik))
+                    {
+                        <h3>@baslikGrubu.Key</h3>
+
+                        @foreach (var altGrup in baslikGrubu
+                       .GroupBy(x => x.AltBaslik))
+                        {
+                            @if (!string.IsNullOrWhiteSpace(altGrup.Key))
+                            {
+                                <h4>• @altGrup.Key</h4>
+                            }
+
+                            var aciklamalar = altGrup
+                            .Where(x => !string.IsNullOrWhiteSpace(x.Aciklama))
+                            .ToList();
+
+                            @if (aciklamalar.Any())
+                            {
+                                <ul>
+                                    @foreach (var birim in aciklamalar)
+                                    {
+                                        <li>@birim.Aciklama</li>
+                                    }
+                                </ul>
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    <p>Bu kategoride henüz aktif birim kaydı bulunmuyor.</p>
+                }
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        document
+            .querySelectorAll('.k-tab-head button')
+            .forEach(button => {
+
+                button.addEventListener('click', () => {
+
+                    document
+                        .querySelectorAll('.k-tab-head button')
+                        .forEach(x => x.classList.remove('active'));
+
+                    document
+                        .querySelectorAll('.k-tab-body')
+                        .forEach(x => x.style.display = 'none');
+
+                    button.classList.add('active');
+
+                    const target = document.getElementById(
+                        button.dataset.tab
+                    );
+
+                    if (target) {
+                        target.style.display = 'block';
+                    }
+                });
+            });
+    </script>
+}

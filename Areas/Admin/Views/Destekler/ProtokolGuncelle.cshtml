@@ -1,0 +1,167 @@
+﻿@model TKDK.Entity.Entities.Protokol
+
+@{
+    ViewData["Title"] = "Protokol Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+ <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000d;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #285d36;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="url"], input[type="number"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2d8;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+            .checkbox-row label {
+                margin: 0;
+            }
+
+        .text-danger {
+            color: #c62828;
+            font-size: 13px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .save {
+            background: #278447;
+        }
+
+        .back {
+            background: #687580;
+        }
+
+        .validation-summary-errors {
+            color: #c62828;
+            margin-bottom: 15px;
+        }
+
+        @@media(max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+        }
+    </style>
+
+<body>
+    <div class="container">
+        <h2>Protokol Kaydını Güncelle</h2>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="ProtokolGuncelle"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+            <div class="form-group">
+                <label asp-for="BankaAdi">Banka Adı</label>
+                <input asp-for="BankaAdi" type="text" />
+                <span asp-validation-for="BankaAdi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="WebAdresi">Web Adresi</label>
+                <input asp-for="WebAdresi" type="url" placeholder="https://www.ornek.com.tr" />
+                <span asp-validation-for="WebAdresi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Sıra</label>
+                <input asp-for="Sira" type="number" min="0" />
+                <span asp-validation-for="Sira" class="text-danger"></span>
+            </div>
+
+            <div class="form-group checkbox-row">
+                <input asp-for="Aktif" type="checkbox" />
+                <label asp-for="Aktif">Aktif kayıt</label>
+            </div>
+
+            <button type="submit" class="btn save">Değişiklikleri Kaydet</button>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="ProtokolIndex"
+               class="btn back">Vazgeç</a>
+        </form>
+    </div>
+</body>
+
+
+

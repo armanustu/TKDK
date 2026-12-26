@@ -1,0 +1,61 @@
+# Derleme çıktıları
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Log dosyaları
+Logs/
+*.log
+
+# Geçici dosyalar
+[Tt]emp/
+[Tt]mp/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Yerel geliştirme ayarları
+appsettings.Development.json
+
+# Yerel veritabanı dosyaları
+*.mdf
+*.ldf
+
+# Gizli ortam değişkenleri
+.env
+.env.*
+!.env.example
+
+# Kullanıcı başvuru belgeleri
+App_Data/
+
+# Eski deneme projeleri
+UnitTest/
+
+# Yerel kullanıcı dosyaları
+*.pdf
+
+# Yerel uygulama ayarları
+appsettings.json
+
+# Uygulama tarafından yüklenen belgeler
+wwwroot/dosyalar/
+wwwroot/uploads/

@@ -1,0 +1,709 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model TKDK.Entity.Entities.Yonetim
+
+@{
+    ViewData["Title"] = "Guncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="guncelle-container">
+
+    <!-- ÜST BAŞLIK -->
+    <div class="guncelle-header">
+
+        <div>
+            <h1>Yönetim Kaydını Güncelle</h1>
+            <p>Yönetim bilgilerini ve görselini düzenleyebilirsiniz.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Yonetim"
+           asp-action="Index"
+           class="btn btn-back">
+            ← Listeye Dön
+        </a>
+
+    </div>
+
+
+    <!-- FORM KARTI -->
+    <div class="form-card">
+
+        <form asp-area="Admin"
+              asp-controller="Yonetim"
+              asp-action="Guncelle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+
+            <!-- ÜST BÖLÜM -->
+            <div class="form-top">
+
+                <!-- RESİM -->
+                <div class="image-area">
+
+                    <div class="image-title">
+                        Yönetici Görseli
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+                    {
+                        <img src="@Model.ResimUrl"
+                             alt="@Model.AdSoyad"
+                             class="current-image"
+                             id="imagePreview" />
+                    }
+                    else
+                    {
+                        <div class="no-image"
+                             id="noImage">
+                            <span>👤</span>
+                            <p>Resim bulunmuyor</p>
+                        </div>
+
+                        <img src=""
+                             class="current-image"
+                             id="imagePreview"
+                             style="display:none;" />
+                    }
+
+                    <label class="file-label">
+                        Yeni Resim Seç
+
+                        <input type="file"
+                               name="resim"
+                               id="resimInput"
+                               accept="image/*" />
+                    </label>
+
+                    <small>
+                        Yeni resim seçmezseniz mevcut resim korunur.
+                    </small>
+
+                </div>
+
+
+                <!-- TEMEL BİLGİLER -->
+                <div class="basic-info">
+
+                    <div class="section-heading">
+                        <span>👤</span>
+                        Temel Bilgiler
+                    </div>
+
+
+                    <!-- BAŞLIK -->
+                    <div class="form-group">
+
+                        <label asp-for="Baslik">
+                            Başlık
+                        </label>
+
+                        <input asp-for="Baslik"
+                               class="form-control"
+                               placeholder="Örn: Başkan" />
+
+                        <span asp-validation-for="Baslik"
+                              class="validation"></span>
+
+                    </div>
+
+
+                    <!-- AD SOYAD -->
+                    <div class="form-group">
+
+                        <label asp-for="AdSoyad">
+                            Ad Soyad
+                        </label>
+
+                        <input asp-for="AdSoyad"
+                               class="form-control"
+                               placeholder="Ad Soyad" />
+
+                        <span asp-validation-for="AdSoyad"
+                              class="validation"></span>
+
+                    </div>
+
+
+                    <!-- ÜNVAN -->
+                    <div class="form-group">
+
+                        <label asp-for="Unvan">
+                            Ünvan
+                        </label>
+
+                        <input asp-for="Unvan"
+                               class="form-control"
+                               placeholder="Görev / Ünvan" />
+
+                        <span asp-validation-for="Unvan"
+                              class="validation"></span>
+
+                    </div>
+
+
+                    <!-- DURUM -->
+                    <div class="active-box">
+
+                        <label class="switch-label">
+
+                            <input asp-for="Aktif"
+                                   type="checkbox"
+                                   class="switch-input" />
+
+                            <span class="switch"></span>
+
+                            <span class="switch-text">
+                                Aktif kayıt
+                            </span>
+
+                        </label>
+
+                        <p>
+                            Pasif yapılan kayıtlar public Yönetim
+                            sayfasında gösterilmez.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AÇIKLAMA -->
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <span>📄</span>
+                    Açıklama
+                </div>
+
+                <textarea asp-for="Aciklama"
+                          class="textarea"
+                          rows="6"
+                          placeholder="Yönetici hakkında açıklama..."></textarea>
+
+                <span asp-validation-for="Aciklama"
+                      class="validation"></span>
+
+            </div>
+
+
+            <!-- EK AÇIKLAMA -->
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <span>📝</span>
+                    Ek Açıklama
+                </div>
+
+                <textarea asp-for="Aciklama2"
+                          class="textarea"
+                          rows="6"
+                          placeholder="Ek açıklama..."></textarea>
+
+                <span asp-validation-for="Aciklama2"
+                      class="validation"></span>
+
+            </div>
+
+
+            <!-- GÖREV YETKİ SORUMLULUK -->
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <span>📋</span>
+                    Görev, Yetki ve Sorumluluklar
+                </div>
+
+                <textarea asp-for="GorevYetkiSorumluluklar"
+                          class="textarea"
+                          rows="8"
+                          placeholder="Görev, yetki ve sorumlulukları yazınız..."></textarea>
+
+                <span asp-validation-for="GorevYetkiSorumluluklar"
+                      class="validation"></span>
+
+            </div>
+
+
+            <!-- ALT BUTONLAR -->
+            <div class="form-footer">
+
+                <a asp-area="Admin"
+                   asp-controller="Yonetim"
+                   asp-action="Detay"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-detail">
+                    👁 Detaya Dön
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Yonetim"
+                   asp-action="Index"
+                   class="btn btn-back">
+                    İptal
+                </a>
+
+                <button type="submit"
+                        class="btn btn-save">
+                    ✓ Değişiklikleri Kaydet
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .guncelle-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+
+    /* HEADER */
+
+    .guncelle-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .guncelle-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .guncelle-header p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: #777;
+    }
+
+
+    /* FORM CARD */
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        overflow: hidden;
+    }
+
+    .form-card form {
+        padding: 35px;
+    }
+
+
+    /* TOP */
+
+    .form-top {
+        display: flex;
+        gap: 45px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+
+    /* IMAGE */
+
+    .image-area {
+        width: 250px;
+        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-title {
+        width: 100%;
+        margin-bottom: 15px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #444;
+        text-align: center;
+    }
+
+    .current-image {
+        width: 190px;
+        height: 235px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #d5d5d5;
+        background: #f7f7f7;
+    }
+
+    .no-image {
+        width: 190px;
+        height: 235px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f2f2f2;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        color: #888;
+    }
+
+    .no-image span {
+        font-size: 55px;
+    }
+
+    .no-image p {
+        margin: 8px 0 0;
+        font-size: 13px;
+    }
+
+
+    /* FILE */
+
+    .file-label {
+        width: 190px;
+        margin-top: 15px;
+        padding: 10px;
+        text-align: center;
+        background: #6d9224;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .file-label:hover {
+        background: #58791b;
+    }
+
+    .file-label input {
+        display: none;
+    }
+
+    .image-area small {
+        width: 210px;
+        margin-top: 9px;
+        text-align: center;
+        color: #888;
+        line-height: 1.5;
+        font-size: 11px;
+    }
+
+
+    /* BASIC INFO */
+
+    .basic-info {
+        flex: 1;
+    }
+
+
+    /* SECTION HEADING */
+
+    .section-heading {
+        margin-bottom: 18px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e5e5;
+        color: #444;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .section-heading span {
+        margin-right: 8px;
+    }
+
+
+    /* FORM GROUP */
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        color: #555;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid #d6d6d6;
+        border-radius: 5px;
+        outline: none;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .form-control:focus,
+    .textarea:focus {
+        border-color: #6d9224;
+        box-shadow: 0 0 0 2px rgba(109,146,36,.10);
+    }
+
+
+    /* ACTIVE */
+
+    .active-box {
+        margin-top: 10px;
+        padding: 15px;
+        background: #f7f9f4;
+        border: 1px solid #e0e7d8;
+        border-radius: 6px;
+    }
+
+    .switch-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    .switch-input {
+        display: none;
+    }
+
+    .switch {
+        position: relative;
+        width: 42px;
+        height: 22px;
+        background: #bbb;
+        border-radius: 20px;
+        transition: .2s;
+    }
+
+    .switch::after {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        left: 2px;
+        top: 2px;
+        background: white;
+        border-radius: 50%;
+        transition: .2s;
+        box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    .switch-input:checked + .switch {
+        background: #6d9224;
+    }
+
+    .switch-input:checked + .switch::after {
+        transform: translateX(20px);
+    }
+
+    .switch-text {
+        font-size: 14px;
+        color: #444;
+        font-weight: 500;
+    }
+
+    .active-box p {
+        margin: 8px 0 0 52px;
+        color: #888;
+        font-size: 11px;
+    }
+
+
+    /* CONTENT */
+
+    .content-section {
+        margin-top: 28px;
+    }
+
+    .textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d6d6d6;
+        border-radius: 5px;
+        resize: vertical;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.7;
+        transition: .2s;
+    }
+
+
+    /* VALIDATION */
+
+    .validation {
+        display: block;
+        margin-top: 5px;
+        color: #c0392b;
+        font-size: 12px;
+    }
+
+
+    /* FOOTER */
+
+    .form-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #e5e5e5;
+    }
+
+
+    /* BUTTONS */
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 18px;
+        border-radius: 5px;
+        text-decoration: none;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn-back {
+        background: #eeeeee;
+        color: #444;
+    }
+
+    .btn-back:hover {
+        background: #ddd;
+        color: #222;
+    }
+
+    .btn-detail {
+        background: #e9eef3;
+        color: #40566b;
+    }
+
+    .btn-detail:hover {
+        background: #dce4eb;
+        color: #304556;
+    }
+
+    .btn-save {
+        background: #6d9224;
+        color: white;
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .btn-save:hover {
+        background: #58791b;
+    }
+
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 800px) {
+
+        .guncelle-container {
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+        .guncelle-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .guncelle-header .btn {
+            width: 100%;
+        }
+
+        .form-card form {
+            padding: 20px;
+        }
+
+        .form-top {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .image-area {
+            width: 100%;
+            min-width: 100%;
+        }
+
+        .form-footer {
+            flex-direction: column-reverse;
+        }
+
+        .form-footer .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<script>
+
+    // Yeni resim seçildiğinde önizleme
+    document.getElementById("resimInput")
+        .addEventListener("change", function (event) {
+
+            var file = event.target.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                var preview =
+                    document.getElementById("imagePreview");
+
+                var noImage =
+                    document.getElementById("noImage");
+
+                preview.src = e.target.result;
+                preview.style.display = "block";
+
+                if (noImage) {
+                    noImage.style.display = "none";
+                }
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+</script>

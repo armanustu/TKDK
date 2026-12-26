@@ -1,0 +1,291 @@
+﻿@model TKDK.Entity.Entities.IrtibatOfisi
+
+@{
+    ViewData["Title"] = "İrtibat Ofisi Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ild-page, .ild-page * {
+        box-sizing: border-box;
+    }
+
+    .ild-page {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263445;
+        background: #f3f6fa;
+    }
+
+    .ild-card {
+        width: 100%;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid #e3e9f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 15px rgba(20,45,75,.08);
+    }
+
+    .ild-header {
+        width: 100%;
+        background: #1e3a5f;
+        color: #fff;
+        padding: 25px 30px;
+    }
+
+        .ild-header h1 {
+            margin: 0 0 8px;
+            color: #fff;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .ild-header p {
+            margin: 0;
+            color: #dce6f2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+    .ild-content {
+        padding: 15px 30px 0;
+        background: #fff;
+    }
+
+    .ild-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 0 25px;
+    }
+
+    .ild-detail-item {
+        min-width: 0;
+        padding: 20px 12px;
+        border-bottom: 1px solid #e7edf3;
+    }
+
+        .ild-detail-item strong {
+            display: block;
+            color: #1e3a5f;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .ild-detail-item span {
+            display: block;
+            color: #263445;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .ild-detail-item a {
+            color: #245b96;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+            .ild-detail-item a:hover {
+                text-decoration: underline;
+            }
+
+    .ild-full-width {
+        grid-column: 1 / -1;
+    }
+
+    .ild-status {
+        display: inline-block !important;
+        width: fit-content;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px !important;
+        font-weight: 700;
+    }
+
+        .ild-status.active {
+            background: #dff5e8;
+            color: #17643d;
+        }
+
+        .ild-status.passive {
+            background: #fce7e7;
+            color: #a52626;
+        }
+
+    .ild-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 25px 30px 30px;
+        background: #fff;
+    }
+
+    .ild-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: filter .2s ease;
+    }
+
+        .ild-btn:hover {
+            filter: brightness(.94);
+        }
+
+    .ild-edit {
+        background: #fff0cc;
+        color: #805500;
+    }
+
+    .ild-secondary {
+        background: #e8edf3;
+        color: #34465b;
+    }
+
+    @@media (max-width: 768px) {
+        .ild-page {
+            padding: 15px;
+        }
+
+        .ild-header {
+            padding: 20px 17px;
+        }
+
+            .ild-header h1 {
+                font-size: 21px;
+            }
+
+        .ild-content {
+            padding: 10px 17px 0;
+        }
+
+        .ild-detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ild-full-width {
+            grid-column: auto;
+        }
+
+        .ild-detail-item {
+            padding: 17px 5px;
+        }
+
+        .ild-form-actions {
+            padding: 20px 17px;
+            flex-direction: column;
+        }
+
+            .ild-form-actions .ild-btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="ild-page">
+    <div class="ild-card">
+
+        <div class="ild-header">
+            <h1>İrtibat Ofisi Detayı</h1>
+            <p>İrtibat ofisi bilgilerini görüntüleyebilirsiniz.</p>
+        </div>
+
+        <div class="ild-content">
+            <div class="ild-detail-grid">
+
+                <div class="ild-detail-item">
+                    <strong>Şehir</strong>
+                    <span>
+                        @(string.IsNullOrWhiteSpace(Model.Sehir)
+                            ? "Belirtilmemiş" : Model.Sehir)
+                    </span>
+                </div>
+
+                <div class="ild-detail-item">
+                    <strong>Telefon</strong>
+                    <span>
+                        @(string.IsNullOrWhiteSpace(Model.Telefon)
+                            ? "Belirtilmemiş" : Model.Telefon)
+                    </span>
+                </div>
+
+                <div class="ild-detail-item">
+                    <strong>Faks</strong>
+                    <span>
+                        @(string.IsNullOrWhiteSpace(Model.Faks)
+                            ? "Belirtilmemiş" : Model.Faks)
+                    </span>
+                </div>
+
+                <div class="ild-detail-item">
+                    <strong>Web Sitesi</strong>
+                    <span>
+                        @if (!string.IsNullOrWhiteSpace(Model.WebSitesi))
+                        {
+                            <a href="@Model.WebSitesi"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                @Model.WebSitesi
+                            </a>
+                        }
+                        else
+                        {
+                            <text>Belirtilmemiş</text>
+                        }
+                    </span>
+                </div>
+
+                <div class="ild-detail-item">
+                    <strong>Sıra</strong>
+                    <span>@Model.Sira</span>
+                </div>
+
+                <div class="ild-detail-item">
+                    <strong>Durum</strong>
+                    <span class="ild-status @(Model.Aktif ? "active" : "passive")">
+                        @(Model.Aktif ? "Aktif" : "Pasif")
+                    </span>
+                </div>
+
+                <div class="ild-detail-item ild-full-width">
+                    <strong>Adres</strong>
+                    <span>
+                        @(string.IsNullOrWhiteSpace(Model.Adres)
+                            ? "Belirtilmemiş" : Model.Adres)
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="ild-form-actions">
+            <a asp-area="Admin"
+               asp-controller="Iletisim"
+               asp-action="IrtibatOfisiGuncelle"
+               asp-route-id="@Model.Id"
+               class="ild-btn ild-edit">
+                Güncelle
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Iletisim"
+               asp-action="IrtibatOfisleri"
+               class="ild-btn ild-secondary">
+                Listeye Dön
+            </a>
+        </div>
+
+    </div>
+</div>

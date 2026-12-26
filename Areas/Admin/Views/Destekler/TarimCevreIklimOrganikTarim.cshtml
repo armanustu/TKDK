@@ -1,0 +1,72 @@
+﻿
+@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = Model.SayfaBasligi;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('@Url.Content(string.IsNullOrWhiteSpace(Model.ResimUrl) ? "~/tkdk_work/assets/hero.jpg" : Model.ResimUrl)')">
+    <div>
+        <span>@Model.SayfaEtiketi</span>
+        <h1>@Model.SayfaBasligi</h1>
+    </div>
+</section>
+
+<main class="support-main">
+    <div class="support-intro">
+        <div>
+            <span class="support-kicker">@Model.GirisEtiketi</span>
+            <h2>@Model.GirisBasligi</h2>
+            <p>@Model.GirisAciklamasi</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+        {
+            <img src="@Url.Content(Model.ResimUrl)"
+                 alt="@Model.GirisBasligi" />
+        }
+    </div>
+
+    <div class="support-list">
+        <article class="support-card">
+            <div class="support-icon">01</div>
+            <div>
+                <h2>@Model.Bolum1Baslik</h2>
+                <p>@Model.Bolum1Aciklama</p>
+            </div>
+        </article>
+
+        <article class="support-card">
+            <div class="support-icon">02</div>
+            <div>
+                <h2>@Model.Bolum2Baslik</h2>
+                <p>@Model.Bolum2Aciklama</p>
+            </div>
+        </article>
+
+        <article class="support-card">
+            <div class="support-icon">03</div>
+            <div>
+                <h2>@Model.Bolum3Baslik</h2>
+                <p>@Model.Bolum3Aciklama</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="support-bottom">
+        <a asp-controller="Destekler" asp-action="CagriIlanlari">
+            Başvuru Çağrı İlanları
+        </a>
+
+        <a asp-controller="Destekler" asp-action="CagriRehberleri">
+            Başvuru Çağrı Rehberleri
+        </a>
+
+        <a asp-controller="Duyurular" asp-action="DestekDuyurulari">
+            Destek Duyuruları
+        </a>
+    </div>
+</main>
+

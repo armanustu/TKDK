@@ -1,0 +1,302 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.Haber
+
+@{
+    ViewData["Title"] = "Haber Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 28px;
+        }
+
+    .form-card {
+        overflow: hidden;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    }
+
+    .form-card-header {
+        padding: 18px 22px;
+        background: #1e3a5f;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .form-card-body {
+        padding: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #1e3a5f;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+    .form-control {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #fff;
+        color: #374151;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        outline: none;
+    }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+    textarea.form-control {
+        min-height: 220px;
+        resize: vertical;
+        line-height: 1.7;
+    }
+
+    .form-check-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+        color: #374151;
+        font-size: 14px;
+    }
+
+        .form-check-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+    .validation-summary-errors {
+        margin-bottom: 20px;
+        padding: 13px 16px;
+        border: 1px solid #fecaca;
+        border-radius: 6px;
+        background: #fee2e2;
+        color: #991b1b;
+        font-size: 14px;
+    }
+
+    .field-validation-error {
+        display: block;
+        margin-top: 6px;
+        color: #dc2626;
+        font-size: 12px;
+    }
+
+    .input-validation-error {
+        border-color: #dc2626;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 38px;
+        min-width: 100px;
+        padding: 9px 15px;
+        border-radius: 6px;
+        border: none;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    .btn-save {
+        background: #2563eb;
+        color: white;
+    }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+    .btn-back {
+        background: #64748b;
+        color: white;
+    }
+
+        .btn-back:hover {
+            background: #475569;
+            color: white;
+        }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    @@media (max-width: 768px) {
+        .page-container {
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .page-header h1 {
+            font-size: 23px;
+        }
+
+        .form-card-body {
+            padding: 16px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Haber Güncelle</h1>
+
+        <a asp-area="Admin"
+           asp-controller="Haberler"
+           asp-action="Index"
+           class="btn btn-back">
+            Listeye Dön
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            Haber Bilgilerini Düzenle
+        </div>
+
+        <div class="form-card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Haberler"
+                  asp-action="Guncelle"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary-errors"></div>
+
+                <div class="form-group">
+                    <label asp-for="Baslik">Haber Başlığı</label>
+
+                    <input asp-for="Baslik"
+                           class="form-control"
+                           placeholder="Haber başlığını giriniz" />
+
+                    <span asp-validation-for="Baslik"
+                          class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Tarih">Haber Tarihi</label>
+
+                    <input asp-for="Tarih"
+                           type="date"
+                           asp-format="{0:yyyy-MM-dd}"
+                           class="form-control" />
+
+                    <span asp-validation-for="Tarih"
+                          class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Icerik">Haber İçeriği</label>
+
+                    <textarea asp-for="Icerik"
+                              class="form-control"
+                              placeholder="Haber içeriğini giriniz"></textarea>
+
+                    <span asp-validation-for="Icerik"
+                          class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ResimYolu">Resim Yolu (isteğe bağlı)</label>
+
+                    <input asp-for="ResimYolu"
+                           class="form-control"
+                           placeholder="/Resimler/haber.jpg" />
+
+                    <span asp-validation-for="ResimYolu"
+                          class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check-row">
+                        <input asp-for="Aktif" />
+                        <label asp-for="Aktif" style="margin:0;">
+                            Haber yayında olsun
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-area="Admin"
+                       asp-controller="Haberler"
+                       asp-action="Index"
+                       class="btn btn-back">
+                        Vazgeç
+                    </a>
+
+                    <button type="submit" class="btn btn-save">
+                        Değişiklikleri Kaydet
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+```

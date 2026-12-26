@@ -1,0 +1,287 @@
+﻿@model List<TKDK.Entity.Entities.IlKoordinatorlugu>
+
+@{
+    ViewData["Title"] = "İl Koordinatörlükleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .koordinator-page {
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: clamp(15px, 2.5vw, 35px);
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+        .koordinator-page * {
+            box-sizing: border-box;
+        }
+
+        .koordinator-page .page-title {
+            font-size: clamp(22px, 2vw, 32px);
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .koordinator-page .page-lead {
+            font-size: clamp(13px, 1.1vw, 16px);
+            line-height: 1.6;
+        }
+
+    .koordinator-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid #e1e6ed;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .koordinator-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: clamp(11px, 0.95vw, 14px);
+    }
+
+        .koordinator-table th,
+        .koordinator-table td {
+            padding: clamp(8px, 1vw, 14px);
+            text-align: left;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+            word-break: normal;
+            line-height: 1.5;
+        }
+
+        /* Önceki sayfayla aynı başlık arka planı */
+        .koordinator-table th {
+            background: #202020;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .koordinator-table td {
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        .koordinator-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .koordinator-table tbody tr:hover {
+            background: #f6f9fc;
+        }
+
+        .koordinator-table a {
+            display: inline-block;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            color: #1769aa;
+            text-decoration: none;
+        }
+
+            .koordinator-table a:hover {
+                text-decoration: underline;
+            }
+
+        /* Masaüstü sütun genişlikleri */
+        .koordinator-table th:nth-child(1),
+        .koordinator-table td:nth-child(1) {
+            width: 15%;
+        }
+
+        .koordinator-table th:nth-child(2),
+        .koordinator-table td:nth-child(2) {
+            width: 15%;
+        }
+
+        .koordinator-table th:nth-child(3),
+        .koordinator-table td:nth-child(3) {
+            width: 13%;
+        }
+
+        .koordinator-table th:nth-child(4),
+        .koordinator-table td:nth-child(4) {
+            width: 35%;
+        }
+
+        .koordinator-table th:nth-child(5),
+        .koordinator-table td:nth-child(5) {
+            width: 22%;
+        }
+
+    /* Tablet */
+    @@media (max-width: 768px) {
+        .koordinator-page {
+            padding: 15px 10px;
+        }
+
+        .koordinator-table {
+            font-size: 11px;
+        }
+
+            .koordinator-table th,
+            .koordinator-table td {
+                padding: 8px 5px;
+            }
+
+                .koordinator-table th:nth-child(1),
+                .koordinator-table td:nth-child(1) {
+                    width: 16%;
+                }
+
+                .koordinator-table th:nth-child(2),
+                .koordinator-table td:nth-child(2) {
+                    width: 17%;
+                }
+
+                .koordinator-table th:nth-child(3),
+                .koordinator-table td:nth-child(3) {
+                    width: 14%;
+                }
+
+                .koordinator-table th:nth-child(4),
+                .koordinator-table td:nth-child(4) {
+                    width: 31%;
+                }
+
+                .koordinator-table th:nth-child(5),
+                .koordinator-table td:nth-child(5) {
+                    width: 22%;
+                }
+    }
+
+    /* Küçük telefonlar */
+    @@media (max-width: 480px) {
+        .koordinator-page {
+            padding: 12px 7px;
+        }
+
+            .koordinator-page .page-title {
+                font-size: 21px;
+            }
+
+            .koordinator-page .page-lead {
+                font-size: 13px;
+            }
+
+        .koordinator-table {
+            font-size: 10px;
+        }
+
+            .koordinator-table th,
+            .koordinator-table td {
+                padding: 7px 4px;
+                line-height: 1.4;
+            }
+    }
+</style>
+
+<main class="page-main koordinator-page">
+
+    <h1 class="page-title">
+        İl Koordinatörlükleri İletişim Bilgileri
+    </h1>
+
+    <div class="title-line"></div>
+
+    <p class="page-lead">
+        İl koordinatörlüklerinin telefon, faks, adres ve web sitesi bilgileri.
+    </p>
+
+    <div class="koordinator-table-wrap">
+
+        <table class="koordinator-table">
+
+            <thead>
+                <tr>
+                    <th>Şehir</th>
+                    <th>Telefon</th>
+                    <th>Faks</th>
+                    <th>Adres</th>
+                    <th>Web Sitesi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Sehir</td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Telefon))
+                                {
+                                    <a href="tel:@item.Telefon">
+                                        @item.Telefon
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Faks))
+                                {
+                                    @item.Faks
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(item.Adres) ? "-" : item.Adres)
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.WebSitesi))
+                                {
+                                    var web = item.WebSitesi.Trim();
+
+                                    var url = web.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                                    || web.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+                                    ? web
+                                    : "https://" + web;
+
+                                    <a href="@url"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        @web
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding:25px;">
+                            Henüz il koordinatörlüğü kaydı bulunmamaktadır.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>

@@ -1,0 +1,474 @@
+﻿@model List<TKDK.Entity.Entities.Duyuru>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+    /* =========================================
+           ANA SAYFA HABER SLIDER
+           ========================================= */
+
+    .home-slider {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #fff;
+    }
+
+
+    /* BÜYÜK GÖRSEL */
+
+    .home-slider-main {
+        position: relative;
+        width: 100%;
+        height: 330px;
+        overflow: hidden;
+        background: #ddd;
+    }
+
+
+        .home-slider-main > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity .35s ease;
+        }
+
+
+    /* ALTTAKİ SİYAH BAŞLIK ALANI */
+
+    .home-slider-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 18px 22px 20px;
+        background: linear-gradient( to top, rgba(0,0,0,.90), rgba(0,0,0,.70), rgba(0,0,0,.20) );
+        color: #fff;
+    }
+
+
+        /* HABER */
+
+        .home-slider-caption span {
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #9fc65a;
+            letter-spacing: 1px;
+        }
+
+
+        /* ANA BAŞLIK */
+
+        .home-slider-caption h3 {
+            margin: 0 0 5px;
+            font-size: 18px;
+            line-height: 1.35;
+            font-weight: 600;
+            color: #fff;
+        }
+
+
+        /* ALT AÇIKLAMA */
+
+        .home-slider-caption p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #e7e7e7;
+        }
+
+
+    /* =========================================
+           THUMBNAILLER
+           ========================================= */
+
+    .home-slider-thumbnails {
+        display: flex;
+        width: 100%;
+        gap: 4px;
+        padding-top: 4px;
+        overflow: hidden;
+    }
+
+
+    .home-slider-thumb {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        height: 65px;
+        padding: 0;
+        border: 2px solid transparent;
+        background: none;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all .25s ease;
+    }
+
+
+        .home-slider-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+
+
+        /* HOVER */
+
+        .home-slider-thumb:hover img {
+            transform: scale(1.05);
+            opacity: .85;
+        }
+
+
+        /* AKTİF THUMBNAIL */
+
+        .home-slider-thumb.active {
+            border-color: #6d9130;
+        }
+
+
+    /* =========================================
+           MOBİL
+           ========================================= */
+
+    @@media (max-width: 768px) {
+
+        .home-slider-main {
+            height: 300px;
+        }
+
+        .home-slider-caption {
+            padding: 15px;
+        }
+
+            .home-slider-caption h3 {
+                font-size: 16px;
+            }
+
+            .home-slider-caption p {
+                font-size: 12px;
+            }
+
+        .home-slider-thumb {
+            height: 55px;
+        }
+    }
+
+
+    @@media (max-width: 480px) {
+
+        .home-slider-main {
+            height: 240px;
+        }
+
+        .home-slider-caption {
+            padding: 12px;
+        }
+
+            .home-slider-caption span {
+                font-size: 9px;
+            }
+
+            .home-slider-caption h3 {
+                font-size: 14px;
+            }
+
+            .home-slider-caption p {
+                font-size: 11px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+        .home-slider-thumb {
+            height: 45px;
+        }
+    }
+
+</style>
+<section class="hero">
+    <div class="hero-overlay">
+        <p class="eyebrow">TARIM VE KIRSAL KALKINMA</p><h1>Tarım ve Kırsal Kalkınmayı Destekleme Kurumu</h1><p class="hero-text">IPARD destekleri, yatırım çağrıları, duyurular ve başvuru işlemlerine hızlı erişim.</p><a class="btn primary" asp-controller="Destekler" asp-action="CagriIlanlari">Çağrı İlanları</a> <a class="btn ghost" asp-controller="Iletisim" asp-action="YardimMasasi">Yardım Masası</a>
+    </div>
+</section>
+<section class="stats"><div class="stat"><strong>2.040</strong><span>Milyar Avro</span><small>Toplam Kamu Desteği</small></div><div class="stat"><strong>4.283</strong><span>Milyar Avro</span><small>Yatırım Tutarı</small></div><div class="stat"><strong>27.737</strong><span>Proje</span><small>Desteklenen Proje</small></div><div class="stat"><strong>218</strong><span>Milyon Avro</span><small>Ödeme Tutarı</small></div><div class="stat"><strong>14.968</strong><span>Yatırımcı</span><small>Desteklenen</small></div><div class="stat"><strong>7.903</strong><span>Kadın</span><small>Yararlanıcı</small></div><div class="stat"><strong>107.854</strong><span>Çalışan</span><small>İstihdam</small></div></section>
+
+<section class="news-section"><div class="section-heading"><span></span><h2>Haberler ve Duyurular</h2><span></span></div><div class="news-layout">
+
+        <article class="featured">
+
+            <div class="home-slider">
+
+                <!-- BÜYÜK SLIDER -->
+                <div class="home-slider-main">
+
+                    <img id="homeSliderImage"
+                         src="/tkdk_work/assets/haber1.jpg"
+                         alt="Haber">
+
+                    <div class="home-slider-caption">
+
+                        <span id="homeSliderTag">
+                            HABER
+                        </span>
+
+                        <h3 id="homeSliderTitle">
+                            TKDK ile OYAK Arasında İş Birliği Toplantısı Gerçekleştirildi
+                        </h3>
+
+                        <p id="homeSliderDescription">
+                            Kurumsal iş birlikleri ve kırsal kalkınma desteklerine ilişkin güncel gelişmeler.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALT THUMBNAILLER -->
+                <div class="home-slider-thumbnails">
+
+                    <button type="button"
+                            class="home-slider-thumb active"
+                            data-index="0">
+
+                        <img src="/tkdk_work/assets/haber1.jpg"
+                             alt="Haber 1">
+
+                    </button>
+
+
+                    <button type="button"
+                            class="home-slider-thumb"
+                            data-index="1">
+
+                        <img src="/tkdk_work/assets/haber2.jpg"
+                             alt="Haber 2">
+
+                    </button>
+
+
+                    <button type="button"
+                            class="home-slider-thumb"
+                            data-index="2">
+
+                        <img src="/tkdk_work/assets/haber3.jpg"
+                             alt="Haber 3">
+
+                    </button>
+
+
+                    <button type="button"
+                            class="home-slider-thumb"
+                            data-index="3">
+
+                        <img src="/tkdk_work/assets/haber4.jpg"
+                             alt="Haber 4">
+
+                    </button>
+
+
+                    <button type="button"
+                            class="home-slider-thumb"
+                            data-index="4">
+
+                        <img src="/tkdk_work/assets/haber5.jpg"
+                             alt="Haber 5">
+
+                    </button>
+
+
+                    <button type="button"
+                            class="home-slider-thumb"
+                            data-index="5">
+
+                        <img src="/tkdk_work/assets/haber6.jpg"
+                             alt="Haber 6">
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+
+        <div class="notice-list"><div class="notice-head">DUYURULAR</div>
+            @foreach (var duyuru in Model)
+            {
+                <a asp-action="Detay"
+                   asp-controller="Duyurular"
+
+                   asp-route-id="@duyuru.Id">
+
+                    <b>@duyuru.Baslik</b>
+
+                    <span>@duyuru.Ozet</span>
+
+                </a>
+            }
+        </div>
+    </div>
+</section>
+@section Scripts {
+
+    <script>
+
+        const homeSliderData = [
+
+            {
+                image: "/tkdk_work/assets/haber1.jpg",
+                tag: "HABER",
+                title: "TKDK ile OYAK Arasında İş Birliği Toplantısı Gerçekleştirildi",
+                description: "Kurumsal iş birlikleri ve kırsal kalkınma desteklerine ilişkin güncel gelişmeler."
+            },
+
+            {
+                image: "/tkdk_work/assets/haber2.jpg",
+                tag: "HABER",
+                title: "REŞADİYE'DEKİ TKDK DESTEKLİ YATIRIMLAR ELE ALINDI",
+                description: "TKDK destekleri kapsamında gerçekleştirilen yatırımlara ilişkin gelişmeler."
+            },
+
+            {
+                image: "/tkdk_work/assets/haber3.jpg",
+                tag: "HABER",
+                title: "CARBODIGIPARD PROJESİ KAPSAMINDA TEKNİK DEĞERLENDİRME TOPLANTISI",
+                description: "Proje kapsamında gerçekleştirilen teknik değerlendirme toplantısından gelişmeler."
+            },
+
+            {
+                image: "/tkdk_work/assets/haber4.jpg",
+                tag: "HABER",
+                title: "TKDK BAŞKANIMIZDAN ÜRETİCİ ZİYARETİ",
+                description: "TKDK desteklerinden yararlanan üreticilere gerçekleştirilen ziyaret."
+            },
+
+            {
+                image: "/tkdk_work/assets/haber5.jpg",
+                tag: "HABER",
+                title: "ANKARA MİLLETVEKİLİNDEN TKDK ZİYARETİ",
+                description: "TKDK çalışmaları ve kırsal kalkınma destekleri hakkında gerçekleştirilen ziyaret."
+            },
+
+            {
+                image: "/tkdk_work/assets/haber6.jpg",
+                tag: "HABER",
+                title: "YENİ YATIRIMLAR VE KIRSAL KALKINMA DESTEKLERİ",
+                description: "IPARD destekleri kapsamında devam eden yatırımlara ilişkin güncel gelişmeler."
+            }
+
+        ];
+
+
+        let homeSliderIndex = 0;
+
+
+        function homeSliderDegistir(index) {
+
+            homeSliderIndex = index;
+
+            const image =
+                document.getElementById("homeSliderImage");
+
+            const tag =
+                document.getElementById("homeSliderTag");
+
+            const title =
+                document.getElementById("homeSliderTitle");
+
+            const description =
+                document.getElementById("homeSliderDescription");
+
+
+            image.style.opacity = "0";
+
+
+            setTimeout(function () {
+
+                image.src =
+                    homeSliderData[index].image;
+
+                tag.textContent =
+                    homeSliderData[index].tag;
+
+                title.textContent =
+                    homeSliderData[index].title;
+
+                description.textContent =
+                    homeSliderData[index].description;
+
+                image.style.opacity = "1";
+
+            }, 200);
+
+
+            document
+                .querySelectorAll(".home-slider-thumb")
+                .forEach(function (thumb, i) {
+
+                    thumb.classList.toggle(
+                        "active",
+                        i === index
+                    );
+
+                });
+        }
+
+
+        /* THUMBNAIL TIKLAMALARI */
+
+        document
+            .querySelectorAll(".home-slider-thumb")
+            .forEach(function (thumb) {
+
+                thumb.addEventListener("click", function () {
+
+                    const index =
+                        Number(this.dataset.index);
+
+                    homeSliderDegistir(index);
+
+                });
+
+            });
+
+
+        /* OTOMATİK SLIDER */
+
+        setInterval(function () {
+
+            homeSliderIndex++;
+
+            if (
+                homeSliderIndex >=
+                homeSliderData.length
+            ) {
+                homeSliderIndex = 0;
+            }
+
+            homeSliderDegistir(
+                homeSliderIndex
+            );
+
+        }, 5000);
+
+    </script>
+
+}
+        
+
+
+
+

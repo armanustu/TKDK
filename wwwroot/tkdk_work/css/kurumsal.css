@@ -1,0 +1,47 @@
+/* TKDK Kurumsal pages - screenshot-matched responsive layout */
+.k-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#333}
+.k-hero{position:relative;min-height:228px;background-image:linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),url('../assets/kurumsal-hero.jpg');background-size:cover;background-position:center top;overflow:visible}
+.k-header{height:78px;background:rgba(30,30,30,.94);color:#fff;display:flex;align-items:center}
+.k-header-inner{width:min(100%,980px);margin:auto;padding:0 12px;display:flex;align-items:center;gap:20px}
+.k-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;min-width:190px}
+.k-flags{display:flex;gap:3px;align-items:center;font-size:21px}
+.k-logo{font-size:25px;font-weight:800;letter-spacing:1px;line-height:1}
+.k-logo:after{content:'';display:block;width:54px;height:3px;border-radius:50%;background:#fff;margin:5px auto 0;transform:skewX(-25deg)}
+.k-nav{display:flex;align-items:center;gap:0;flex:1;justify-content:flex-end}
+.k-nav>a,.k-nav .nav-item>button{height:42px;border:0;border-top:1px solid rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;text-decoration:none;padding:0 8px;font-size:9px;font-weight:700;display:flex;align-items:center;white-space:nowrap;cursor:pointer}
+.k-nav .nav-item{position:relative}
+.k-nav .nav-item>button span{margin-left:3px;font-size:9px}
+.k-nav .dropdown{display:none;position:absolute;top:42px;left:0;z-index:50;background:#fff;color:#333;min-width:220px;border-top:2px solid #7aa52a;box-shadow:0 7px 18px rgba(0,0,0,.22)}
+.k-nav .dropdown.wide{min-width:330px}
+.k-nav .nav-item:hover .dropdown,.k-nav .nav-item:focus-within .dropdown{display:block}
+.k-nav .dropdown a{display:block;padding:9px 12px;font-size:11px;line-height:1.25;text-decoration:none;color:#333;border-bottom:1px solid #eee}
+.k-nav .dropdown a:hover{background:#f3f7ea;color:#6d9224}
+.k-lang{align-self:flex-start;margin-top:4px;display:flex;gap:3px}.k-lang button{background:none;border:0;color:#fff;font-size:8px}
+.k-mobile{display:none;margin-left:auto;background:transparent;border:1px solid #ddd;color:#fff;border-radius:2px;padding:7px 9px;font-size:18px}
+.k-hero-title{position:absolute;left:0;right:0;top:115px;text-align:center;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45);font-size:28px;font-weight:700}
+.k-hero-title:before,.k-hero-title:after{content:'';display:inline-block;vertical-align:middle;width:40px;height:1px;background:#fff;margin:0 10px;opacity:.8}
+.k-grass{position:absolute;bottom:-1px;left:0;right:0;height:28px;background:linear-gradient(175deg,transparent 0 36%,#fff 37% 100%);clip-path:polygon(0 55%,2% 22%,3% 60%,5% 16%,7% 65%,9% 20%,11% 64%,13% 25%,15% 68%,17% 12%,19% 62%,21% 18%,23% 67%,25% 20%,27% 61%,29% 15%,31% 67%,33% 25%,35% 64%,37% 10%,39% 63%,41% 19%,43% 67%,45% 17%,47% 64%,49% 23%,51% 66%,53% 14%,55% 64%,57% 21%,59% 68%,61% 17%,63% 65%,65% 23%,67% 67%,69% 13%,71% 62%,73% 20%,75% 66%,77% 15%,79% 63%,81% 21%,83% 66%,85% 13%,87% 62%,89% 20%,91% 66%,93% 15%,95% 64%,97% 20%,100% 58%,100% 100%,0 100%)}
+.k-content{width:min(100%,980px);margin:auto;padding:15px 10px 55px}
+.k-breadcrumb{font-size:9px;color:#888;margin:2px 0 16px}.k-breadcrumb a{color:#7aa52a;text-decoration:none}
+.k-panel{border:1px solid #d9d9d9;background:#fff}.k-panel-title{font-size:11px;color:#6d9224;background:#fafafa;border-bottom:1px solid #ddd;padding:12px 16px}
+.k-president{display:grid;grid-template-columns:210px 1fr;gap:25px;padding:16px}.k-president img{width:205px;height:250px;object-fit:cover;display:block}.k-president h2{font-size:12px;color:#173b63;margin:5px 0 8px}.k-president p{font-size:9px;line-height:1.5;margin:0;color:#555}.k-section-title{font-size:19px;font-weight:400;color:#111;margin:12px 0 3px}.k-section-note{font-size:9px;color:#666;line-height:1.5;margin:0 0 10px}.k-list{margin:0;padding-left:20px}.k-list li{font-size:9px;line-height:1.45;margin:3px 0}
+.k-accordion{border:1px solid #ddd}.k-acc-item{border-bottom:1px solid #ddd}.k-acc-item:last-child{border-bottom:0}.k-acc-head{padding:12px 16px;color:#6d9224;background:#fafafa;font-size:13px}.k-acc-body{padding:18px 16px;background:#fff}.k-acc-body.hidden{display:none}
+.k-management{display:grid;grid-template-columns:1fr;gap:7px}.k-management .k-panel{overflow:hidden}
+.k-tabs{border:1px solid #ddd}.k-tab-head{display:flex;flex-wrap:wrap;border-bottom:1px solid #ddd;background:#fff}.k-tab-head button{border:0;border-right:1px solid #eee;background:#fff;color:#6d9224;padding:11px 14px;font-size:9px;cursor:pointer}.k-tab-head button.active{background:#fafafa;color:#3f6510}.k-tab-body{padding:18px 16px}.k-tab-body h3{font-size:12px;font-weight:400;color:#173b63;margin:0 0 7px}.k-tab-body h4{font-size:10px;font-weight:400;color:#222;margin:10px 0 4px}.k-tab-body li{font-size:9px;line-height:1.45;margin:3px 0}
+.k-law-item{border:1px solid #ddd;border-bottom:0}.k-law-item:last-child{border-bottom:1px solid #ddd}.k-law-head{padding:12px 16px;color:#6d9224;font-size:11px;background:#fafafa;cursor:pointer}.k-law-body{padding:10px 18px 14px;background:#fff}.k-law-body ul{margin:0;padding-left:18px}.k-law-body li{font-size:9px;line-height:1.6;margin:2px 0}.k-law-body a{color:#6d9224;text-decoration:none}
+.k-policy-list{border:1px solid #ddd}.k-policy-row{display:block;padding:11px 14px;background:#fafafa;border-bottom:1px solid #ddd;color:#6d9224;text-decoration:none;font-size:10px}.k-policy-row:last-child{border-bottom:0}.k-policy-row:hover{background:#f0f5e8}
+.k-org-wrap{text-align:center;padding:8px 10px 15px}.k-org-img{width:min(100%,620px);height:auto;display:block;margin:auto}
+.k-social{position:fixed;left:7px;top:42%;z-index:80;display:flex;flex-direction:column;gap:9px}.k-social span{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;display:grid;place-items:center;font-size:10px;color:#3d84d6}
+.k-footer{background:#78a52b;color:#fff}.k-footer-inner{width:min(100%,980px);margin:auto;padding:25px 10px;display:grid;grid-template-columns:1.6fr 1fr .8fr 1fr;gap:30px}.k-footer h3{font-size:11px;margin:0 0 9px}.k-footer p,.k-footer a{font-size:9px;line-height:1.7;margin:0;color:#fff;text-decoration:none;display:block}.k-footer-mark{font-size:58px;font-weight:900;color:#e6002d;align-self:center}.k-footer-mark small{display:block;color:#111;font-size:8px;font-weight:700;text-align:center}
+@media(max-width:900px){.k-header{height:64px}.k-header-inner{padding:0 14px}.k-nav{display:none;position:absolute;left:0;right:0;top:64px;background:#202020;flex-direction:column;align-items:stretch;z-index:100}.k-nav.open{display:flex}.k-nav>a,.k-nav .nav-item>button{height:auto;min-height:44px;border-top:0;border-bottom:1px solid #444;padding:12px 15px;font-size:12px;justify-content:space-between}.k-nav .nav-item{display:block}.k-nav .dropdown,.k-nav .dropdown.wide{position:static;min-width:0;box-shadow:none;border-top:0;background:#2a2a2a}.k-nav .nav-item:hover .dropdown{display:none}.k-nav .nav-item.open .dropdown{display:block}.k-nav .dropdown a{color:#eee;padding:11px 24px;font-size:11px}.k-mobile{display:block}.k-lang{display:none}.k-hero{min-height:210px}.k-hero-title{top:103px;font-size:24px}.k-header-inner{min-height:64px}.k-president{grid-template-columns:170px 1fr}.k-president img{width:170px;height:210px}.k-footer-inner{grid-template-columns:1fr 1fr}.k-footer-mark{display:none}}
+@media(max-width:600px){.k-hero{min-height:180px;background-position:center}.k-hero-title{top:93px;font-size:21px}.k-hero-title:before,.k-hero-title:after{width:25px;margin:0 6px}.k-content{padding:12px 12px 40px}.k-president{grid-template-columns:1fr;gap:14px}.k-president img{width:180px;height:220px;margin:auto}.k-president h2{font-size:12px}.k-president p,.k-list li,.k-tab-body li,.k-law-body li{font-size:10px}.k-tab-head{display:block}.k-tab-head button{display:block;width:100%;text-align:left;border-right:0;border-bottom:1px solid #eee}.k-tab-head button:last-child{border-bottom:0}.k-footer-inner{grid-template-columns:1fr;gap:18px}.k-social{display:none}.k-org-img{width:100%}.k-section-title{font-size:18px}}
+
+/* Common navigation: identical placement and sizing on every page. */
+.k-page .site-header{height:72px;background:#202020;color:#fff;position:relative;z-index:1000;box-shadow:none}
+.k-page .site-header .header-inner{max-width:1280px;margin:auto;min-height:72px;display:flex;align-items:center;gap:22px;padding:0 20px}
+.k-page .site-header .brand{min-width:135px}
+.k-page .site-header .main-nav{display:flex;align-items:stretch;justify-content:center;gap:2px;flex:1;height:72px}
+.k-page .site-header .main-nav>a,.k-page .site-header .nav-item>button{height:72px;padding:0 10px;font-size:11px}
+.k-page .site-header .dropdown{top:72px}
+@media(max-width:1050px){.k-page .site-header .main-nav>a,.k-page .site-header .nav-item>button{padding:0 6px;font-size:9px}}
+@media(max-width:800px){.k-page .site-header{height:62px}.k-page .site-header .header-inner{min-height:62px;padding:0 12px}.k-page .site-header .main-nav{height:auto}.k-page .site-header .main-nav>a,.k-page .site-header .nav-item>button{height:auto;padding:13px 10px;font-size:12px}.k-page .site-header .dropdown{top:auto}}

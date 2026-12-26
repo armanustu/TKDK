@@ -1,0 +1,299 @@
+﻿@model List<TKDK.Entity.Entities.Yonetim>
+
+@{
+    ViewData["Title"] = "Yönetim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var baskan = ViewBag.Baskan as TKDK.Entity.Entities.Baskanlik;
+}
+
+<main class="k-content">
+
+    <div class="k-management">
+
+        <!-- BAŞKAN -->
+        @if (baskan != null)
+        {
+            <div class="k-panel">
+
+                <div class="k-panel-title">
+                    Başkan
+                </div>
+
+                <div class="k-president">
+
+                    <div class="president-image">
+
+                        @if (!string.IsNullOrEmpty(baskan.ResimUrl))
+                        {
+                            <img src="@baskan.ResimUrl"
+                                 alt="@baskan.AdSoyad">
+                        }
+
+                    </div>
+
+                    <div class="president-info">
+
+                        <h2>
+                            @baskan.Unvan / @baskan.AdSoyad
+                        </h2>
+
+                        <p>
+                            @baskan.Aciklama
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+
+        <!-- YÖNETİCİLER -->
+        @foreach (var yonetim in Model)
+        {
+            <div class="k-panel yonetim-panel">
+
+                <!-- YÖNETİM BAŞLIĞI -->
+                <div class="k-panel-title yonetim-baslik"
+                     onclick="yonetimAc(this)">
+
+                    @yonetim.Baslik
+
+                </div>
+
+
+                <!-- YÖNETİM DETAYI -->
+                <div class="yonetim-detay">
+
+                    <div class="yonetim-icerik">
+
+                        @if (!string.IsNullOrEmpty(yonetim.ResimUrl))
+                        {
+                            <div class="yonetim-resim">
+
+                                <img src="@yonetim.ResimUrl"
+                                     alt="@yonetim.AdSoyad">
+
+                            </div>
+                        }
+
+                        <div class="yonetim-bilgi">
+
+                            @if (!string.IsNullOrEmpty(yonetim.AdSoyad))
+                            {
+                                <h2>
+                                    @yonetim.Unvan / @yonetim.AdSoyad
+                                </h2>
+                            }
+
+                            @if (!string.IsNullOrEmpty(yonetim.Aciklama))
+                            {
+                                <p>
+                                    @yonetim.Aciklama
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(yonetim.Aciklama2))
+                            {
+                                <p>
+                                    @yonetim.Aciklama2
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(yonetim.GorevYetkiSorumluluklar))
+                            {
+                                <div class="gorevler">
+                                    @Html.Raw(yonetim.GorevYetkiSorumluluklar)
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</main>
+
+
+<style>
+
+    .k-management {
+        max-width: 1140px;
+        margin: 45px auto;
+    }
+
+    .k-panel {
+        border: 1px solid #d8d8d8;
+        margin-bottom: 6px;
+        background: #fff;
+    }
+
+    .k-panel-title {
+        min-height: 40px;
+        padding: 11px 15px;
+
+        display: flex;
+        align-items: center;
+
+        border-bottom: 1px solid #d8d8d8;
+
+        color: #6d9224;
+
+        font-size: 13px;
+        font-weight: 400;
+
+        background: #fafafa;
+    }
+
+
+    /* BAŞKAN */
+
+    .k-president {
+        display: flex;
+        gap: 65px;
+        padding: 27px 30px 15px 30px;
+        align-items: flex-start;
+    }
+
+    .president-image img {
+        width: 120px;
+        height: 145px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .president-info {
+        flex: 1;
+    }
+
+    .president-info h2 {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+        font-weight: 400;
+        color: #111;
+    }
+
+    .president-info p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+
+    /* YÖNETİM BAŞLIKLARI */
+
+    .yonetim-baslik {
+        cursor: pointer;
+    }
+
+    .yonetim-baslik:hover {
+        background: #f5f5f5;
+    }
+
+
+    /* YÖNETİM DETAY */
+
+    .yonetim-detay {
+        display: none;
+        border-top: 1px solid #ddd;
+        background: #fff;
+    }
+
+    .yonetim-panel.acik .yonetim-detay {
+        display: block;
+    }
+
+    .yonetim-icerik {
+        display: flex;
+        gap: 65px;
+        padding: 27px 30px;
+    }
+
+    .yonetim-resim img {
+        width: 120px;
+        height: 145px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .yonetim-bilgi {
+        flex: 1;
+    }
+
+    .yonetim-bilgi h2 {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+        font-weight: 400;
+        color: #111;
+    }
+
+    .yonetim-bilgi p {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .gorevler {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+
+    /* MOBİL */
+
+    @@media (max-width: 768px) {
+
+        .k-management {
+            margin: 20px 12px;
+        }
+
+        .k-president,
+        .yonetim-icerik {
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .president-image img,
+        .yonetim-resim img {
+            width: 110px;
+            height: 130px;
+        }
+
+        .president-info h2,
+        .yonetim-bilgi h2 {
+            font-size: 17px;
+        }
+
+        .president-info p,
+        .yonetim-bilgi p {
+            font-size: 13px;
+        }
+
+    }
+
+</style>
+
+
+<script>
+
+    function yonetimAc(element) {
+
+        var panel = element.closest(".yonetim-panel");
+
+        panel.classList.toggle("acik");
+
+    }
+
+</script>

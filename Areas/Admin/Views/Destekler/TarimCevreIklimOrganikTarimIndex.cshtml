@@ -1,0 +1,246 @@
+﻿
+@model List<TKDK.Entity.Entities.TarimCevreIklimOrganikTarim>
+
+@{
+    ViewData["Title"] = "Tarım-Çevre İklim ve Organik Tarım Paneli";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .admin-container {
+        max-width: 1250px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .admin-header h1 {
+            font-size: 25px;
+            color: #244b35;
+            margin: 0;
+        }
+
+    .table-wrapper {
+        overflow-x: auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px #00000012;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e7e7e7;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: #244b35;
+            color: white;
+        }
+
+        .admin-table img {
+            width: 90px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 78px;
+        padding: 8px 10px;
+        border-radius: 5px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .detail-btn {
+        background: #2878a8;
+    }
+
+    .edit-btn {
+        background: #d49a20;
+    }
+
+    .delete-btn {
+        background: #b63838;
+    }
+
+    .status-active {
+        color: #19713b;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #b63838;
+        font-weight: bold;
+    }
+
+    .alert-success {
+        padding: 12px;
+        margin-bottom: 20px;
+        background: #e4f5e9;
+        color: #205b32;
+        border-radius: 6px;
+    }
+
+    @@media (max-width: 600px) {
+        .admin-header h1 {
+            font-size: 21px;
+        }
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background-color: #287747;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        border: 1px solid #287747;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+    }
+
+        .btn-add:hover {
+            background-color: #1f5c36;
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
+</style>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Tarım-Çevre İklim ve Organik Tarım Paneli</h1>
+    </div>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert-success">@TempData["Basarili"]</div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert-error">
+            @TempData["Hata"]
+        </div>
+    }
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Görsel</th>
+                    <th>Sayfa Başlığı</th>
+                    <th>Sıra</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.ResimUrl))
+                                {
+                                    <img src="@Url.Content(item.ResimUrl)"
+                                         alt="Tedbir görseli" />
+                                }
+                                else
+                                {
+                                    <span>Görsel yok</span>
+                                }
+                            </td>
+                            <td>@item.SayfaBasligi</td>
+                            <td>@item.Sira</td>
+                            <td>
+                                @if (item.Aktif)
+                                {
+                                    <span class="status-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="status-passive">Pasif</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a class="action-btn detail-btn"
+                                       asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="TarimCevreIklimOrganikTarimDetay"
+                                       asp-route-id="@item.Id">Detay</a>
+
+                                    <a class="action-btn edit-btn"
+                                       asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="TarimCevreIklimOrganikTarimGuncelle"
+                                       asp-route-id="@item.Id">Güncelle</a>
+                                    <a class="action-btn delete-btn"
+                                       asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="TarimCevreIklimOrganikTarimSil"
+                                       asp-route-id="@item.Id">
+                                        Sil
+                                    </a>
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="TarimCevreIklimOrganikTarimEkle"
+                                       class="btn-add">
+                                        <span>+</span> Yeni Kayıt Ekle
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">Henüz kayıt bulunmuyor.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

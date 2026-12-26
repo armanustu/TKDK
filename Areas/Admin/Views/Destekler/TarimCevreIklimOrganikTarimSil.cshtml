@@ -1,0 +1,125 @@
+﻿@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = "TarimCevre Iklim Organik Tarim Kaydını Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tedbir Kaydını Sil</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f2f5f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .delete-container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+            .delete-container h1 {
+                color: #a52c2c;
+                font-size: 25px;
+                margin-top: 0;
+            }
+
+        .warning {
+            padding: 14px;
+            margin: 20px 0;
+            background: #fff0f0;
+            border: 1px solid #efc5c5;
+            border-radius: 6px;
+            color: #8d2525;
+        }
+
+        .record-title {
+            padding: 15px;
+            background: #f5f6f5;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: #b52e2e;
+        }
+
+        .btn-back {
+            background: #5c665f;
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <h1>Kayıt Silme Onayı</h1>
+
+        <div class="warning">
+            Bu kaydı silmek istediğinizden emin misiniz?
+            Bu işlem geri alınamaz.
+        </div>
+
+        <div class="record-title">
+            <strong>ID:</strong> @Model.Id
+            <br />
+            <br />
+            <strong>Sayfa başlığı:</strong> @Model.SayfaBasligi
+        </div>
+
+        <div class="actions">
+            <form asp-area="Admin"
+                  asp-controller="Destekler"
+                  asp-action="TarimCevreIklimOrganikTarimSil"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="btn btn-delete">
+                    Evet, Kaydı Sil
+                </button>
+            </form>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="TarimCevreIklimOrganikTarimIndex"
+               class="btn btn-back">
+                Vazgeç
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+```

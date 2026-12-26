@@ -1,0 +1,286 @@
+﻿@model TKDK.Entity.Entities.OdemeDokumani
+
+@{
+    ViewData["Title"] = "Ödeme Dokümanı Detay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .odeme-detail-page {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .odeme-detail-header {
+        background: linear-gradient(135deg, #155b39, #21834b);
+        color: white;
+        padding: 27px 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+        .odeme-detail-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 7px;
+        }
+
+        .odeme-detail-header p {
+            margin: 0;
+            opacity: .9;
+            font-size: 14px;
+        }
+
+    .odeme-detail-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        border: 1px solid #e8eee9;
+    }
+
+    .odeme-detail-title {
+        font-size: 19px;
+        color: #173d2b;
+        font-weight: 700;
+        border-bottom: 1px solid #e5ece7;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .odeme-detail-row {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 15px;
+        padding: 16px 10px;
+        border-bottom: 1px solid #edf1ed;
+    }
+
+    .odeme-detail-label {
+        color: #6b786e;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .odeme-detail-value {
+        color: #263b2e;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .odeme-status {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .odeme-active {
+        background: #dff5e6;
+        color: #16713c;
+    }
+
+    .odeme-passive {
+        background: #fce8e8;
+        color: #b42318;
+    }
+
+    .odeme-pdf-box {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        background: #f5faf6;
+        border: 1px solid #dcece0;
+        border-radius: 12px;
+        padding: 18px;
+        margin-top: 22px;
+    }
+
+    .odeme-pdf-icon {
+        font-size: 40px;
+        color: #d94343;
+    }
+
+    .odeme-pdf-box strong {
+        display: block;
+        color: #173d2b;
+        margin-bottom: 5px;
+    }
+
+    .odeme-pdf-box a {
+        color: #21834b;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .odeme-detail-buttons {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-top: 1px solid #e8eee9;
+        padding-top: 22px;
+        margin-top: 25px;
+    }
+
+    .odeme-btn {
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .odeme-btn-back {
+        background: #edf1ee;
+        color: #34483b;
+    }
+
+    .odeme-btn-edit {
+        background: #e99b20;
+        color: white;
+    }
+
+    .odeme-btn:hover {
+        opacity: .88;
+        color: inherit;
+    }
+
+    .odeme-btn-edit:hover {
+        color: white;
+    }
+
+    @@media (max-width: 768px) {
+        .odeme-detail-page {
+            margin: 20px auto;
+            padding: 0 13px;
+        }
+
+        .odeme-detail-header {
+            padding: 20px;
+        }
+
+            .odeme-detail-header h2 {
+                font-size: 20px;
+            }
+
+        .odeme-detail-card {
+            padding: 19px;
+        }
+
+        .odeme-detail-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+            padding: 13px 5px;
+        }
+
+        .odeme-pdf-box {
+            align-items: flex-start;
+            padding: 14px;
+        }
+
+        .odeme-detail-buttons {
+            flex-direction: column-reverse;
+        }
+
+        .odeme-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="odeme-detail-page">
+
+    <div class="odeme-detail-header">
+        <h2><i class="fas fa-file-alt me-2"></i>Ödeme Dokümanı Detayı</h2>
+        <p>Seçilen ödeme dokümanına ait kayıt bilgileri.</p>
+    </div>
+
+    <div class="odeme-detail-card">
+
+        <div class="odeme-detail-title">
+            <i class="fas fa-info-circle me-2"></i>Doküman Bilgileri
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Kayıt Numarası</div>
+            <div class="odeme-detail-value">#@Model.Id</div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Doküman Başlığı</div>
+            <div class="odeme-detail-value fw-bold">@Model.Baslik</div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Açıklama</div>
+            <div class="odeme-detail-value">
+                @if (!string.IsNullOrWhiteSpace(Model.Aciklama))
+                {
+                    @Model.Aciklama
+                }
+                else
+                {
+                    <span class="text-muted">Açıklama girilmemiş.</span>
+                }
+            </div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Kategori</div>
+            <div class="odeme-detail-value">@Model.Kategori</div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Yayın Tarihi</div>
+            <div class="odeme-detail-value">@Model.YayinTarihi.ToString("dd.MM.yyyy HH:mm")</div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Sıralama</div>
+            <div class="odeme-detail-value">@Model.Sira</div>
+        </div>
+
+        <div class="odeme-detail-row">
+            <div class="odeme-detail-label">Yayın Durumu</div>
+            <div class="odeme-detail-value">
+                @if (Model.Aktif)
+                {
+                    <span class="odeme-status odeme-active">Aktif</span>
+                }
+                else
+                {
+                    <span class="odeme-status odeme-passive">Pasif</span>
+                }
+            </div>
+        </div>
+
+        <div class="odeme-pdf-box">
+            <div class="odeme-pdf-icon">
+                <i class="fas fa-file-pdf"></i>
+            </div>
+            <div>
+                <strong>PDF Dokümanı</strong>
+                <a href="@Model.DosyaUrl" target="_blank" rel="noopener">
+                    <i class="fas fa-external-link-alt me-1"></i>PDF Dosyasını Görüntüle
+                </a>
+            </div>
+        </div>
+
+        <div class="odeme-detail-buttons">
+            <a asp-action="Index" class="odeme-btn odeme-btn-back">
+                <i class="fas fa-arrow-left"></i> Listeye Dön
+            </a>
+
+            <a asp-action="Guncelle" asp-route-id="@Model.Id"
+               class="odeme-btn odeme-btn-edit">
+                <i class="fas fa-edit"></i> Dokümanı Güncelle
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,299 @@
+﻿@model List<TKDK.Entity.Entities.IlKoordinatorlugu>
+
+@{
+    ViewData["Title"] = "İl Koordinatörlükleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ilko-page {
+        width: 100%;
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 35px 20px 50px;
+        box-sizing: border-box;
+    }
+
+        .ilko-page *,
+        .ilko-page *::before,
+        .ilko-page *::after {
+            box-sizing: border-box;
+        }
+
+    .ilko-title {
+        margin: 0;
+        color: #173d2b;
+        font-size: clamp(23px, 3vw, 32px);
+        font-weight: 700;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .ilko-title-line {
+        width: 75px;
+        height: 4px;
+        margin: 16px 0;
+        background: #27834c;
+        border-radius: 5px;
+    }
+
+    .ilko-lead {
+        margin: 0 0 28px;
+        color: #5b6470;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .ilko-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 4px 16px #0000000a;
+    }
+
+    .ilko-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+        .ilko-table th {
+            padding: 15px 12px;
+            background: #1e3a5f;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .ilko-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.65;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .ilko-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .ilko-table tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        .ilko-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    .ilko-city {
+        color: #173d2b !important;
+        font-weight: 700;
+    }
+
+    .ilko-phone {
+        white-space: normal;
+    }
+
+    .ilko-website {
+        color: #2563eb;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+        .ilko-website:hover {
+            text-decoration: underline;
+        }
+
+    .ilko-empty {
+        padding: 25px;
+        text-align: center;
+        color: #6b7280;
+        background: #f8fafc;
+        border-radius: 8px;
+    }
+
+    /* Telefon ve küçük tablet görünümü */
+    @@media (max-width: 767px) {
+        .ilko-page {
+            padding: 25px 12px 35px;
+        }
+
+        .ilko-lead {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .ilko-table-wrap {
+            overflow: visible;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .ilko-table,
+        .ilko-table tbody {
+            display: block;
+            width: 100%;
+        }
+
+            .ilko-table thead {
+                display: none;
+            }
+
+            .ilko-table tbody tr {
+                display: block;
+                width: 100%;
+                margin-bottom: 16px;
+                padding: 8px 15px;
+                background: #ffffff !important;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                box-shadow: 0 3px 12px #0000000a;
+            }
+
+                .ilko-table tbody tr:hover {
+                    background: #ffffff;
+                }
+
+            .ilko-table td {
+                display: grid;
+                grid-template-columns: minmax(90px, 34%) minmax(0, 1fr);
+                gap: 10px;
+                width: 100%;
+                padding: 12px 0;
+                border-bottom: 1px solid #edf0f4;
+                font-size: 14px;
+            }
+
+                .ilko-table td:last-child {
+                    border-bottom: none;
+                }
+
+                .ilko-table td::before {
+                    content: attr(data-label);
+                    color: #1e3a5f;
+                    font-weight: 700;
+                    overflow-wrap: anywhere;
+                }
+
+        .ilko-city {
+            font-size: 15px !important;
+        }
+    }
+
+    @@media (max-width: 380px) {
+        .ilko-page {
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .ilko-table tbody tr {
+            padding-right: 11px;
+            padding-left: 11px;
+        }
+
+        .ilko-table td {
+            grid-template-columns: 1fr;
+            gap: 5px;
+        }
+    }
+</style>
+
+<main class="ilko-page">
+
+    <h1 class="ilko-title">
+        İl Koordinatörlükleri İletişim Bilgileri
+    </h1>
+
+    <div class="ilko-title-line"></div>
+
+    <p class="ilko-lead">
+        İl koordinatörlüklerinin telefon, faks, adres ve web sitesi bilgileri.
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="ilko-table-wrap">
+            <table class="ilko-table">
+                <thead>
+                    <tr>
+                        <th style="width: 17%;">Şehir</th>
+                        <th style="width: 14%;">Telefon</th>
+                        <th style="width: 13%;">Faks</th>
+                        <th style="width: 34%;">Adres</th>
+                        <th style="width: 22%;">Web Sitesi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ilko-city" data-label="Şehir">
+                                @item.Sehir
+                            </td>
+
+                            <td class="ilko-phone" data-label="Telefon">
+                                @if (!string.IsNullOrWhiteSpace(item.Telefon))
+                                {
+                                    <a href="tel:@item.Telefon" class="ilko-website">
+                                        @item.Telefon
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>Belirtilmemiş</span>
+                                }
+                            </td>
+
+                            <td class="ilko-phone" data-label="Faks">
+                                @item.Faks
+                            </td>
+
+                            <td data-label="Adres">
+                                @item.Adres
+                            </td>
+
+                            <td data-label="Web Sitesi">
+                                @if (!string.IsNullOrWhiteSpace(item.WebSitesi))
+                                {
+                                    var webUrl = item.WebSitesi.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                                    || item.WebSitesi.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+                                    ? item.WebSitesi
+                                    : "https://" + item.WebSitesi;
+
+                                    <a href="@webUrl"
+                                       class="ilko-website"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        @item.WebSitesi
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>Belirtilmemiş</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ilko-empty">
+            Henüz yayınlanmış il koordinatörlüğü kaydı bulunmuyor.
+        </div>
+    }
+
+</main>
+```

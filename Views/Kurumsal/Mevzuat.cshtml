@@ -1,0 +1,251 @@
+﻿
+@model List<TKDK.Entity.Entities.Mevzuat>
+
+@{
+    ViewData["Title"] = "Mevzuat";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+  
+    var kategoriler = new[]
+    {
+        new { Kod = "kanunlar", Baslik = "A. Kanunlar" },
+        new { Kod = "yonetmelikler", Baslik = "B. Yönetmelikler" },
+        new { Kod = "ipard1", Baslik = "C. IPARD I" },
+        new { Kod = "ipard2", Baslik = "D. IPARD II" },
+        new { Kod = "ipard3", Baslik = "E. IPARD III" }
+    };
+}
+
+<div class="k-page mevzuat-page">
+
+    <!-- SOSYAL MEDYA -->
+    <div class="k-social">
+        <span>f</span>
+        <span>♥</span>
+        <span>◎</span>
+        <span>▶</span>
+        <span>➤</span>
+        <span>bp</span>
+    </div>
+
+    <!-- MEVZUAT İÇERİĞİ -->
+    <main class="k-content mevzuat-content">
+
+        @foreach (var kategori in kategoriler)
+        {
+            var kayitlar = Model?
+                .Where(x => x.Aktif &&
+                    string.Equals(
+                        x.Kategori?.Trim(),
+                        kategori.Kod,
+                        StringComparison.OrdinalIgnoreCase))
+                .OrderBy(x => x.Sira)
+                .ToList();
+
+            <section class="k-law-item">
+
+                <div class="k-law-head">
+                    @kategori.Baslik
+                </div>
+
+                <div class="k-law-body">
+
+                    @if (kayitlar != null && kayitlar.Any())
+                    {
+                        <ul>
+                            @foreach (var mevzuat in kayitlar)
+                            {
+                                <li>
+                                    @if (!string.IsNullOrWhiteSpace(mevzuat.DosyaUrl))
+                                    {
+                                        <a href="@mevzuat.DosyaUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            @mevzuat.Baslik
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="mevzuat-baslik">
+                                            @mevzuat.Baslik
+                                        </span>
+                                    }
+
+                                    @if (!string.IsNullOrWhiteSpace(mevzuat.Aciklama))
+                                    {
+                                        <p class="k-law-description">
+                                            @mevzuat.Aciklama
+                                        </p>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="k-law-empty">
+                            Bu kategoride henüz mevzuat kaydı bulunmuyor.
+                        </p>
+                    }
+
+                </div>
+            </section>
+        }
+
+    </main>
+</div>
+<style>
+
+/* Sayfa genel görünümü */
+.mevzuat-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.mevzuat-page *,
+.mevzuat-page *::before,
+.mevzuat-page *::after {
+    box-sizing: border-box;
+}
+
+/* İçerik alanı */
+.mevzuat-page .mevzuat-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 30px;
+}
+
+/* Kategori kutuları: aralarında boşluk yok */
+.mevzuat-page .k-law-item {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #245a38;
+    border-bottom: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background:blue;
+}
+
+/* Son kutunun alt kenarlığı */
+.mevzuat-page .k-law-item:last-child {
+    border-bottom: 1px solid #245a38;
+}
+
+/* Tüm kategori başlıkları yeşil */
+.mevzuat-page .k-law-head {
+    margin: 0;
+    padding: 14px 18px;
+            background: #7aa52a;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Kategori içeriği */
+.mevzuat-page .k-law-body {
+    width: 100%;
+    margin: 0;
+    padding: 16px 20px;
+    background: #fff;
+}
+
+.mevzuat-page .k-law-body ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.mevzuat-page .k-law-body li {
+    margin: 0 0 10px;
+    padding: 0;
+    line-height: 1.6;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.mevzuat-page .k-law-body li:last-child {
+    margin-bottom: 0;
+}
+
+/* Mevzuat bağlantıları */
+.mevzuat-page .k-law-body a,
+.mevzuat-page .mevzuat-baslik {
+    color: #245a38;
+    overflow-wrap: anywhere;
+}
+
+.mevzuat-page .k-law-body a {
+    text-decoration: none;
+}
+
+.mevzuat-page .k-law-body a:hover {
+    text-decoration: underline;
+}
+
+.mevzuat-page .k-law-description {
+    margin: 4px 0 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mevzuat-page .k-law-empty {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Tablet */
+@@media screen and (max-width: 768px) {
+    .mevzuat-page .mevzuat-content {
+        padding: 15px 12px 25px;
+    }
+
+    .mevzuat-page .k-law-head {
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .mevzuat-page .k-law-body {
+        padding: 13px 14px;
+    }
+
+    .mevzuat-page .k-law-body li {
+        font-size: 14px;
+    }
+}
+
+/* Telefon */
+@@media screen and (max-width: 480px) {
+    .mevzuat-page .mevzuat-content {
+        padding: 10px 8px 20px;
+    }
+
+    .mevzuat-page .k-law-head {
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .mevzuat-page .k-law-body {
+        padding: 12px;
+    }
+
+    .mevzuat-page .k-law-body ul {
+        padding-left: 18px;
+    }
+
+    .mevzuat-page .k-law-body li {
+        margin-bottom: 9px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .mevzuat-page .k-law-description,
+    .mevzuat-page .k-law-empty {
+        font-size: 13px;
+    }
+</style>

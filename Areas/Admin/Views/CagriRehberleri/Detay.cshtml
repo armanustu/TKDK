@@ -1,0 +1,170 @@
+﻿
+@model TKDK.Entity.Entities.CagriRehberi
+
+@{
+    ViewData["Title"] = "Başvuru Rehberi Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .detail-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .detail-card {
+        background: #fff;
+        border: 1px solid #e3e9e5;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 22px #0000000c;
+    }
+
+    .detail-header {
+        background: #174d35;
+        color: white;
+        padding: 25px;
+    }
+
+    .detail-header h1 {
+        margin: 0;
+        font-size: 25px;
+    }
+
+    .detail-body {
+        padding: 25px;
+    }
+
+    .detail-row {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #edf0ee;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-label {
+        color: #475467;
+        font-weight: bold;
+    }
+
+    .detail-value {
+        color: #24352c;
+        white-space: pre-wrap;
+    }
+
+    .detail-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-detail-action {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-update { background: #d99717; }
+    .btn-back { background: #475467; }
+    .btn-file { background: #176b45; }
+
+    @@media (max-width: 600px) {
+        .detail-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+    }
+</style>
+
+<div class="detail-container">
+    <div class="detail-card">
+        <div class="detail-header">
+            <h1>Başvuru Rehberi Detayı</h1>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-row">
+                <div class="detail-label">Kayıt No</div>
+                <div class="detail-value">@Model.Id</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Başlık</div>
+                <div class="detail-value">@Model.Baslik</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Açıklama</div>
+                <div class="detail-value">
+                    @(string.IsNullOrWhiteSpace(Model.Aciklama)
+                        ? "Açıklama girilmemiş."
+                        : Model.Aciklama)
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Dosya bağlantısı</div>
+                <div class="detail-value">
+                    @if (!string.IsNullOrWhiteSpace(Model.DosyaUrl))
+                    {
+                        <a href="@Url.Content(Model.DosyaUrl)"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Rehberi görüntüle
+                        </a>
+                        <div>@Model.DosyaUrl</div>
+                    }
+                    else
+                    {
+                        <span>Dosya eklenmemiş.</span>
+                    }
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Yayın tarihi</div>
+                <div class="detail-value">
+                    @Model.YayinTarihi.ToString("dd.MM.yyyy")
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Sıra</div>
+                <div class="detail-value">@Model.Sira</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Durum</div>
+                <div class="detail-value">
+                    @(Model.Aktif ? "Aktif" : "Pasif")
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a asp-area="Admin"
+                   asp-controller="CagriRehberleri"
+                   asp-action="Guncelle"
+                   asp-route-id="@Model.Id"
+                   class="btn-detail-action btn-update">
+                    Güncelle
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="CagriRehberleri"
+                   asp-action="Index"
+                   class="btn-detail-action btn-back">
+                    Listeye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+﻿@model List<TKDK.Entity.Entities.TarimBalikcilikUrunu>
+
+@{
+    ViewData["Title"] = "TarimBalikcilikUrunleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Yalnızca mobil görünüm */
+    @@media (max-width: 576px) {
+
+        .sector-page {
+            width: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+            box-sizing: border-box;
+        }
+
+        .sector-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            width: 100%;
+            gap: 16px;
+        }
+
+        .sector-card {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .sector-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2.08 / 1;
+            background-size: cover;
+            background-position: center;
+        }
+    }
+</style>
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/Resimler/hero.jpg')">
+    <div>
+        <span>103 NOLU TEDBİR SEKTÖRLER</span>
+
+        <h1>
+            Tarım ve Balıkçılık Ürünlerinin İşlenmesi ve Pazarlanması ile
+            İlgili Fiziki Varlıklara Yönelik Yatırımlar (103)
+        </h1>
+    </div>
+</section>
+
+<main class="sector-page">
+
+    <p class="reference-note">
+        İlgili tedbir kapsamında desteklenen yatırım sektörleri.
+    </p>
+
+    <div class="sector-grid">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var urun in Model)
+            {
+                <a class="sector-card" href="#">
+
+                    <div class="sector-image"
+                         style="background-image:linear-gradient(#0001,#0001),url('@Url.Content(urun.ResimUrl)')">
+                    </div>
+
+                    <h2>@urun.Baslik</h2>
+
+                    <p>@urun.Aciklama</p>
+
+                </a>
+            }
+        }
+        else
+        {
+            <p>Henüz gösterilecek aktif sektör bulunmuyor.</p>
+        }
+
+    </div>
+
+</main>

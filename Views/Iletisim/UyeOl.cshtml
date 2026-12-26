@@ -1,0 +1,202 @@
+﻿@model TKDK.Models.UyeOlViewModel
+
+@{
+    ViewData["Title"] = "Üye Ol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="page-main">
+
+    <h1 class="page-title">Üye Ol</h1>
+    <div class="title-line"></div>
+
+    @if (TempData["BasariliMesaj"] != null)
+    {
+        <div class="alert alert-success"
+             style="background-color: #d1e7dd !important;
+                    color: #0f5132 !important;
+                    border: 1px solid #a3cfbb !important;
+                    border-left: 5px solid #198754 !important;
+                    padding: 15px 20px;
+                    margin: 20px 0;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    display: block;">
+            ✓ @TempData["BasariliMesaj"]
+        </div>
+    }
+
+    <div class="form-card">
+
+        <form asp-controller="Iletisim"
+              asp-action="UyeOl"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label asp-for="KisiTuru">Kişi Türü</label>
+                    <select asp-for="KisiTuru">
+                        <option value="GercekKisi">Gerçek Kişi</option>
+                        <option value="TuzelKisi">Tüzel Kişi</option>
+                    </select>
+                    <span asp-validation-for="KisiTuru"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="TcKimlikNo">TC Kimlik No</label>
+                    <input asp-for="TcKimlikNo"
+                           placeholder="TC Kimlik No"
+                           maxlength="11"
+                           inputmode="numeric" />
+                    <span asp-validation-for="TcKimlikNo"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Ad">Ad</label>
+                    <input asp-for="Ad" />
+                    <span asp-validation-for="Ad"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Soyad">Soyad</label>
+                    <input asp-for="Soyad" />
+                    <span asp-validation-for="Soyad"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="DogumTarihi">Doğum Tarihi</label>
+                    <input asp-for="DogumTarihi" type="date" />
+                    <span asp-validation-for="DogumTarihi"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Telefon">Telefon</label>
+                    <input asp-for="Telefon"
+                           type="tel"
+                           placeholder="05XX XXX XX XX" />
+                    <span asp-validation-for="Telefon"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="EPosta">E-Posta</label>
+                    <input asp-for="EPosta" type="email" />
+                    <span asp-validation-for="EPosta"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Il">İl</label>
+                    <select asp-for="Il">
+                        <option value="">Seçiniz</option>
+                        <option value="Ankara">Ankara</option>
+                        <option value="İzmir">İzmir</option>
+                        <option value="Konya">Konya</option>
+                    </select>
+                    <span asp-validation-for="Il"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Ilce">İlçe</label>
+                    <input asp-for="Ilce" />
+                    <span asp-validation-for="Ilce"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field full">
+                    <label asp-for="Adres">Adres</label>
+                    <input asp-for="Adres" />
+                    <span asp-validation-for="Adres"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="BasvuruTuru">Başvuru Türü</label>
+                    <select asp-for="BasvuruTuru">
+                        <option value="">Seçiniz</option>
+                        <option value="Soru">Soru</option>
+                        <option value="Şikayet">Şikayet</option>
+                        <option value="Talep">Talep</option>
+                    </select>
+                    <span asp-validation-for="BasvuruTuru"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="IlKoordinatorlugu">
+                        İl Koordinatörlüğü
+                    </label>
+                    <select asp-for="IlKoordinatorlugu">
+                        <option value="">Seçiniz</option>
+                        <option value="Ankara">Ankara</option>
+                        <option value="İzmir">İzmir</option>
+                        <option value="Konya">Konya</option>
+                    </select>
+                    <span asp-validation-for="IlKoordinatorlugu"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field full">
+                    <label asp-for="Mesaj">Mesaj</label>
+                    <textarea asp-for="Mesaj"></textarea>
+                    <span asp-validation-for="Mesaj"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Sifre">Şifre</label>
+                    <input asp-for="Sifre"
+                           autocomplete="new-password"
+                           placeholder="En az 8 karakter" />
+                    <span asp-validation-for="Sifre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="SifreTekrar">Şifre Tekrarı</label>
+                    <input asp-for="SifreTekrar"
+                           autocomplete="new-password"
+                           placeholder="Şifrenizi tekrar giriniz" />
+                    <span asp-validation-for="SifreTekrar"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="field full">
+                    <label for="dosya">Dosya</label>
+                    <input type="file"
+                           id="dosya"
+                           name="dosya"
+                           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                    <span class="text-danger">
+                        @Html.ValidationMessage("dosya")
+                    </span>
+                </div>
+
+                <div class="field full">
+                    <button class="submit" type="submit">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

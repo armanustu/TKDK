@@ -1,0 +1,54 @@
+﻿@model List<TKDK.Entity.Entities.OdemeDokumani>
+
+@{
+    ViewData["Title"] = "OdemeTalep";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/assets/contracts.jpg')">
+    <div>
+        <span>Ödeme İşlemleri</span>
+        <h1>Ödeme Talep Dokümanları</h1>
+    </div>
+</section>
+
+<main class="download-list">
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var dokuman in Model)
+        {
+            <article class="download-item">
+
+                <div class="download-icon">↳</div>
+
+                <h2>@dokuman.Baslik</h2>
+
+                @if (!string.IsNullOrWhiteSpace(dokuman.Aciklama))
+                {
+                    <p>@dokuman.Aciklama</p>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(dokuman.DosyaUrl))
+                {
+                    <a href="@dokuman.DosyaUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        İndir &gt;
+                    </a>
+                }
+
+            </article>
+        }
+    }
+    else
+    {
+        <div class="download-item">
+            <p>Henüz yayımlanmış bir ödeme dokümanı bulunmuyor.</p>
+        </div>
+    }
+
+</main>
+
+

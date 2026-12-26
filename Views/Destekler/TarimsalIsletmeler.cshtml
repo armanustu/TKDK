@@ -1,0 +1,204 @@
+﻿@model List<TKDK.Entity.Entities.TarimsalIsletmeSektor>
+
+@{
+    ViewData["Title"] = "101 Nolu Tedbir Sektörler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .sector-page {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 15px 40px;
+        box-sizing: border-box;
+    }
+
+    .inner-hero {
+        min-height: 230px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+        text-align: center;
+        color: white;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+        .inner-hero span {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .inner-hero h1 {
+            max-width: 900px;
+            margin: 10px auto 0;
+            font-size: 30px;
+            line-height: 1.3;
+        }
+
+    .reference-note {
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+        margin: 0 0 20px;
+    }
+
+    /* Masaüstü: Mevcut iki sütunlu tasarım */
+    .sector-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+    }
+
+    .sector-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid #d5d5d5;
+        border-radius: 0;
+        overflow: hidden;
+        text-decoration: none;
+        color: #333;
+        height: 100%;
+    }
+
+        .sector-card:hover {
+            color: #333;
+            text-decoration: none;
+        }
+
+    .sector-image {
+        width: 100%;
+        height: 200px;
+        flex-shrink: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #f1f1f1;
+    }
+
+    .sector-card h2 {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 31px;
+        box-sizing: border-box;
+        background: #80ad27;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        padding: 6px 10px;
+        margin: 0;
+    }
+
+    .sector-card p {
+        font-size: 11px;
+        line-height: 1.5;
+        color: #444;
+        padding: 8px 10px 10px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Sadece mobil görünüm değişiyor */
+    @@media (max-width: 576px) {
+
+        .inner-hero {
+            min-height: 190px;
+            padding: 25px 15px;
+        }
+
+            .inner-hero span {
+                font-size: 12px;
+            }
+
+            .inner-hero h1 {
+                font-size: 21px;
+            }
+
+        .sector-page {
+            padding: 18px 12px 30px;
+        }
+
+        .reference-note {
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .sector-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .sector-card {
+            width: 100%;
+        }
+
+        .sector-image {
+            height: auto;
+            aspect-ratio: 2.08 / 1;
+        }
+
+        .sector-card h2 {
+            min-height: 34px;
+            font-size: 13px;
+            line-height: 1.4;
+            padding: 8px 10px;
+        }
+
+        .sector-card p {
+            font-size: 12px;
+            line-height: 1.6;
+            padding: 8px 10px 11px;
+        }
+    }
+</style>
+
+<section class="inner-hero"
+         style="background-image: linear-gradient(#0005,#0005), url('/Resimler/hero.jpg')">
+    <div>
+        <span>101 NOLU TEDBİR SEKTÖRLER</span>
+        <h1>Tarımsal İşletmelerin Fiziki Varlıklarına Yönelik Yatırımlar (101)</h1>
+    </div>
+</section>
+
+<main class="sector-page">
+
+    <p class="reference-note">
+        İlgili tedbir kapsamında desteklenen yatırım sektörleri.
+    </p>
+
+    <div class="sector-grid">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var sektor in Model)
+            {
+                <a class="sector-card" href="#">
+
+                    <div class="sector-image"
+                         style="background-image: url('@Url.Content(sektor.ResimUrl)');">
+                    </div>
+
+                    <h2>@sektor.Baslik</h2>
+
+                    <p>@sektor.Aciklama</p>
+
+                </a>
+            }
+        }
+        else
+        {
+            <p>Henüz gösterilecek aktif sektör bulunmuyor.</p>
+        }
+
+    </div>
+
+</main>

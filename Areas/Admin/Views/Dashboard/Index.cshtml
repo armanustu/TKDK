@@ -1,0 +1,277 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TKDK Admin Paneli</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        .admin-header {
+            background-color: #1f2937;
+            color: white;
+            padding: 20px 30px;
+        }
+
+            .admin-header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+
+            .admin-header p {
+                margin: 6px 0 0;
+                color: #d1d5db;
+            }
+
+        .admin-container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .dashboard-title {
+            margin-bottom: 25px;
+        }
+
+            .dashboard-title h2 {
+                margin: 0;
+                font-size: 26px;
+            }
+
+            .dashboard-title p {
+                color: #666;
+            }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-3px);
+            }
+
+            .dashboard-card .icon {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+
+            .dashboard-card h3 {
+                margin: 0 0 8px;
+                font-size: 20px;
+            }
+
+            .dashboard-card p {
+                margin: 0;
+                color: #777;
+            }
+
+            .dashboard-card a {
+                display: inline-block;
+                margin-top: 18px;
+                text-decoration: none;
+                color: #2563eb;
+                font-weight: bold;
+            }
+
+                .dashboard-card a:hover {
+                    text-decoration: underline;
+                }
+
+        @@media (max-width: 1000px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @@media (max-width: 600px) {
+            .admin-header {
+                padding: 18px;
+            }
+
+            .admin-container {
+                padding: 20px;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-header {
+            background-color: #1f2937;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .logout-btn:hover {
+                background-color: #b91c1c;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div>
+            <h1>TKDK Admin Paneli</h1>
+            <p>Yönetim ve içerik kontrol merkezi</p>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Account"
+              asp-action="Cikis"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="logout-btn">
+                Çıkış Yap
+            </button>
+
+        </form>
+
+    </header>>
+
+
+    <main class="admin-container">
+
+        <div class="dashboard-title">
+            <h2>Dashboard</h2>
+            <p>TKDK web sitesinin yönetim işlemlerini buradan gerçekleştirebilirsiniz.</p>
+        </div>
+
+        <div class="dashboard-cards">
+
+            @if ((await AuthorizationService.AuthorizeAsync(User, "Read")).Succeeded)
+            {
+                <div class="dashboard-card">
+                    <div class="icon">🏢</div>
+                    <h3>İl Koordinatörlükleri</h3>
+                    <p>İl koordinatörlüklerini görüntüle ve yönet.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Iletisim"
+                       asp-action="IlKoordinatorlukleri">
+                        Görüntüle
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="icon">📍</div>
+                    <h3>İrtibat Ofisleri</h3>
+                    <p>İrtibat ofislerini görüntüle ve yönet.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Iletisim"
+                       asp-action="IrtibatOfisleri">
+                        Görüntüle
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="icon">📢</div>
+                    <h3>Duyurular</h3>
+                    <p>Duyuru içeriklerini görüntüle ve yönet.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Duyurular"
+                       asp-action="DuyuruIndex">
+                        Yönet
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="icon">📰</div>
+                    <h3>Haberler</h3>
+                    <p>Haber içeriklerini görüntüle ve yönet.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Haberler"
+                       asp-action="Index">
+                        Yönet
+                    </a>
+                </div>
+            }
+
+            @if ((await AuthorizationService.AuthorizeAsync(User, "Write")).Succeeded)
+            {
+                <div class="dashboard-card">
+                    <div class="icon">➕</div>
+                    <h3>Yeni İçerik</h3>
+                    <p>Yetkiniz bulunan yönetim alanlarına yeni kayıt ekleyin.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Iletisim"
+                       asp-action="IlKoordinatorluguEkle">
+                        Koordinatörlük Ekle
+                    </a>
+                </div>
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="dashboard-card">
+                    <div class="icon">👥</div>
+                    <h3>Kullanıcılar</h3>
+                    <p>Kullanıcı hesaplarını ve rollerini yönet.</p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Kullanici"
+                       asp-action="Index">
+                        Kullanıcıları Yönet
+                    </a>
+                </div>
+            }
+
+        </div>
+
+    </main>
+
+
+</body>
+</html>

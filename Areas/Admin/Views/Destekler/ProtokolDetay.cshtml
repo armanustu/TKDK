@@ -1,0 +1,153 @@
+﻿@model TKDK.Entity.Entities.Protokol
+@{
+    ViewData["Title"] = "ProtokolDetay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000d;
+        }
+
+        h2 {
+            color: #285d36;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ed;
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            border: 0;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit {
+            background: #e5a323;
+            color: #222;
+        }
+
+        .back {
+            background: #687580;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @@media(max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 7px;
+            }
+        }
+    </style>
+<body>
+    <div class="container">
+        <h2>Banka Protokol Detayı</h2>
+
+        <div class="detail-row">
+            <span class="detail-label">Kayıt Numarası</span>
+            <span>@Model.Id</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Banka Adı</span>
+            <span>@Model.BankaAdi</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Açıklama</span>
+            <span>@(string.IsNullOrWhiteSpace(Model.Aciklama) ? "Açıklama bulunmuyor." : Model.Aciklama)</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Web Adresi</span>
+            <span>
+                @if (!string.IsNullOrWhiteSpace(Model.WebAdresi))
+                {
+                    <a href="@Model.WebAdresi" target="_blank" rel="noopener noreferrer">
+                        @Model.WebAdresi
+                    </a>
+                }
+                else
+                {
+                    <span>Belirtilmemiş</span>
+                }
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Sıralama</span>
+            <span>@Model.Sira</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Durum</span>
+            <span>@(Model.Aktif ? "Aktif" : "Pasif")</span>
+        </div>
+
+        <div class="actions">
+            
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="ProtokolGuncelle"
+               asp-route-id="@Model.Id"
+               class="btn edit">Kaydı Güncelle</a>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="ProtokolIndex"
+               class="btn back">Listeye Dön</a>
+        </div>
+    </div>
+</body>
+
+
+

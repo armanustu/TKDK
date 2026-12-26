@@ -1,0 +1,429 @@
+﻿
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #263445;
+}
+
+.ild-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.ild-header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+    .ild-header h1 {
+        margin: 0 0 8px;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .ild-header p {
+        margin: 0;
+        color: #dce6f2;
+        font-size: 14px;
+    }
+
+.ild-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(20, 45, 75, 0.08);
+    border: 1px solid #e3e9f0;
+    min-width: 0;
+}
+
+.ild-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .ild-toolbar h2 {
+        margin: 0;
+        color: #1e3a5f;
+        font-size: 19px;
+    }
+
+.ild-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ild-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+    .ild-table th {
+        background: #edf3f9;
+        color: #1e3a5f;
+        text-align: left;
+        padding: 15px 12px;
+        font-size: 13px;
+        border-bottom: 2px solid #d9e3ef;
+    }
+
+    .ild-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e9edf2;
+        font-size: 14px;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .ild-table tbody tr:hover {
+        background: #f8fbff;
+    }
+
+.ild-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ild-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: background .2s ease;
+}
+
+    .ild-btn:hover {
+        filter: brightness(.94);
+    }
+
+.ild-primary {
+    background: #245b96;
+    color: #fff;
+}
+
+.ild-add {
+    background: #16845b;
+    color: #fff;
+}
+
+.ild-detail {
+    background: #e7f1ff;
+    color: #1d528b;
+}
+
+.ild-edit {
+    background: #fff0cc;
+    color: #805500;
+}
+
+.ild-delete {
+    background: #fde8e8;
+    color: #a52626;
+}
+
+.ild-secondary {
+    background: #e8edf3;
+    color: #34465b;
+}
+
+.ild-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ild-form-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .ild-form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .ild-form-group label {
+        font-weight: 600;
+        font-size: 14px;
+        color: #263f5c;
+    }
+
+.ild-input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #ccd6e2;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+    .ild-input:focus {
+        border-color: #3978b8;
+        box-shadow: 0 0 0 3px rgba(57, 120, 184, .12);
+    }
+
+textarea.ild-input {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.ild-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+}
+
+    .ild-check input {
+        width: 18px;
+        height: 18px;
+    }
+
+.ild-validation {
+    color: #b42318;
+    font-size: 12px;
+}
+
+.ild-validation-summary {
+    color: #b42318;
+    margin-bottom: 15px;
+}
+
+.ild-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.ild-alert {
+    padding: 14px 16px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    background: #e4f6ec;
+    border: 1px solid #b9e5cc;
+    color: #17643d;
+}
+
+.ild-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+}
+
+.ild-detail-item {
+    padding: 17px 12px;
+    border-bottom: 1px solid #e7edf3;
+    min-width: 0;
+}
+
+    .ild-detail-item strong {
+        display: block;
+        color: #1e3a5f;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .ild-detail-item span {
+        display: block;
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+    }
+
+.ild-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+    .ild-status.active {
+        background: #dff5e8;
+        color: #17643d;
+    }
+
+    .ild-status.passive {
+        background: #fce7e7;
+        color: #a52626;
+    }
+
+.ild-warning {
+    padding: 18px;
+    background: #fff5e5;
+    border: 1px solid #f2d5a8;
+    border-radius: 8px;
+    color: #765019;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.ild-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #6b7787;
+}
+
+@media (max-width: 768px) {
+    .ild-page {
+        padding: 15px;
+    }
+
+    .ild-header {
+        padding: 20px;
+    }
+
+        .ild-header h1 {
+            font-size: 21px;
+        }
+
+    .ild-card {
+        padding: 17px;
+    }
+
+    .ild-form-grid,
+    .ild-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ild-form-group.full {
+        grid-column: auto;
+    }
+
+    .ild-toolbar {
+        align-items: stretch;
+    }
+
+        .ild-toolbar .ild-btn {
+            width: 100%;
+        }
+
+    .ild-form-actions .ild-btn {
+        flex: 1 1 100%;
+    }
+
+
+
+
+
+
+
+    /* Başlık ve form kartını tek blokta birleştir */
+    .ild-page > .ild-card > .ild-header {
+        background: transparent;
+        color: #1e3a5f;
+        padding: 0 0 20px;
+        margin: 0 0 25px;
+        border-radius: 0;
+        border-bottom: 1px solid #e3e9f0;
+        box-shadow: none;
+    }
+
+        .ild-page > .ild-card > .ild-header h1 {
+            color: #1e3a5f;
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .ild-page > .ild-card > .ild-header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
+        }
+
+    /* Mobil görünüm */
+    @media (max-width: 768px) {
+        .ild-page > .ild-card > .ild-header {
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+            .ild-page > .ild-card > .ild-header h1 {
+                font-size: 21px;
+            }
+    }
+
+    /* Başlığı kartın üst kenarına tamamen yasla */
+    .ild-page > .ild-card {
+        padding: 0;
+        overflow: hidden;
+    }
+
+        .ild-page > .ild-card > .ild-header {
+            width: 100%;
+            margin: 0 0 25px;
+            padding: 25px 30px;
+            border-radius: 0;
+            border-bottom: 1px solid #e3e9f0;
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+            .ild-page > .ild-card > .ild-header h1 {
+                color: #fff;
+                margin: 0 0 8px;
+            }
+
+            .ild-page > .ild-card > .ild-header p {
+                color: #dce6f2;
+                margin: 0;
+            }
+
+        /* Form içeriğinin kenarlardan boşluğu */
+        .ild-page > .ild-card > form {
+            padding: 0 25px 25px;
+        }
+
+    @media (max-width: 768px) {
+        .ild-page > .ild-card > .ild-header {
+            padding: 20px 17px;
+        }
+
+        .ild-page > .ild-card > form {
+            padding: 0 17px 17px;
+        }
+
+        .ild-page > .ild-card > .ild-header h1 {
+            font-size: 21px;
+        }
+    }
+
+}

@@ -1,0 +1,376 @@
+﻿@model List<TKDK.Entity.Entities.SozlesmeDokumani>
+
+@{
+    ViewData["Title"] = "SozlesmeIslemleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="sozlesme-page">
+
+    <!-- ÜST BANNER -->
+    <section class="inner-hero"
+             style="background-image:linear-gradient(#0005,#0005),url('../assets/contracts.jpg')">
+        <div>
+            <span>Sözleşme Listeleri</span>
+            <h1>İmzalanan Sözleşmeler</h1>
+        </div>
+    </section>
+
+    <!-- AÇIKLAMA -->
+    <div class="sozlesme-aciklama">
+        <p>
+            Tarım ve Kırsal Kalkınmayı Destekleme Kurumu’nun Avrupa Birliği ve Türkiye
+            Cumhuriyeti tarafından ortaklaşa finanse edilen Kırsal Kalkınma (IPARD)
+            Programına ilişkin proje başvuru ilanları kapsamında başvuru sahipleri ile
+            kurumumuz arasında imzalanan sözleşmeler hakkında sözleşme imzalayan
+            başvuru sahiplerinin sözleşme değişiklik işlemlerinde faydalanması amacıyla
+            hazırlanan dokümanlara aşağıdan ulaşabilirsiniz.
+        </p>
+    </div>
+
+    <!-- VERİTABANINDAN GELEN DOKÜMANLAR -->
+    <div class="sozlesme-listesi">
+
+        @if (Model != null && Model.Any(x => x.Aktif))
+        {
+            @foreach (var item in Model.Where(x => x.Aktif)
+           .OrderBy(x => x.Sira)
+           .ThenByDescending(x => x.YayinTarihi))
+            {
+                <div class="sozlesme-item">
+
+                    <div class="download-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+
+                    <div class="sozlesme-content">
+
+                        <div class="sozlesme-baslik">
+                            @item.Baslik
+
+                            @if (item.YayinTarihi != DateTime.MinValue)
+                            {
+                                <span class="sozlesme-tarih">
+                                    @item.YayinTarihi.ToString("dd.MM.yyyy")
+                                </span>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(item.Aciklama))
+                            {
+                                <p class="sozlesme-detay">
+                                    @item.Aciklama
+                                </p>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(item.DosyaUrl))
+                        {
+                            <a href="@item.DosyaUrl"
+                               class="indir-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fas fa-file-pdf"></i>
+                                PDF'yi Aç
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="dosya-yok">
+                                Dosya mevcut değil
+                            </span>
+                        }
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="sozlesme-bos">
+                <i class="fas fa-folder-open"></i>
+                <h3>Henüz yayımlanmış sözleşme dokümanı bulunmuyor.</h3>
+                <p>Daha sonra tekrar kontrol edebilirsiniz.</p>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<style>
+    /* GENEL SAYFA */
+    .sozlesme-page {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263746;
+        background: #f5f7f9;
+        padding-bottom: 60px;
+    }
+
+        /* ÜST BANNER */
+        .sozlesme-page .inner-hero {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 45px 20px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: #fff;
+        }
+
+            .sozlesme-page .inner-hero span {
+                display: inline-block;
+                margin-bottom: 12px;
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #e2c879;
+            }
+
+            .sozlesme-page .inner-hero h1 {
+                margin: 0;
+                font-size: clamp(28px, 4vw, 42px);
+                line-height: 1.3;
+                font-weight: 700;
+                text-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+            }
+
+    /* AÇIKLAMA */
+    .sozlesme-aciklama {
+        max-width: 1100px;
+        margin: 40px auto 30px;
+        padding: 0 20px;
+    }
+
+        .sozlesme-aciklama p {
+            margin: 0;
+            padding: 26px 30px;
+            background: #fff;
+            border-left: 5px solid #176b45;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(26, 48, 65, .07);
+            color: #536271;
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+    /* DOKÜMAN LİSTESİ */
+    .sozlesme-listesi {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* DOKÜMAN KARTI */
+    .sozlesme-item {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 24px 26px;
+        background: #fff;
+        border: 1px solid #e4e9ed;
+        border-radius: 10px;
+        box-shadow: 0 4px 14px rgba(26, 48, 65, .04);
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+        .sozlesme-item:hover {
+            transform: translateY(-3px);
+            border-color: #176b45;
+            box-shadow: 0 10px 25px rgba(26, 48, 65, .1);
+        }
+
+        /* İNDİRME İKONU */
+        .sozlesme-item .download-icon {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f3ed;
+            border-radius: 12px;
+            color: #176b45;
+            font-size: 23px;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .sozlesme-item:hover .download-icon {
+            background: #176b45;
+            color: #fff;
+        }
+
+    /* İÇERİK */
+    .sozlesme-content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .sozlesme-baslik {
+        flex: 1;
+        color: #243746;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .sozlesme-tarih {
+        display: inline-block;
+        margin-left: 8px;
+        color: #718096;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .sozlesme-detay {
+        margin: 7px 0 0;
+        color: #657381;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    /* PDF BAĞLANTISI */
+    .sozlesme-item .indir-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-shrink: 0;
+        min-width: 125px;
+        padding: 12px 19px;
+        border: 1px solid #176b45;
+        border-radius: 6px;
+        background: #176b45;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .25s ease, transform .25s ease;
+    }
+
+        .sozlesme-item .indir-link:hover {
+            background: #105236;
+            border-color: #105236;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    .dosya-yok {
+        color: #9a4545;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    /* BOŞ LİSTE */
+    .sozlesme-bos {
+        padding: 45px 20px;
+        background: #fff;
+        border: 1px solid #e4e9ed;
+        border-radius: 10px;
+        text-align: center;
+        color: #657381;
+    }
+
+        .sozlesme-bos > i {
+            font-size: 38px;
+            color: #176b45;
+            margin-bottom: 15px;
+        }
+
+        .sozlesme-bos h3 {
+            font-size: 19px;
+            color: #243746;
+            margin-bottom: 10px;
+        }
+
+        .sozlesme-bos p {
+            margin-bottom: 0;
+        }
+
+    /* TABLET VE MOBİL */
+    @@media (max-width: 768px) {
+        .sozlesme-page .inner-hero {
+            min-height: 230px;
+            padding: 35px 16px;
+        }
+
+        .sozlesme-aciklama {
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+            .sozlesme-aciklama p {
+                padding: 20px;
+                font-size: 14px;
+                text-align: left;
+                line-height: 1.8;
+            }
+
+        .sozlesme-listesi {
+            padding: 0 15px;
+            gap: 13px;
+        }
+
+        .sozlesme-item {
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px;
+        }
+
+            .sozlesme-item .download-icon {
+                width: 46px;
+                height: 46px;
+                min-width: 46px;
+                font-size: 19px;
+                border-radius: 9px;
+            }
+
+        .sozlesme-content {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sozlesme-baslik {
+            font-size: 14px;
+        }
+
+        .sozlesme-item .indir-link {
+            min-width: 110px;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .sozlesme-item {
+            gap: 11px;
+            padding: 14px;
+        }
+
+            .sozlesme-item .download-icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                font-size: 17px;
+            }
+
+        .sozlesme-baslik {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    }
+</style>

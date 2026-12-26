@@ -1,0 +1,373 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.TarimBalikcilikUrunu
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Yeni Sektör Ekle";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yeni Sektör Ekle</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f3f6fa;
+            color: #263445;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #0000000d;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #174a78;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            margin-bottom: 25px;
+            color: #697586;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+            .form-group > label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+            }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+            input:focus,
+            textarea:focus {
+                outline: none;
+                border-color: #2878bd;
+            }
+
+        .file-input {
+            padding: 9px;
+            cursor: pointer;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 8px;
+            color: #697586;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .preview-container {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #dce4ed;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+            .preview-container img {
+                display: block;
+                max-width: 100%;
+                max-height: 240px;
+                object-fit: contain;
+                border-radius: 6px;
+            }
+
+        .preview-name {
+            display: block;
+            margin-top: 10px;
+            color: #1769aa;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .checkbox-row input {
+                width: 18px;
+                height: 18px;
+                accent-color: #1769aa;
+            }
+
+            .checkbox-row label {
+                margin: 0;
+                font-weight: normal;
+            }
+
+        .validation {
+            display: block;
+            margin-top: 6px;
+            color: #c62828;
+            font-size: 13px;
+        }
+
+        .validation-summary-errors {
+            margin-bottom: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+            .validation-summary-errors ul {
+                margin: 0;
+                padding-left: 20px;
+            }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .save {
+            background: #1769aa;
+        }
+
+        .back {
+            background: #687789;
+        }
+
+        .save:hover {
+            background: #125486;
+        }
+
+        .back:hover {
+            background: #4e5b69;
+        }
+
+        @@media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .form-container {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .actions .btn {
+                    width: 100%;
+                }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h1>Yeni Sektör Ekle</h1>
+
+        <div class="subtitle">
+            103 Nolu Tedbir - Tarım ve Balıkçılık Ürünleri
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="TarimBalikcilikUrunleriEkle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation"></div>
+
+            <div class="form-group">
+                <label asp-for="Baslik">Sektör Başlığı *</label>
+                <input asp-for="Baslik"
+                       type="text"
+                       placeholder="Sektör başlığını giriniz" />
+                <span asp-validation-for="Baslik"
+                      class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama"
+                          placeholder="Sektör açıklamasını giriniz"></textarea>
+                <span asp-validation-for="Aciklama"
+                      class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="ResimDosyasi">Sektör Resmi Seç</label>
+
+                <input type="file"
+                       id="ResimDosyasi"
+                       name="ResimDosyasi"
+                       class="file-input"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                <small class="help-text">
+                    Bilgisayarından resim seçmek için Dosya Seç düğmesine tıkla.
+                    JPG, JPEG, PNG ve WEBP formatları desteklenir.
+                </small>
+
+                <div class="preview-container" id="previewContainer">
+                    <img id="imagePreview" src="" alt="Seçilen resmin ön izlemesi" />
+                    <span class="preview-name" id="fileName"></span>
+                </div>
+
+                @if (ViewData.ModelState.TryGetValue("ResimDosyasi", out var resimDurumu)
+                && resimDurumu.Errors.Count > 0)
+                {
+                    <span class="validation">
+                        @foreach (var hata in resimDurumu.Errors)
+                        {
+                            <span>@hata.ErrorMessage</span>
+                        }
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Gösterim Sırası</label>
+                <input asp-for="Sira"
+                       type="number"
+                       min="0" />
+                <span asp-validation-for="Sira"
+                      class="validation"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-row">
+                    <input asp-for="Aktif" type="checkbox" />
+                    <label asp-for="Aktif">Aktif olarak yayınla</label>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn save">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="TarimBalikcilikUrunleri"
+                   asp-action="Index"
+                   class="btn back">
+                    Listeye Dön
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const resimInput = document.getElementById("ResimDosyasi");
+        const previewContainer = document.getElementById("previewContainer");
+        const imagePreview = document.getElementById("imagePreview");
+        const fileName = document.getElementById("fileName");
+
+        let previewUrl = null;
+
+        resimInput.addEventListener("change", function () {
+            const file = this.files && this.files[0];
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            if (!file) {
+                previewContainer.style.display = "none";
+                imagePreview.removeAttribute("src");
+                fileName.textContent = "";
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Lütfen JPG, JPEG, PNG veya WEBP formatında bir resim seçin.");
+                this.value = "";
+                previewContainer.style.display = "none";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Resim boyutu en fazla 5 MB olabilir.");
+                this.value = "";
+                previewContainer.style.display = "none";
+                return;
+            }
+
+            previewUrl = URL.createObjectURL(file);
+            imagePreview.src = previewUrl;
+            fileName.textContent = "Seçilen dosya: " + file.name;
+            previewContainer.style.display = "block";
+        });
+    </script>
+</body>
+</html>
+```

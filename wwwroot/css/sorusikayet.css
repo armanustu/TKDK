@@ -1,0 +1,633 @@
+﻿/* =========================================================
+   SORU VE ŞİKAYET SAYFASI
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #555;
+}
+
+
+/* =========================================================
+   ANA KAPSAYICI
+   ========================================================= */
+
+.soru-sikayet-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 15px 50px;
+}
+
+
+/* =========================================================
+   SAYFA BAŞLIĞI
+   ========================================================= */
+
+.soru-sikayet-baslik {
+    text-align: center;
+    color: #66b8b4;
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   FORM PANELİ
+   ========================================================= */
+
+.form-panel {
+    width: 100%;
+    border: 1px solid #b8b8b8;
+    background: #ffffff;
+    padding: 9px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   PANEL BAŞLIĞI
+   ========================================================= */
+
+.panel-title {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #71bcb8;
+    border: 1px solid #5ea6a2;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+
+/* =========================================================
+   GERÇEK KİŞİ / TÜZEL KİŞİ
+   ========================================================= */
+
+.kisi-tipi {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 170px;
+    margin: 5px 0 10px;
+}
+
+    .kisi-tipi label {
+        display: flex;
+        align-items: center;
+        font-size: 11px;
+        color: #555;
+        cursor: pointer;
+    }
+
+    .kisi-tipi input {
+        margin: 0 5px 0 0;
+    }
+
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.form-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    row-gap: 8px;
+}
+
+
+/* =========================================================
+   FORM ELEMANLARI
+   ========================================================= */
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        font-size: 10px;
+        color: #555;
+        margin-bottom: 3px;
+    }
+
+
+    /* INPUT / SELECT / TEXTAREA */
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="date"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        border: 1px solid #b8c5d3;
+        border-radius: 0;
+        background: #ffffff;
+        color: #555;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        outline: none;
+    }
+
+
+    /* INPUT */
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="date"],
+    .form-group select {
+        height: 25px;
+        padding: 3px 6px;
+    }
+
+
+    /* TEXTAREA */
+
+    .form-group textarea {
+        min-height: 60px;
+        padding: 6px;
+        resize: vertical;
+    }
+
+
+        /* FOCUS */
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #70aaa7;
+        }
+
+
+/* DOSYA */
+
+.file-input {
+    height: 27px !important;
+    padding: 2px !important;
+}
+
+
+/* =========================================================
+   SORU / ŞİKAYET BİLGİLERİ
+   ========================================================= */
+
+.form-panel:nth-of-type(2) {
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   GÜVENLİK / CAPTCHA
+   ========================================================= */
+
+.guvenlik-alani {
+    width: 100%;
+    min-height: 88px;
+    border-top: 1px solid #d0d0d0;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* CAPTCHA ALANI */
+
+.captcha-placeholder {
+    width: 85px;
+    height: 35px;
+    border: 1px solid #d2d2d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f8f8;
+    color: #79bddb;
+    font-size: 10px;
+    font-style: italic;
+}
+
+
+/* YENİLE */
+
+.yenile-btn {
+    height: 25px;
+    border: 1px solid #286b9d;
+    background: #337fae;
+    color: #ffffff;
+    font-size: 10px;
+    padding: 0 9px;
+    cursor: pointer;
+}
+
+    .yenile-btn:hover {
+        background: #286c98;
+    }
+
+
+/* CAPTCHA LABEL */
+
+.captcha-label {
+    font-size: 10px;
+    margin-left: 12px;
+}
+
+
+/* CAPTCHA INPUT */
+
+.captcha-input {
+    width: 160px;
+    height: 25px;
+    border: 1px solid #b8c5d3;
+    outline: none;
+    padding: 3px 6px;
+    font-size: 11px;
+}
+
+
+/* AÇIKLAMA */
+
+.captcha-aciklama {
+    width: 100%;
+    text-align: center;
+    color: #ff0000;
+    font-size: 9px;
+    line-height: 1.5;
+    margin: 4px 0 0;
+}
+
+
+/* =========================================================
+   ALT BUTONLAR
+   ========================================================= */
+
+.form-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+
+    /* ORTAK */
+
+    .form-buttons a,
+    .form-buttons button {
+        width: 100%;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+
+/* ANA SAYFA */
+
+.ana-sayfa-btn {
+    background: #337fae;
+    border: 1px solid #286b98;
+    color: #ffffff;
+}
+
+    .ana-sayfa-btn:hover {
+        background: #286d99;
+    }
+
+
+/* ONAY */
+
+.onay-btn {
+    background: #ffffff;
+    border: 1px solid #bdbdbd;
+    color: #555;
+}
+
+    .onay-btn:hover {
+        background: #f5f5f5;
+    }
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .soru-sikayet-page {
+        max-width: 100%;
+        padding: 22px 12px 40px;
+    }
+
+    .kisi-tipi {
+        gap: 80px;
+    }
+
+    .form-grid {
+        column-gap: 8px;
+    }
+
+    .captcha-label {
+        margin-left: 5px;
+    }
+}
+
+
+/* =========================================================
+   TELEFON
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .soru-sikayet-page {
+        padding: 18px 10px 30px;
+    }
+
+
+    /* Başlık */
+
+    .soru-sikayet-baslik {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+
+    /* Paneller */
+
+    .form-panel {
+        padding: 7px;
+    }
+
+
+    .panel-title {
+        height: 32px;
+        font-size: 10px;
+    }
+
+
+    /* Gerçek / Tüzel */
+
+    .kisi-tipi {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        padding-left: 10px;
+        margin-bottom: 12px;
+    }
+
+
+        .kisi-tipi label {
+            font-size: 10px;
+        }
+
+
+    /* Form artık tek kolon */
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 9px;
+    }
+
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+
+    .form-group label {
+        font-size: 10px;
+    }
+
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="date"],
+    .form-group select {
+        height: 32px;
+        font-size: 12px;
+    }
+
+
+    .form-group textarea {
+        min-height: 85px;
+        font-size: 12px;
+    }
+
+
+    /* CAPTCHA */
+
+    .guvenlik-alani {
+        flex-direction: column;
+        align-items: center;
+        min-height: auto;
+        padding: 15px 8px;
+    }
+
+
+    .captcha-placeholder {
+        width: 100px;
+        height: 40px;
+    }
+
+
+    .yenile-btn {
+        height: 30px;
+    }
+
+
+    .captcha-label {
+        width: 100%;
+        text-align: center;
+        margin: 5px 0 0;
+    }
+
+
+    .captcha-input {
+        width: 100%;
+        max-width: 250px;
+        height: 32px;
+    }
+
+
+    .captcha-aciklama {
+        font-size: 8px;
+        line-height: 1.6;
+        margin-top: 8px;
+    }
+
+
+    /* Alt butonlar tek kolon */
+
+    .form-buttons {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+
+        .form-buttons a,
+        .form-buttons button {
+            height: 40px;
+            font-size: 11px;
+        }
+}
+
+
+/* =========================================================
+   ÇOK KÜÇÜK TELEFON
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .soru-sikayet-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .form-panel {
+        padding: 5px;
+    }
+
+    .panel-title {
+        font-size: 9px;
+    }
+
+    .form-group label {
+        font-size: 9px;
+    }
+
+    .captcha-aciklama {
+        font-size: 7px;
+    }
+}
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.soru-sikayet-page {
+    width: 100%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.form-panel,
+.form-grid,
+.form-group,
+.guvenlik-alani,
+.form-buttons {
+    max-width: 100%;
+    min-width: 0;
+}
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .captcha-input {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* MOBİL */
+@media (max-width: 576px) {
+
+    .soru-sikayet-page {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .form-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .form-grid {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .form-group.full {
+            grid-column: auto;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+    .guvenlik-alani {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .captcha-input {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .form-buttons {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+        .form-buttons a,
+        .form-buttons button {
+            width: 100%;
+            max-width: 100%;
+        }
+}

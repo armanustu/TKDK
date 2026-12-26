@@ -1,0 +1,463 @@
+﻿@model List<TKDK.Entity.Entities.Baskanlik>
+@{
+}
+<style>
+    .page-container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        margin: 0;
+        color: #333;
+        font-size: 24px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 18px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+
+    .btn-add:hover {
+        background: #0056b3;
+    }
+
+    /* TABLO */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        width: 100%;
+        min-width: 1250px;
+        border-collapse: collapse;
+    }
+
+    .data-table th {
+        background: #f4f6f8;
+        color: #333;
+        padding: 13px 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .data-table td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #eee;
+        vertical-align: top;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .data-table tr:hover {
+        background: #fafafa;
+    }
+
+    /* RESİM */
+    .president-image {
+        width: 70px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+
+    /* AÇIKLAMALAR */
+    .description {
+        width: 280px;
+        max-width: 280px;
+        line-height: 1.5;
+        white-space: normal;
+    }
+
+    .responsibility {
+        width: 320px;
+        max-width: 320px;
+        line-height: 1.5;
+    }
+
+    .responsibility ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .responsibility li {
+        margin-bottom: 5px;
+    }
+
+    /* AKTİF */
+    .active {
+        color: #198754;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .passive {
+        color: #dc3545;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    /* İŞLEMLER */
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        min-width: 225px;
+    }
+
+    .btn-detail,
+    .btn-update,
+    .btn-delete {
+        width: 68px;
+        height: 34px;
+        min-width: 68px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-radius: 4px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        box-sizing: border-box;
+
+        font-size: 13px;
+        font-family: Arial, Helvetica, sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+        line-height: normal;
+    }
+
+    .btn-detail {
+        background: #17a2b8;
+        color: white;
+    }
+
+    .btn-update {
+        background: #ffc107;
+        color: #212529;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-detail:hover {
+        background: #138496;
+    }
+
+    .btn-update:hover {
+        background: #e0a800;
+    }
+
+    .btn-delete:hover {
+        background: #c82333;
+    }
+
+    /* FORMUN BUTONUN BOYUTUNU BOZMAMASI İÇİN */
+    .actions form {
+        display: inline-flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* BOŞ KAYIT */
+    .empty-message {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+    }
+
+    /* ========================= */
+    /* MOBİL */
+    /* ========================= */
+
+    @@media (max-width: 768px) {
+
+        .page-container {
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .page-header h2 {
+            font-size: 21px;
+        }
+
+        .btn-add {
+            width: 100%;
+        }
+
+        .table-container {
+            border-radius: 6px;
+        }
+
+        /*
+           Tablo mobilde küçülmeye zorlanmayacak.
+           Kullanıcı parmağıyla sağa-sola kaydırabilecek.
+        */
+        .data-table {
+            min-width: 1250px;
+        }
+
+        .data-table th,
+        .data-table td {
+            font-size: 13px;
+            padding: 10px 8px;
+        }
+
+        .actions {
+            min-width: 225px;
+        }
+
+        .btn-detail,
+        .btn-update,
+        .btn-delete {
+            width: 68px;
+            min-width: 68px;
+            height: 34px;
+            font-size: 12px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+
+        .page-container {
+            padding: 0 8px;
+        }
+
+        .page-header h2 {
+            font-size: 19px;
+        }
+
+        .data-table {
+            min-width: 1200px;
+        }
+
+        .actions {
+            min-width: 225px;
+        }
+
+        .btn-detail,
+        .btn-update,
+        .btn-delete {
+            width: 68px;
+            min-width: 68px;
+            height: 34px;
+        }
+    }
+</style>
+
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <h2>Başkanlık Yönetimi</h2>
+
+        <a asp-area="Admin"
+           asp-controller="Baskanlik"
+           asp-action="Ekle"
+           class="btn-add">
+            + Yeni Başkanlık Ekle
+        </a>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Başlık</th>
+                    <th>Ad Soyad</th>
+                    <th>Unvan</th>
+                    <th>Resim</th>
+                    <th>Açıklama</th>
+                    <th>Açıklama 2</th>
+                    <th>Görev / Yetki / Sorumluluklar</th>
+                    <th>Aktif</th>
+                    <th>İşlemler</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.Id
+                            </td>
+
+                            <td>
+                                @item.Baslik
+                            </td>
+
+                            <td>
+                                @item.AdSoyad
+                            </td>
+
+                            <td>
+                                @item.Unvan
+                            </td>
+
+                            <td>
+
+                                @if (!string.IsNullOrEmpty(item.ResimUrl))
+                                {
+                                    <img src="@item.ResimUrl"
+                                         alt="@item.AdSoyad"
+                                         class="president-image" />
+                                }
+                                else
+                                {
+                                    <span>Resim yok</span>
+                                }
+
+                            </td>
+
+                            <td>
+                                <div class="description">
+                                    @item.Aciklama
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="description">
+                                    @item.Aciklama2
+                                </div>
+                            </td>
+
+                            <td>
+
+                                <div class="responsibility">
+                                    @Html.Raw(item.GorevYetkiSorumluluklar)
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                @if (item.Aktif)
+                                {
+                                    <span class="active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="passive">Pasif</span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Baskanlik"
+                                       asp-action="Detay"
+                                       asp-route-id="@item.Id"
+                                       class="btn-detail">
+                                        Detay
+                                    </a>
+
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Baskanlik"
+                                       asp-action="Guncelle"
+                                       asp-route-id="@item.Id"
+                                       class="btn-update">
+                                        Güncelle
+                                    </a>
+
+
+                                    <form asp-area="Admin"
+                                          asp-controller="Baskanlik"
+                                          asp-action="Sil"
+                                          asp-route-id="@item.Id"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn-delete"
+                                                onclick="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                                            Sil
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="10" class="empty-message">
+                            Henüz başkanlık kaydı bulunmamaktadır.
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

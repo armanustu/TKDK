@@ -1,0 +1,287 @@
+﻿@model TKDK.Entity.Entities.OdemeDokumani
+
+@{
+    ViewData["Title"] = "Ödeme Dokümanı Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .odeme-form-page {
+        max-width: 1050px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .odeme-form-header {
+        background: linear-gradient(135deg, #155b39, #21834b);
+        color: white;
+        padding: 25px 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+        .odeme-form-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 7px;
+        }
+
+        .odeme-form-header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: .9;
+        }
+
+    .odeme-form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        border: 1px solid #e8eee9;
+    }
+
+    .odeme-section-title {
+        color: #173d2b;
+        font-size: 18px;
+        font-weight: 700;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #e5ece7;
+        margin-bottom: 22px;
+    }
+
+    .odeme-field {
+        margin-bottom: 20px;
+    }
+
+        .odeme-field label {
+            color: #34483b;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .odeme-field .form-control {
+            min-height: 47px;
+            border: 1px solid #dce5de;
+            border-radius: 9px;
+            padding: 10px 13px;
+            width: 100%;
+        }
+
+        .odeme-field textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+    .odeme-file-current {
+        background: #f0f8f2;
+        border: 1px solid #d5eadb;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+
+        .odeme-file-current a {
+            color: #155b39;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+    .odeme-file-box {
+        background: #f5faf6;
+        border: 2px dashed #9ac9a8;
+        border-radius: 12px;
+        padding: 22px;
+        text-align: center;
+    }
+
+        .odeme-file-box i {
+            font-size: 34px;
+            color: #21834b;
+            margin-bottom: 10px;
+        }
+
+        .odeme-file-box input {
+            max-width: 100%;
+            margin: 10px auto 0;
+        }
+
+    .odeme-hint {
+        font-size: 12px;
+        color: #78837b;
+        margin-top: 8px;
+    }
+
+    .odeme-form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #e8eee9;
+        padding-top: 22px;
+        margin-top: 10px;
+    }
+
+    .odeme-btn {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 22px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .odeme-btn-save {
+        color: white;
+        background: #21834b;
+    }
+
+        .odeme-btn-save:hover {
+            color: white;
+            background: #155b39;
+        }
+
+    .odeme-btn-back {
+        background: #edf1ee;
+        color: #34483b;
+    }
+
+        .odeme-btn-back:hover {
+            background: #dfe7e1;
+            color: #173d2b;
+        }
+
+    @@media (max-width: 768px) {
+        .odeme-form-page {
+            margin: 20px auto;
+            padding: 0 13px;
+        }
+
+        .odeme-form-header {
+            padding: 20px;
+        }
+
+            .odeme-form-header h2 {
+                font-size: 20px;
+            }
+
+        .odeme-form-card {
+            padding: 19px;
+        }
+
+        .odeme-form-buttons {
+            flex-direction: column-reverse;
+        }
+
+        .odeme-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="odeme-form-page">
+
+    <div class="odeme-form-header">
+        <h2><i class="fas fa-edit me-2"></i>Ödeme Dokümanı Güncelle</h2>
+        <p>Doküman bilgilerini düzenleyebilir ve PDF veya Excel dosyasını yenileyebilirsiniz.</p>
+    </div>
+
+    <div class="odeme-form-card">
+        <div class="odeme-section-title">
+            <i class="fas fa-file-alt me-2"></i>Doküman Bilgileri
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="OdemeDokumanlari"
+              asp-action="Guncelle"
+              asp-route-id="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="DosyaUrl" />
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="odeme-field">
+                <label asp-for="Baslik">Doküman Başlığı *</label>
+                <input asp-for="Baslik" class="form-control" />
+                <span asp-validation-for="Baslik" class="text-danger small"></span>
+            </div>
+
+            <div class="odeme-field">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama" class="form-control"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger small"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="odeme-field">
+                        <label asp-for="Kategori">Kategori</label>
+                        <input asp-for="Kategori" class="form-control" />
+                        <span asp-validation-for="Kategori" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="odeme-field">
+                        <label asp-for="Sira">Sıralama</label>
+                        <input asp-for="Sira" type="number" min="0" class="form-control" />
+                        <span asp-validation-for="Sira" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="odeme-field">
+                <label>Mevcut Dosya</label>
+
+                <div class="odeme-file-current">
+                    <i class="fas fa-file-alt text-success me-2"></i>
+
+                    <a href="@Model.DosyaUrl" target="_blank" rel="noopener">
+                        Mevcut dokümanı görüntüle
+                    </a>
+                </div>
+
+                <label>Yeni PDF veya Excel Dosyası Seç (İsteğe Bağlı)</label>
+
+                <div class="odeme-file-box">
+                    <i class="fas fa-cloud-upload-alt d-block"></i>
+
+                    <strong>Yeni PDF veya Excel dosyası yükleyebilirsiniz</strong>
+
+                    <input type="file"
+                           name="dosya"
+                           class="form-control"
+                           accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+
+                    <div class="odeme-hint">
+                        Yeni dosya seçmezseniz mevcut dosya korunur.
+                        PDF veya Excel (.xlsx), en fazla 10 MB.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-check form-switch mb-4">
+                <input asp-for="Aktif" class="form-check-input" type="checkbox" />
+                <label asp-for="Aktif" class="form-check-label fw-bold">Yayında olsun</label>
+            </div>
+
+            <div class="odeme-form-buttons">
+                <a asp-action="Index" class="odeme-btn odeme-btn-back">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </a>
+
+                <button type="submit" class="odeme-btn odeme-btn-save">
+                    <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

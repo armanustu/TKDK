@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewData["Title"] = "YardimMasasi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="page-main">
+
+    <h1 class="page-title">
+        Yardım Masası
+    </h1>
+
+    <div class="title-line"></div>
+
+    <p class="page-lead">
+        Sorularınızı, taleplerinizi ve şikayetlerinizi TKDK Yardım Masası üzerinden iletebilirsiniz.
+    </p>
+
+    <div class="cards">
+
+        <a class="card"
+           asp-controller="Iletisim"
+           asp-action="SoruSikayet"
+           style="text-decoration:none">
+
+            <h3>
+                Soru ve Şikayet Girişi
+            </h3>
+
+            <p>
+                Yeni başvuru oluşturmak için formu doldurun.
+            </p>
+
+        </a>
+
+        <a class="card"
+           asp-controller="Iletisim"
+           asp-action="GetYardimMasasiByreferansNo"
+           style="text-decoration:none">
+
+            <h3>
+                Başvuru Takibi
+            </h3>
+
+            <p>
+                Mevcut başvurunuzun durumunu sorgulayın.
+            </p>
+
+        </a>
+
+        <a class="card"
+           asp-controller="Iletisim"
+           asp-action="YardimMasasiDegerlendirme"
+           style="text-decoration:none">
+
+            <h3>
+                Anket
+            </h3>
+
+            <p>
+                Yardım Masası hizmeti hakkında görüş bildirin.
+            </p>
+
+        </a>
+
+    </div>
+
+</main>

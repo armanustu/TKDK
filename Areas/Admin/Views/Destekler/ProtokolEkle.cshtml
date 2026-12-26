@@ -1,0 +1,256 @@
+﻿@model TKDK.Entity.Entities.Protokol
+@{
+    ViewData["Title"] = "ProtokolEkle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4f6f9;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000d;
+        }
+
+        .form-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e8eee9;
+        }
+
+            .form-header h2 {
+                margin: 0 0 8px;
+                color: #285d36;
+                font-size: 25px;
+            }
+
+            .form-header p {
+                margin: 0;
+                color: #777;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 14px;
+                font-weight: bold;
+                color: #444;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccd3d9;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .form-control:focus {
+                border-color: #398451;
+                box-shadow: 0 0 0 3px #3984511c;
+            }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+            .checkbox-container input {
+                width: 17px;
+                height: 17px;
+                accent-color: #285d36;
+                cursor: pointer;
+            }
+
+            .checkbox-container label {
+                margin: 0;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+        .text-danger {
+            display: block;
+            margin-top: 6px;
+            color: #c62828;
+            font-size: 13px;
+        }
+
+        .validation-summary-errors {
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #f0caca;
+            border-radius: 5px;
+            background: #fff0f0;
+            color: #b42323;
+        }
+
+        .validation-summary-valid {
+            display: none;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #e8ecef;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-save {
+            background: #278447;
+            color: #fff;
+        }
+
+            .btn-save:hover {
+                background: #206b39;
+            }
+
+        .btn-back {
+            background: #687580;
+            color: #fff;
+        }
+
+            .btn-back:hover {
+                background: #535f68;
+            }
+
+        @@media (max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-container {
+                padding: 20px 16px;
+            }
+
+            .form-header h2 {
+                font-size: 21px;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+<body>
+    <div class="form-container">
+
+        <div class="form-header">
+            <h2>Yeni Banka Protokolü Ekle</h2>
+            <p>Protokol imzalayan bankaya ait bilgileri doldurarak yeni kayıt oluşturabilirsiniz.</p>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="ProtokolEkle"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <div class="form-group">
+                <label asp-for="BankaAdi">Banka Adı *</label>
+                <input asp-for="BankaAdi"
+                       class="form-control"
+                       type="text"
+                       placeholder="Örn. Aktif Yatırım Bankası A.Ş."
+                       maxlength="250" />
+                <span asp-validation-for="BankaAdi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama"
+                          class="form-control"
+                          placeholder="Banka protokolü hakkında açıklama giriniz..."
+                          maxlength="1000"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="WebAdresi">Web Adresi</label>
+                <input asp-for="WebAdresi"
+                       class="form-control"
+                       type="url"
+                       placeholder="https://www.ornek.com.tr"
+                       maxlength="500" />
+                <span asp-validation-for="WebAdresi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Liste Sırası</label>
+                <input asp-for="Sira"
+                       class="form-control"
+                       type="number"
+                       min="0"
+                       value="0" />
+                <span asp-validation-for="Sira" class="text-danger"></span>
+            </div>
+
+            <div class="checkbox-container">
+                <input asp-for="Aktif" type="checkbox" checked />
+                <label asp-for="Aktif">Kayıt aktif olsun</label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="ProtokolIndex"
+                   class="btn btn-back">
+                    Listeye Dön
+                </a>
+            </div>
+
+        </form>
+    </div>
+</body>
+
+
+

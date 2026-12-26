@@ -1,0 +1,496 @@
+﻿
+@{
+    ViewData["Title"] = "Protokol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+
+
+<style>
+
+
+.bank-list {
+    width: 100%;
+    max-width: 780px;
+    margin: 12px 0 20px;
+    padding-left: 25px;
+}
+
+.bank-list li {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 25px;
+    margin-bottom: 12px;
+    color: #4d7d20;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bank-list li span {
+    min-width: 0;
+}
+
+.bank-list li a {
+    color: #356b9a;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.bank-list li a:hover {
+    text-decoration: underline;
+}
+
+@@media (max-width: 768px) {
+    .bank-list li {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+        column-gap: 15px;
+    }
+}
+
+@@media (max-width: 480px) {
+    .bank-list {
+        padding-left: 18px;
+    }
+
+    .bank-list li {
+        grid-template-columns: 1fr;
+        row-gap: 3px;
+        margin-bottom: 15px;
+    }
+}
+
+</style>
+<!-- =========================================
+     SAYFA HERO
+     ========================================= -->
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('../assets/contracts.jpg')">
+
+    <div>
+        <span>Destekler</span>
+        <h1>Protokol İmzalayan Bankalar</h1>
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     BANKALAR SAYFA İÇERİĞİ
+     ========================================= -->
+
+<section class="bankalar-page">
+
+    <div class="bankalar-container">
+
+        <!-- GİRİŞ -->
+
+        <p>
+            Tarım ve Kırsal Kalkınmayı Destekleme Kurumu ile aşağıda isimleri belirtilen
+            bankalar arasında IPARD Programının desteklenmesi amacıyla protokol imzalanmıştır.
+            Başvuru paketlerinde projenin gerçekleştirilmesi için kredi kullanılacak ise
+            bankaların başvuru sahipleri için temin edebileceği kredi ve teminat türlerini
+            kendilerinden öğrenmeleri gerekmektedir.
+        </p>
+
+        <p>
+            Başvuru sahiplerinin, detaylı bilgi ve kredi koşulları için söz konusu bankalarla
+            görüşmeleri gerekmekte olup, bankalarca sağlanan kredi koşullarının belirlenmesinde
+            kurumumuzun herhangi bir rolü ve sorumluluğu bulunmamaktadır.
+        </p>
+
+
+        <!-- =====================================
+             PROTOKOL İMZALAYAN BANKALAR
+             ===================================== -->
+
+        <h2>Protokol İmzalayan Bankalar</h2>
+
+
+
+        <ul class="bank-list">
+            <li>
+                <span>AKTİF YATIRIM BANKASI A.Ş.</span>
+                <a href="https://www.aktifbank.com.tr/" target="_blank" rel="noopener noreferrer">www.aktifbank.com.tr</a>
+            </li>
+            <li>
+                <span>ALBARAKA TÜRK KATILIM BANKASI A.Ş.</span>
+                <a href="https://www.albaraka.com.tr/" target="_blank" rel="noopener noreferrer">www.albaraka.com.tr</a>
+            </li>
+            <li>
+                <span>ALTERNATİF BANK A.Ş.</span>
+                <a href="https://www.alternatifbank.com.tr/" target="_blank" rel="noopener noreferrer">www.alternatifbank.com.tr</a>
+            </li>
+            <li>
+                <span>ANADOLUBANK A.Ş.</span>
+                <a href="https://www.anadolubank.com.tr/" target="_blank" rel="noopener noreferrer">www.anadolubank.com.tr</a>
+            </li>
+            <li>
+                <span>BURGAN BANK A.Ş.</span>
+                <a href="https://www.burgan.com.tr/" target="_blank" rel="noopener noreferrer">www.burgan.com.tr</a>
+            </li>
+            <li>
+                <span>DENİZBANK ANONİM ŞİRKETİ</span>
+                <a href="https://www.denizbank.com/" target="_blank" rel="noopener noreferrer">www.denizbank.com</a>
+            </li>
+            <li>
+                <span>FİBABANKA A.Ş.</span>
+                <a href="https://www.fibabanka.com.tr/" target="_blank" rel="noopener noreferrer">www.fibabanka.com.tr</a>
+            </li>
+            <li>
+                <span>KUVEYT TÜRK KATILIM BANKASI A.Ş.</span>
+                <a href="https://www.kuveytturk.com.tr/" target="_blank" rel="noopener noreferrer">www.kuveytturk.com.tr</a>
+            </li>
+            <li>
+                <span>ŞEKERBANK T.A.Ş.</span>
+                <a href="https://www.sekerbank.com.tr/" target="_blank" rel="noopener noreferrer">www.sekerbank.com.tr</a>
+            </li>
+            <li>
+                <span>T.C. ZİRAAT BANKASI A.Ş.</span>
+                <a href="https://www.ziraatbank.com.tr/" target="_blank" rel="noopener noreferrer">www.ziraatbank.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRK EKONOMİ BANKASI A.Ş.</span>
+                <a href="https://www.teb.com.tr/" target="_blank" rel="noopener noreferrer">www.teb.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRKİYE FİNANS KATILIM BANKASI A.Ş.</span>
+                <a href="https://www.turkiyefinans.com.tr/" target="_blank" rel="noopener noreferrer">www.turkiyefinans.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRKİYE GARANTİ BANKASI A.Ş.</span>
+                <a href="https://www.garantibbva.com.tr/" target="_blank" rel="noopener noreferrer">www.garantibbva.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRKİYE HALK BANKASI A.Ş.</span>
+                <a href="https://www.halkbank.com.tr/" target="_blank" rel="noopener noreferrer">www.halkbank.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRKİYE İŞ BANKASI A.Ş.</span>
+                <a href="https://www.isbank.com.tr/" target="_blank" rel="noopener noreferrer">www.isbank.com.tr</a>
+            </li>
+            <li>
+                <span>TÜRKİYE VAKIFLAR BANKASI T.A.O.</span>
+                <a href="https://www.vakifbank.com.tr/" target="_blank" rel="noopener noreferrer">www.vakifbank.com.tr</a>
+            </li>
+            <li>
+                <span>VAKIF KATILIM BANKASI A.Ş.</span>
+                <a href="https://www.vakifkatilim.com.tr/" target="_blank" rel="noopener noreferrer">www.vakifkatilim.com.tr</a>
+            </li>
+            <li>
+                <span>YAPI VE KREDİ BANKASI A.Ş.</span>
+                <a href="https://www.yapikredi.com.tr/" target="_blank" rel="noopener noreferrer">www.yapikredi.com.tr</a>
+            </li>
+            <li>
+                <span>ZİRAAT KATILIM BANKASI A.Ş.</span>
+                <a href="https://www.ziraatkatilim.com.tr/" target="_blank" rel="noopener noreferrer">www.ziraatkatilim.com.tr</a>
+            </li>
+        </ul>
+
+
+
+
+        <p class="bank-note">
+            * IPARD Programı kapsamında bankaların uygulayacağı finansman modelleri
+            için yukarıdaki banka isimleri üzerine tıklayınız.
+        </p>
+
+
+        <!-- =====================================
+             KREDİ GARANTİ FONU
+             ===================================== -->
+
+        <h2>
+            KREDİ GARANTİ FONU TEMİNATI İLE BANKALARDAN KREDİ KULLANACAK
+            BAŞVURU SAHİPLERİNİN DİKKATİNE
+        </h2>
+
+        <p>
+            Kurumumuza başvuruda bulunacak proje sahiplerinin Kredi Garanti Fonu
+            teminatından kredi kullanabilmeleri için Kredi Garanti Fonu kefaletinden
+            yararlanmak istediklerini bildirmeleri ve bankaların kendi dosyalarını
+            Kredi Garanti Fonu'na gönderilmesine muvafakat etmeleri gerekmektedir.
+        </p>
+
+        <p>
+            Kredi Garanti Fonu hakkında ayrıntılı bilgi için:
+            <a href="https://www.kgf.com.tr/"
+               target="_blank"
+               rel="noopener noreferrer">
+                www.kgf.com.tr
+            </a>
+        </p>
+
+
+        <!-- =====================================
+             TARIM KREDİ KOOPERATİFLERİ
+             ===================================== -->
+
+        <h2>
+            TARIM VE KIRSAL KALKINMAYI DESTEKLEME KURUMU İLE TÜRKİYE
+            TARIM KREDİ KOOPERATİFLERİ MERKEZ BİRLİĞİ GENEL MÜDÜRLÜĞÜ
+            ARASINDA IPARD PROGRAMI İÇİN PROTOKOL İMZALANDI
+        </h2>
+
+        <p>
+            Tarım ve Kırsal Kalkınmayı Destekleme Kurumu ile Türkiye Tarım Kredi
+            Kooperatifleri Merkez Birliği Genel Müdürlüğü arasında IPARD programı
+            için protokol imzalanmıştır.
+        </p>
+
+        <p>
+            Başvuru paketlerinde projenin gerçekleştirilmesi için kredi kullanılacaksa
+            ilgili kuruluşlardan kredi almak mümkün olup, kurumumuzun herhangi bir
+            kredi mektubu teminindeki rolü bulunmamaktadır.
+        </p>
+
+        <p>
+            Başvuru sahiplerinin, kredi ve kredi koşulları hakkında ilgili kuruluşlarla
+            görüşmeleri gerekmektedir.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     SAYFA CSS
+     ========================================= -->
+
+<style>
+
+.bank-list {
+    margin: 12px 0 20px;
+    padding-left: 25px;
+}
+
+.bank-list li {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 12px;
+    color: #4d7d20;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bank-list li a {
+    color: #356b9a;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.bank-list li a:hover {
+    text-decoration: underline;
+}
+
+@@media (max-width: 600px) {
+    .bank-list li {
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+}
+
+
+
+
+
+
+    /* ========================================
+           HERO
+           ======================================== */
+
+    .inner-hero {
+        width: 100%;
+        height: 235px;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+    }
+
+        .inner-hero > div {
+            width: 100%;
+        }
+
+        .inner-hero span {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .inner-hero h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+
+    /* ========================================
+           SAYFA
+           ======================================== */
+
+    .bankalar-page {
+        width: 100%;
+        background: #fff;
+        padding: 40px 20px 70px;
+    }
+
+
+    .bankalar-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+        color: #555;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+
+        .bankalar-container p {
+            margin: 0 0 14px;
+        }
+
+
+        /* ========================================
+           BAŞLIKLAR
+           ======================================== */
+
+        .bankalar-container h2 {
+            margin: 22px 0 10px;
+            color: #4d7d20;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+
+    /* ========================================
+           BANKA LİSTESİ
+           ======================================== */
+
+    .bank-list {
+        margin: 8px 0 14px;
+        padding-left: 25px;
+    }
+
+
+        .bank-list li {
+            margin-bottom: 2px;
+            color: #4d7d20;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+
+            .bank-list li::marker {
+                color: #777;
+            }
+
+
+    /* ========================================
+           NOT
+           ======================================== */
+
+    .bank-note {
+        color: #777;
+        font-size: 11px;
+        font-style: italic;
+    }
+
+
+    /* ========================================
+           LİNK
+           ======================================== */
+
+    .bankalar-container a {
+        color: #4d7d20;
+        text-decoration: none;
+    }
+
+
+        .bankalar-container a:hover {
+            text-decoration: underline;
+        }
+
+
+    /* ========================================
+           MOBİL
+           ======================================== */
+
+    @@media (max-width: 768px) {
+
+        .inner-hero {
+            height: 190px;
+        }
+
+            .inner-hero span {
+                font-size: 12px;
+            }
+
+            .inner-hero h1 {
+                padding: 0 20px;
+                font-size: 24px;
+            }
+
+        .bankalar-page {
+            padding: 25px 15px 50px;
+        }
+
+        .bankalar-container {
+            font-size: 13px;
+        }
+
+            .bankalar-container h2 {
+                font-size: 15px;
+            }
+
+        .bank-list {
+            padding-left: 20px;
+        }
+
+            .bank-list li {
+                font-size: 12px;
+            }
+    }
+
+
+    /* ========================================
+           DAHA KÜÇÜK TELEFONLAR
+           ======================================== */
+
+    @@media (max-width: 480px) {
+
+        .inner-hero {
+            height: 170px;
+        }
+
+            .inner-hero h1 {
+                font-size: 21px;
+            }
+
+        .bankalar-page {
+            padding: 20px 12px 40px;
+        }
+
+        .bankalar-container h2 {
+            font-size: 14px;
+        }
+
+        .bank-list {
+            padding-left: 18px;
+        }
+    }
+
+</style>

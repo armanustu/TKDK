@@ -1,0 +1,311 @@
+﻿@model TKDK.Areas.Admin.Models.KullaniciSifreViewModel
+
+@{
+    ViewData["Title"] = "Şifre Sıfırla";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4 user-form-page">
+
+    <div class="page-header mb-4">
+        <div>
+            <span class="header-label">KULLANICI YÖNETİMİ</span>
+            <h2>Şifre Sıfırla</h2>
+            <p>Kullanıcı için yeni bir şifre belirleyebilirsiniz.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Kullanici"
+           asp-action="Index"
+           class="btn-back">
+            <i class="bi bi-arrow-left"></i>
+            Kullanıcı Listesine Dön
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <i class="bi bi-key-fill"></i>
+            Yeni Şifre Bilgileri
+        </div>
+
+        <div class="form-card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Kullanici"
+                  asp-action="SifreSifirla"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger">
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="YeniSifre" class="form-label">
+                        Yeni Şifre
+                    </label>
+
+                    <div class="password-wrapper">
+                        <input asp-for="YeniSifre"
+                               class="form-control"
+                               id="YeniSifre"
+                               placeholder="Yeni şifre giriniz"
+                               autocomplete="new-password" />
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('YeniSifre', this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <span asp-validation-for="YeniSifre"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="YeniSifreTekrar" class="form-label">
+                        Yeni Şifre Tekrar
+                    </label>
+
+                    <div class="password-wrapper">
+                        <input asp-for="YeniSifreTekrar"
+                               class="form-control"
+                               id="YeniSifreTekrar"
+                               placeholder="Yeni şifreyi tekrar giriniz"
+                               autocomplete="new-password" />
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('YeniSifreTekrar', this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <span asp-validation-for="YeniSifreTekrar"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="info-box mb-4">
+                    <i class="bi bi-shield-check"></i>
+                    <div>
+                        <strong>Şifre güvenliği</strong>
+                        <p class="mb-0">
+                            Şifre en az 8 karakter olmalıdır.
+                            Büyük harf, küçük harf, rakam ve özel karakter
+                            gereksinimleri Identity ayarlarına göre kontrol edilir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-area="Admin"
+                       asp-controller="Kullanici"
+                       asp-action="Index"
+                       class="btn-cancel">
+                        Vazgeç
+                    </a>
+
+                    <button type="submit" class="btn-save">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Yeni Şifreyi Kaydet
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .user-form-page {
+        max-width: 1050px;
+    }
+
+    .page-header {
+        background: linear-gradient(120deg, #173d2b, #285b40);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-label {
+        color: #c6e1ce;
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 700;
+    }
+
+    .page-header h2 {
+        font-weight: 700;
+        margin: 7px 0;
+    }
+
+    .page-header p {
+        color: #dce9df;
+        margin: 0;
+    }
+
+    .btn-back {
+        background: white;
+        color: #173d2b;
+        text-decoration: none;
+        padding: 11px 16px;
+        border-radius: 7px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid #e6ede8;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    }
+
+    .form-card-header {
+        background: #173d2b;
+        color: white;
+        padding: 17px 22px;
+        font-weight: 700;
+    }
+
+        .form-card-header i {
+            margin-right: 8px;
+        }
+
+    .form-card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #173d2b;
+    }
+
+    .password-wrapper {
+        position: relative;
+    }
+
+        .password-wrapper .form-control {
+            min-height: 48px;
+            padding-right: 48px;
+            border-radius: 7px;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #52645a;
+        font-size: 18px;
+    }
+
+    .info-box {
+        background: #edf4ef;
+        border-left: 4px solid #285b40;
+        color: #365844;
+        padding: 14px;
+        display: flex;
+        gap: 12px;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+
+        .info-box > i {
+            font-size: 20px;
+        }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save,
+    .btn-cancel {
+        padding: 12px 22px;
+        border-radius: 7px;
+        border: none;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-save {
+        background: #173d2b;
+        color: white;
+    }
+
+        .btn-save:hover {
+            background: #285b40;
+        }
+
+    .btn-cancel {
+        background: #edf0ed;
+        color: #405047;
+    }
+
+    @@media(max-width:576px) {
+        .page-header,
+        .form-card-body {
+            padding: 18px;
+        }
+
+        .btn-back {
+            width: 100%;
+            text-align: center;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+            .form-actions a,
+            .form-actions button {
+                width: 100%;
+                text-align: center;
+            }
+    }
+</style>
+
+<script>
+    function togglePassword(id, button) {
+        const input = document.getElementById(id);
+        const icon = button.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

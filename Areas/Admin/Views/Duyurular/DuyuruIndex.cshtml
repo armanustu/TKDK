@@ -1,0 +1,366 @@
+﻿@model List<TKDK.Entity.Entities.Duyuru>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 28px;
+        }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 38px;
+        min-width: 80px;
+        padding: 9px 15px;
+        border-radius: 6px;
+        border: none;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    .btn-add {
+        background: #2563eb;
+        color: white;
+    }
+
+        .btn-add:hover {
+            background: #1d4ed8;
+        }
+
+    .table-container {
+        background: white;
+        border-radius: 10px;
+        overflow-x: auto;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #1e3a5f;
+        color: white;
+    }
+
+    th,
+    td {
+        padding: 14px 15px;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    td {
+        font-size: 14px;
+        color: #374151;
+    }
+
+    tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .id-column {
+        width: 70px;
+        font-weight: bold;
+    }
+
+    .title-column {
+        min-width: 220px;
+        font-weight: 600;
+        color: #1e3a5f;
+    }
+
+    .summary-column {
+        min-width: 250px;
+    }
+
+    .date-column {
+        white-space: nowrap;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-passive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* İşlem butonları */
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+        .actions .btn {
+            width: 80px;
+            height: 38px;
+            margin: 0;
+        }
+
+    .btn-detail {
+        background: #64748b;
+        color: white;
+    }
+
+        .btn-detail:hover {
+            background: #475569;
+        }
+
+    .btn-update {
+        background: #f59e0b;
+        color: white;
+    }
+
+        .btn-update:hover {
+            background: #d97706;
+        }
+
+    .btn-delete {
+        background: #dc2626;
+        color: white;
+    }
+
+        .btn-delete:hover {
+            background: #b91c1c;
+        }
+
+    /* Sil formu */
+
+    .delete-form {
+        display: inline-flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    .empty-message {
+        padding: 40px;
+        text-align: center;
+        color: #6b7280;
+    }
+
+    /* Mobil */
+
+    @@media (max-width: 768px) {
+
+        .page-container {
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+        .btn-add {
+            width: 100%;
+            text-align: center;
+        }
+
+        .actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+            .actions .btn {
+                width: 100%;
+            }
+
+        .delete-form {
+            width: 100%;
+        }
+
+            .delete-form .btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="page-container">
+
+<div class="page-header">
+
+    <h1>Duyurular</h1>
+
+    <a asp-area="Admin"
+       asp-controller="Duyurular"
+       asp-action="DuyuruEkle"
+       class="btn btn-add">
+        + Yeni Duyuru Ekle
+    </a>
+
+</div>
+
+
+<div class="table-container">
+
+    @if (Model != null && Model.Any())
+    {
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Başlık</th>
+                    <th>Özet</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var duyuru in Model)
+                {
+                    <tr>
+
+                        <td class="id-column">
+                            @duyuru.Id
+                        </td>
+
+                        <td class="title-column">
+                            @duyuru.Baslik
+                        </td>
+
+                        <td class="summary-column">
+                            @duyuru.Ozet
+                        </td>
+
+                        <td class="date-column">
+                            @duyuru.Tarih.ToString("dd.MM.yyyy")
+                        </td>
+
+                        <td>
+                            @duyuru.Saat
+                        </td>
+
+                        <td>
+
+                            @if (duyuru.Aktif)
+                            {
+                                <span class="status status-active">
+                                    Aktif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status status-passive">
+                                    Pasif
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <a asp-area="Admin"
+                                   asp-controller="Duyurular"
+                                   asp-action="DuyuruDetay"
+                                   asp-route-id="@duyuru.Id"
+                                   class="btn btn-detail">
+                                    Detay
+                                </a>
+
+                                <a asp-area="Admin"
+                                   asp-controller="Duyurular"
+                                   asp-action="DuyuruGuncelle"
+                                   asp-route-id="@duyuru.Id"
+                                   class="btn btn-update">
+                                    Güncelle
+                                </a>
+
+                                <form asp-area="Admin"
+                                      asp-controller="Duyurular"
+                                      asp-action="DuyuruSil"
+                                      asp-route-id="@duyuru.Id"
+                                      method="post"
+                                      class="delete-form">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-delete"
+                                            onclick="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
+                                        Sil
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <div class="empty-message">
+            <h3>Henüz duyuru bulunmuyor.</h3>
+
+            <p>
+                Yeni bir duyuru eklemek için
+                <strong>Yeni Duyuru Ekle</strong>
+                butonunu kullanabilirsiniz.
+            </p>
+        </div>
+    }
+
+</div>
+</div>
+

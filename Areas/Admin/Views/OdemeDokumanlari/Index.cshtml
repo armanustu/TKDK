@@ -1,0 +1,469 @@
+﻿@model List<TKDK.Entity.Entities.OdemeDokumani>
+
+@{
+    ViewData["Title"] = "Ödeme Dokümanları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .odeme-page {
+        max-width: 1450px;
+        margin: 35px auto;
+        padding: 0 22px;
+    }
+
+    .odeme-header {
+        background: linear-gradient(135deg, #155b39, #21834b);
+        color: white;
+        padding: 28px 30px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 7px 20px rgba(0,0,0,.12);
+    }
+
+        .odeme-header h2 {
+            margin: 0 0 7px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .odeme-header p {
+            margin: 0;
+            opacity: .9;
+            font-size: 14px;
+        }
+
+    .odeme-header-icon {
+        font-size: 42px;
+        opacity: .9;
+    }
+
+    .odeme-add-btn {
+        background: white;
+        color: #155b39;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 19px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+        .odeme-add-btn:hover {
+            background: #eaf5ed;
+            color: #155b39;
+            transform: translateY(-2px);
+        }
+
+    .odeme-alert {
+        border-radius: 10px;
+        padding: 13px 17px;
+        margin-bottom: 20px;
+    }
+
+    .odeme-panel {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        border: 1px solid #e8eee9;
+    }
+
+    .odeme-panel-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #173d2b;
+        margin-bottom: 18px;
+    }
+
+    .odeme-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .odeme-table thead th {
+            background: #173d2b;
+            color: white;
+            padding: 15px 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+            .odeme-table thead th:first-child {
+                border-radius: 8px 0 0 0;
+            }
+
+            .odeme-table thead th:last-child {
+                border-radius: 0 8px 0 0;
+            }
+
+        .odeme-table tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf0ed;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .odeme-table tbody tr:hover {
+            background: #f6faf7;
+        }
+
+    .odeme-title {
+        font-weight: 700;
+        color: #173d2b;
+    }
+
+    .odeme-category {
+        display: inline-block;
+        background: #eaf5ed;
+        color: #155b39;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .odeme-status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .odeme-active {
+        background: #dff5e6;
+        color: #16713c;
+    }
+
+    .odeme-passive {
+        background: #fce8e8;
+        color: #b42318;
+    }
+
+    .odeme-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .odeme-action {
+        min-width: 90px;
+        height: 36px;
+        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 8px;
+        color: white;
+        text-decoration: none;
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .odeme-detail {
+        background: #2878c7;
+    }
+
+    .odeme-edit {
+        background: #e99b20;
+    }
+
+    .odeme-delete {
+        background: #d94343;
+    }
+
+    .odeme-action:hover {
+        color: white;
+        opacity: .85;
+        transform: translateY(-1px);
+    }
+
+    .odeme-mobile-list {
+        display: none;
+    }
+
+    .odeme-mobile-card {
+        border: 1px solid #e5ece7;
+        border-radius: 12px;
+        padding: 17px;
+        margin-bottom: 13px;
+        background: #fff;
+    }
+
+        .odeme-mobile-card h4 {
+            font-size: 16px;
+            color: #173d2b;
+            font-weight: 700;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+    .odeme-mobile-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f2f0;
+        font-size: 13px;
+    }
+
+        .odeme-mobile-info span:first-child {
+            color: #69756d;
+        }
+
+        .odeme-mobile-info span:last-child {
+            text-align: right;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+    .odeme-mobile-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+        .odeme-mobile-actions a {
+            flex: 1;
+            text-align: center;
+            padding: 9px 5px;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+    .odeme-empty {
+        text-align: center;
+        padding: 45px 15px;
+        color: #78837b;
+    }
+
+        .odeme-empty i {
+            font-size: 42px;
+            margin-bottom: 12px;
+            color: #21834b;
+        }
+
+    @@media (max-width: 768px) {
+        .odeme-page {
+            margin: 20px auto;
+            padding: 0 13px;
+        }
+
+        .odeme-header {
+            padding: 20px 17px;
+            align-items: flex-start;
+        }
+
+            .odeme-header h2 {
+                font-size: 20px;
+            }
+
+            .odeme-header p {
+                font-size: 12px;
+            }
+
+        .odeme-header-icon {
+            display: none;
+        }
+
+        .odeme-add-btn {
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        .odeme-panel {
+            padding: 15px;
+        }
+
+        .odeme-desktop-table {
+            display: none;
+        }
+
+        .odeme-mobile-list {
+            display: block;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .odeme-header {
+            flex-direction: column;
+        }
+
+        .odeme-add-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* Masaüstünde yeni doküman butonunu sağa yasla */
+@@media (min-width: 769px) {
+    .odeme-header {
+        position: relative;
+    }
+
+    .odeme-add-btn {
+        margin-left: auto;
+        margin-right: -10px;
+    }
+}
+</style>
+
+<div class="odeme-page">
+
+    <div class="odeme-header">
+        <div>
+            <h2><i class="fas fa-file-invoice-dollar me-2"></i>Ödeme Dokümanları</h2>
+            <p>Ödeme işlemlerine ait PDF dokümanlarını buradan yönetebilirsiniz.</p>
+        </div>
+
+        <a asp-area="Admin" asp-controller="OdemeDokumanlari"
+           asp-action="Ekle" class="odeme-add-btn">
+            <i class="fas fa-plus me-1"></i> Yeni Doküman Ekle
+        </a>
+
+        <div class="odeme-header-icon">
+            <i class="fas fa-folder-open"></i>
+        </div>
+    </div>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success odeme-alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Basarili"]
+        </div>
+    }
+
+    <div class="odeme-panel">
+        <div class="odeme-panel-title">
+            <i class="fas fa-list me-2"></i>Doküman Listesi
+            <span class="badge bg-success ms-2">@Model.Count</span>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive odeme-desktop-table">
+                <table class="odeme-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Doküman Başlığı</th>
+                            <th>Kategori</th>
+                            <th>Yayın Tarihi</th>
+                            <th>Sıra</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="odeme-title">@item.Baslik</td>
+                                <td><span class="odeme-category">@item.Kategori</span></td>
+                                <td>@item.YayinTarihi.ToString("dd.MM.yyyy")</td>
+                                <td>@item.Sira</td>
+                                <td>
+                                    @if (item.Aktif)
+                                    {
+                                        <span class="odeme-status odeme-active">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="odeme-status odeme-passive">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="odeme-actions">
+                                        <a asp-action="Detay" asp-route-id="@item.Id"
+                                           class="odeme-action odeme-detail">
+                                            <i class="fas fa-eye"></i>
+                                            <span>Detay</span>
+                                        </a>
+
+                                        <a asp-action="Guncelle" asp-route-id="@item.Id"
+                                           class="odeme-action odeme-edit">
+                                            <i class="fas fa-edit"></i>
+                                            <span>Güncelle</span>
+                                        </a>
+
+                                        <a asp-action="Sil" asp-route-id="@item.Id"
+                                           class="odeme-action odeme-delete">
+                                            <i class="fas fa-trash"></i>
+                                            <span>Sil</span>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="odeme-mobile-list">
+                @foreach (var item in Model)
+                {
+                    <div class="odeme-mobile-card">
+                        <h4><i class="fas fa-file-pdf text-danger me-2"></i>@item.Baslik</h4>
+
+                        <div class="odeme-mobile-info">
+                            <span>Kategori</span>
+                            <span>@item.Kategori</span>
+                        </div>
+                        <div class="odeme-mobile-info">
+                            <span>Yayın Tarihi</span>
+                            <span>@item.YayinTarihi.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <div class="odeme-mobile-info">
+                            <span>Sıra</span>
+                            <span>@item.Sira</span>
+                        </div>
+                        <div class="odeme-mobile-info">
+                            <span>Durum</span>
+                            <span>
+                                @if (item.Aktif)
+                                {
+                                    <span class="odeme-status odeme-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="odeme-status odeme-passive">Pasif</span>
+                                }
+                            </span>
+                        </div>
+
+                        <div class="odeme-mobile-actions">
+                            <a asp-action="Detay" asp-route-id="@item.Id"
+                               class="odeme-detail"><i class="fas fa-eye me-1"></i>Detay</a>
+                            <a asp-action="Guncelle" asp-route-id="@item.Id"
+                               class="odeme-edit"><i class="fas fa-edit me-1"></i>Güncelle</a>
+                            <a asp-action="Sil" asp-route-id="@item.Id"
+                               class="odeme-delete"><i class="fas fa-trash me-1"></i>Sil</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="odeme-empty">
+                <i class="fas fa-folder-open"></i>
+                <h5>Henüz ödeme dokümanı eklenmemiş.</h5>
+                <p>Yeni doküman eklemek için yukarıdaki butonu kullanabilirsiniz.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,392 @@
+﻿@model List<TKDK.Entity.Entities.TarimBalikcilikUrunu>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "103 Nolu Tedbir Sektörleri";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>103 Nolu Tedbir Sektörleri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263238;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+            .page-header h1 {
+                margin: 0 0 8px;
+                font-size: 28px;
+                color: #173d62;
+            }
+
+        .subtitle {
+            color: #687785;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            background: #1769aa;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+            .btn-add:hover {
+                background: #125486;
+                color: #fff;
+            }
+
+        .alert {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            border-radius: 6px;
+            background: #dff5e5;
+            color: #176b35;
+            border: 1px solid #b8e5c5;
+            font-weight: bold;
+        }
+
+        .error-alert {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            border-radius: 6px;
+            background: #fde8e8;
+            color: #a32323;
+            border: 1px solid #f3c2c2;
+            font-weight: bold;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #173d62;
+            color: #fff;
+        }
+
+        th,
+        td {
+            padding: 15px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf2;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        th {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .description {
+            max-width: 280px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            color: #176b35;
+            background: #dff5e5;
+        }
+
+        .status-passive {
+            color: #a32323;
+            background: #fde8e8;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+            .actions form {
+                display: inline-flex;
+                align-items: center;
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            .actions a,
+            .actions button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                min-width: 75px;
+                min-height: 36px;
+                padding: 9px 10px;
+                border: none;
+                border-radius: 5px;
+                text-align: center;
+                text-decoration: none;
+                color: #fff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 12px;
+                font-weight: bold;
+                line-height: 18px;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+
+        .detail {
+            background: #2878bd;
+        }
+
+            .detail:hover {
+                background: #1d5e96;
+            }
+
+        .edit {
+            background: #d99a19;
+        }
+
+            .edit:hover {
+                background: #b57b0e;
+            }
+
+        .delete {
+            background: #c62828;
+        }
+
+            .delete:hover {
+                background: #a31f1f;
+            }
+
+        .empty-message {
+            padding: 35px 20px;
+            text-align: center;
+            color: #687785;
+            font-size: 15px;
+        }
+
+        @@media (max-width: 600px) {
+            .page-container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+            }
+
+                .page-header h1 {
+                    font-size: 23px;
+                }
+
+            .btn-add {
+                width: 100%;
+            }
+
+            th,
+            td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+
+        @if (TempData["BasariliMesaj"] != null)
+        {
+            <div class="alert">
+                @TempData["BasariliMesaj"]
+            </div>
+        }
+
+        @if (TempData["HataMesaji"] != null)
+        {
+            <div class="error-alert">
+                @TempData["HataMesaji"]
+            </div>
+        }
+
+        <div class="page-header">
+            <div>
+                <h1>103 Nolu Tedbir Sektörleri</h1>
+                <div class="subtitle">
+                    Tarım ve Balıkçılık Ürünleri Yönetim Paneli
+                </div>
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="TarimBalikcilikUrunleriEkle"
+               class="btn-add">
+                + Yeni Sektör Ekle
+            </a>
+        </div>
+
+        <div class="table-card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Başlık</th>
+                            <th>Açıklama</th>
+                            <th>Sıra</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var urun in Model.OrderBy(x => x.Sira))
+                            {
+                                <tr>
+                                    <td>@urun.Id</td>
+
+                                    <td>
+                                        <strong>@urun.Baslik</strong>
+                                    </td>
+
+                                    <td class="description">
+                                        @if (!string.IsNullOrWhiteSpace(urun.Aciklama))
+                                        {
+                                            @(urun.Aciklama.Length > 100
+                                                ? urun.Aciklama.Substring(0, 100) + "..."
+                                                : urun.Aciklama)
+                                        }
+                                        else
+                                        {
+                                            <span>Açıklama girilmemiş.</span>
+                                        }
+                                    </td>
+
+                                    <td>@urun.Sira</td>
+
+                                    <td>
+                                        @if (urun.Aktif)
+                                        {
+                                            <span class="status status-active">Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status status-passive">Pasif</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="actions">
+                                            <a asp-area="Admin"
+                                               asp-controller="Destekler"
+                                               asp-action="TarimBalikcilikUrunlerDetay"
+                                               asp-route-id="@urun.Id"
+                                               class="detail">
+                                                Detay
+                                            </a>
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Destekler"
+                                               asp-action="TarimBalikcilikUrunleriGuncelle"
+                                               asp-route-id="@urun.Id"
+                                               class="edit">
+                                                Güncelle
+                                            </a>
+
+                                            <form asp-area="Admin"
+                                                  asp-controller="Destekler"
+                                                  asp-action="TarimBalikcilikUrunleriSilOnayla"
+                                                  method="post">
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@urun.Id" />
+
+                                                <button type="submit" class="delete">
+                                                    Sil
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Henüz kayıtlı sektör bulunmuyor.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

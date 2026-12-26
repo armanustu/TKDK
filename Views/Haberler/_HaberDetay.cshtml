@@ -1,0 +1,150 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model TKDK.Models.HaberDetayViewModel
+
+
+<div class="haber-detay-card">
+
+    @* <button type="button"
+            class="haber-geri-btn"
+            onclick="haberListesineDon()">
+
+        ← Haberler
+
+    </button> *@
+
+
+    <div class="haber-detay-tarih">
+        @Model.Tarih
+    </div>
+
+
+    <h2>
+        @Model.Baslik
+    </h2>
+
+
+    <div class="haber-detay-icerik">
+
+        <p>
+            @Model.Icerik
+        </p>
+
+    </div>
+
+</div>
+
+
+<style>
+
+    .haber-detay-card {
+        padding: 25px;
+
+        border: 1px solid #ddd;
+
+        background: #fff;
+    }
+
+    .haber-geri-btn {
+        margin-bottom: 20px;
+
+        padding: 8px 14px;
+
+        border: none;
+        border-radius: 3px;
+
+        background: #4db8d8;
+
+        color: #fff;
+
+        cursor: pointer;
+    }
+
+    .haber-detay-tarih {
+        margin-bottom: 10px;
+
+        color: #888;
+
+        font-size: 12px;
+    }
+
+    .haber-detay-card h2 {
+        margin: 0 0 15px;
+
+        color: #4d7d20;
+
+        font-size: 20px;
+
+        line-height: 1.4;
+    }
+
+    .haber-detay-icerik {
+        color: #555;
+
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+</style>
+
+
+
+@section Scripts {
+
+    <script>
+
+        document.querySelectorAll(".detay-btn").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const id = this.dataset.id;
+
+                fetch(`/Haberler/Detay/${id}`)
+                    .then(response => {
+
+                        if (!response.ok) {
+                            throw new Error("Haber detayı alınamadı.");
+                        }
+
+                        return response.text();
+
+                    })
+                    .then(data => {
+
+                        // Haber listesini gizle
+                        document.getElementById("haberListesi").style.display = "none";
+
+
+                        // Partial View'ı getir
+                        const detayContainer =
+                            document.getElementById("haberDetayContainer");
+
+                        detayContainer.innerHTML = data;
+
+                        // Detayı göster
+                        detayContainer.style.display = "block";
+
+
+                        // Detay alanına yumuşak kaydır
+                        detayContainer.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    })
+                    .catch(error => {
+
+                        console.error(error);
+
+                    });
+
+            });
+
+        });
+
+    </script>
+
+}

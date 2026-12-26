@@ -1,0 +1,258 @@
+﻿
+
+
+@model List<TKDK.Entity.Entities.CagriIlani>
+
+@{
+    ViewData["Title"] = "Başvuru Çağrı İlanları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial,Helvetica,sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .page-header h1 {
+            color: #174d35;
+            font-size: 27px;
+            margin: 0;
+        }
+
+    .table-wrapper {
+        overflow-x: auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px #0000000d;
+    }
+
+    .admin-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+        .admin-table th, .admin-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8ece9;
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: #174d35;
+            color: white;
+        }
+
+    .actions {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+        .actions form {
+            display: flex;
+            align-items: stretch;
+            margin: 0;
+            padding: 0;
+        }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 76px;
+        height: 36px;
+        padding: 0 10px;
+        margin: 0;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 13px;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .btn-detail {
+        background: #2878a8;
+    }
+
+    .btn-edit {
+        background: #d99717;
+    }
+
+    .btn-delete {
+        background: #c73535;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 18px;
+        border-radius: 7px;
+        background: #2563eb;
+        color: white !important;
+        text-decoration: none !important;
+        font-weight: 600;
+    }
+
+    .status-active {
+        color: #187344;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #c73535;
+        font-weight: bold;
+    }
+
+    .alert-success {
+        padding: 13px 16px;
+        background: #e7f6ed;
+        color: #176b3a;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .empty-message {
+        padding: 25px;
+        text-align: center;
+        color: #667085;
+    }
+
+    @@media(max-width:600px) {
+        .page-container {
+            padding: 0 12px;
+        }
+
+        .page-header {
+            align-items: stretch;
+        }
+
+        .btn-add {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-header">
+        <h1>Başvuru Çağrı İlanları</h1>
+        <a asp-area="Admin" asp-controller="Destekler"
+           asp-action="CagriRehberleriEkle" class="btn-add">+ Yeni İlan Ekle</a>
+    </div>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert-success">@TempData["Basarili"]</div>
+    }
+
+    <div class="table-wrapper">
+        @if (Model != null && Model.Any())
+        {
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Başlık</th>
+                        <th>Yayın Tarihi</th>
+                        <th>Sıra</th>
+                        <th>Durum</th>
+                        <th>PDF</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ilan in Model)
+                    {
+                        <tr>
+                            <td>@ilan.Id</td>
+                            <td>@ilan.Baslik</td>
+                            <td>@ilan.YayinTarihi.ToString("dd.MM.yyyy")</td>
+                            <td>@ilan.Sira</td>
+                            <td>
+                                @if (ilan.Aktif)
+                                {
+                                    <span class="status-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="status-passive">Pasif</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(ilan.DosyaUrl))
+                                {
+                                    <a href="@ilan.DosyaUrl" target="_blank"
+                                       rel="noopener noreferrer">PDF'yi aç</a>
+                                }
+                                else
+                                {
+                                    <span>Dosya yok</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="CagriIlanDetay"
+                                       asp-route-id="@ilan.Id"
+                                       class="btn-action btn-detail">
+                                        Detay
+                                    </a>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="CagriIlanGuncelle"
+                                       asp-route-id="@ilan.Id"
+                                       class="btn-action btn-edit">
+                                        Güncelle
+                                    </a>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="Destekler"
+                                          asp-action="CagriIlanSil"
+                                          asp-route-id="@ilan.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Bu ilanı ve PDF dosyasını silmek istediğinize emin misiniz?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="btn-action btn-delete">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-message">
+                Henüz başvuru çağrı ilanı eklenmemiş.
+            </div>
+        }
+    </div>
+</div>

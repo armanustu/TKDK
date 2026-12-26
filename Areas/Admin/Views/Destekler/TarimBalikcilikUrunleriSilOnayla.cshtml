@@ -1,0 +1,154 @@
+﻿@model TKDK.Entity.Entities.TarimBalikcilikUrunu
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Sektör Silme Onayı";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sektör Silme Onayı</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            background: #f3f6fa;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263445;
+        }
+
+        .delete-card {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px #0000000d;
+        }
+
+        h1 {
+            color: #b42323;
+            margin-top: 0;
+        }
+
+        .warning {
+            padding: 16px;
+            margin: 22px 0;
+            background: #fff1f0;
+            border: 1px solid #f2c7c4;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        .info {
+            padding: 12px 0;
+            border-bottom: 1px solid #e7edf3;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: #c62828;
+            color: white;
+        }
+
+        .back {
+            background: #e7edf3;
+            color: #263445;
+        }
+
+        @@media(max-width: 500px) {
+            .delete-card {
+                padding: 22px 17px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="delete-card">
+
+        <h1>Sektör Silme Onayı</h1>
+
+        <div class="warning">
+            <strong>Dikkat!</strong>
+            Aşağıdaki kaydı silmek istediğinizden emin misiniz?
+            Bu işlem geri alınamaz.
+        </div>
+
+        <div class="info">
+            <strong>ID:</strong> @Model.Id
+        </div>
+
+        <div class="info">
+            <strong>Başlık:</strong> @Model.Baslik
+        </div>
+
+        <div class="info">
+            <strong>Açıklama:</strong> @Model.Aciklama
+        </div>
+
+        <div class="info">
+            <strong>Durum:</strong> @(Model.Aktif ? "Aktif" : "Pasif")
+        </div>
+
+        <div class="actions">
+            <form asp-area="Admin"
+                  asp-controller="TarimBalikcilikUrunleri"
+                  asp-action="SilOnayla"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button type="submit" class="btn delete">
+                    Evet, Sil
+                </button>
+            </form>
+
+            <a asp-area="Admin"
+               asp-controller="TarimBalikcilikUrunleri"
+               asp-action="Index"
+               class="btn back">
+                Vazgeç
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+```

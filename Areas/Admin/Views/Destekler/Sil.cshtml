@@ -1,0 +1,151 @@
+﻿
+@model TKDK.Entity.Entities.TarimsalIsletmeSektor
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Sektör Silme Onayı";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sektör Silme Onayı</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            background: #f3f6fa;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263445;
+        }
+
+        .delete-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(0, 0, 0, .08);
+        }
+
+            .delete-container h2 {
+                margin-top: 0;
+                color: #bd3030;
+            }
+
+        .warning {
+            margin: 22px 0;
+            padding: 18px;
+            background: #fff1f0;
+            border: 1px solid #f2c7c4;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        .info {
+            line-height: 2;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-delete {
+            color: #fff;
+            background: #c62828;
+        }
+
+            .btn-delete:hover {
+                background: #a51f1f;
+            }
+
+        .btn-cancel {
+            color: #263445;
+            background: #e7edf3;
+        }
+
+        @@media (max-width: 500px) {
+            .delete-container {
+                padding: 22px 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="delete-container">
+        <h2>Sektör Silme Onayı</h2>
+
+        <div class="warning">
+            <strong>Dikkat!</strong>
+            Bu kaydı silmek istediğinize emin misiniz?
+            Bu işlem geri alınamaz.
+        </div>
+
+        <div class="info">
+            <div><strong>ID:</strong> @Model.Id</div>
+            <div><strong>Başlık:</strong> @Model.Baslik</div>
+            <div><strong>Sıra:</strong> @Model.Sira</div>
+            <div>
+                <strong>Durum:</strong>
+                @(Model.Aktif ? "Aktif" : "Pasif")
+            </div>
+        </div>
+
+        <div class="actions">
+            <form asp-area="Admin"
+                  asp-controller="Destekler"
+                  asp-action="SilOnayla"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button type="submit" class="btn btn-delete">
+                    Evet, Sil
+                </button>
+            </form>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="Index"
+               class="btn btn-cancel">
+                Vazgeç
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+```

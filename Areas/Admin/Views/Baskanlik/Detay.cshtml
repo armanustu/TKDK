@@ -1,0 +1,399 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model TKDK.Entity.Entities.Baskanlik
+
+<style>
+    .page-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+    }
+
+        .page-header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 28px;
+        }
+
+    .detail-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        border: 1px solid #e5e5e5;
+    }
+
+    .detail-header {
+        background: #f5f6f8;
+        padding: 20px 25px;
+        border-bottom: 1px solid #ddd;
+    }
+
+        .detail-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 22px;
+        }
+
+    .detail-body {
+        padding: 30px;
+    }
+
+    .detail-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        border-bottom: 1px solid #eee;
+        padding: 15px 0;
+        gap: 20px;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+    .detail-label {
+        font-weight: bold;
+        color: #555;
+    }
+
+    .detail-value {
+        color: #333;
+        line-height: 1.7;
+        word-break: break-word;
+    }
+
+    .image-section {
+        margin-top: 25px;
+        padding-top: 25px;
+        border-top: 1px solid #eee;
+    }
+
+        .image-section h4 {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+    .president-image {
+        width: 220px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 5px;
+        background: #fff;
+    }
+
+    .no-image {
+        width: 220px;
+        height: 160px;
+        max-width: 100%;
+        background: #f1f1f1;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+    }
+
+    .responsibility-box {
+        background: #f8f9fa;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 20px;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .status-active {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: #d4edda;
+        color: #155724;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .status-passive {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: #f8d7da;
+        color: #721c24;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .button-area {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .btn-custom {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 120px;
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-update {
+        background: #f0ad4e;
+        color: white;
+    }
+
+        .btn-update:hover {
+            background: #ec971f;
+            color: white;
+        }
+
+    .btn-back {
+        background: #6c757d;
+        color: white;
+    }
+
+        .btn-back:hover {
+            background: #5a6268;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+
+        .page-container {
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .page-header h2 {
+                font-size: 24px;
+            }
+
+        .detail-body {
+            padding: 20px;
+        }
+
+        .detail-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .detail-label {
+            color: #444;
+        }
+
+        .button-area {
+            flex-direction: column;
+        }
+
+        .btn-custom {
+            width: 100%;
+        }
+
+        .president-image,
+        .no-image {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+</style>
+
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h2>Başkanlık Detayı</h2>
+    </div>
+
+
+    <div class="detail-card">
+
+        <div class="detail-header">
+            <h3>@Model.Baslik</h3>
+        </div>
+
+
+        <div class="detail-body">
+
+            <!-- ID -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    ID
+                </div>
+
+                <div class="detail-value">
+                    @Model.Id
+                </div>
+            </div>
+
+
+            <!-- Başlık -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    Başlık
+                </div>
+
+                <div class="detail-value">
+                    @Model.Baslik
+                </div>
+            </div>
+
+
+            <!-- Ad Soyad -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    Ad Soyad
+                </div>
+
+                <div class="detail-value">
+                    @Model.AdSoyad
+                </div>
+            </div>
+
+
+            <!-- Unvan -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    Unvan
+                </div>
+
+                <div class="detail-value">
+                    @Model.Unvan
+                </div>
+            </div>
+
+
+            <!-- Açıklama -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    Açıklama
+                </div>
+
+                <div class="detail-value">
+                    @Model.Aciklama
+                </div>
+            </div>
+
+
+            <!-- Açıklama 2 -->
+            <div class="detail-row">
+                <div class="detail-label">
+                    Açıklama 2
+                </div>
+
+                <div class="detail-value">
+                    @Model.Aciklama2
+                </div>
+            </div>
+
+
+            <!-- Resim -->
+            <div class="image-section">
+
+                <h4>Başkan Fotoğrafı</h4>
+
+                @if (!string.IsNullOrEmpty(Model.ResimUrl))
+                {
+                    <img src="@Model.ResimUrl"
+                         class="president-image"
+                         alt="@Model.AdSoyad" />
+                }
+                else
+                {
+                    <div class="no-image">
+                        Resim bulunmuyor
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- Görev Yetki Sorumluluk -->
+            <div class="detail-row" style="margin-top:25px; display:block;">
+
+                <div class="detail-label">
+                    Görev, Yetki ve Sorumluluklar
+                </div>
+
+                <div class="responsibility-box">
+                    @Html.Raw(Model.GorevYetkiSorumluluklar)
+                </div>
+
+            </div>
+
+
+            <!-- Durum -->
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Durum
+                </div>
+
+                <div class="detail-value">
+
+                    @if (Model.Aktif)
+                    {
+                        <span class="status-active">
+                            Aktif
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="status-passive">
+                            Pasif
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- Butonlar -->
+            <div class="button-area">
+
+                <a asp-action="Guncelle"
+                   asp-route-id="@Model.Id"
+                   class="btn-custom btn-update">
+                    Güncelle
+                </a>
+
+                <a asp-action="Index"
+                   class="btn-custom btn-back">
+                    Listeye Dön
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,329 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = "Tedbir İçeriğini Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .form-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 22px #00000014;
+    }
+
+        .form-card h1 {
+            margin: 0 0 25px;
+            color: #244b35;
+            font-size: 26px;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+    .form-control {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .current-image {
+        display: block;
+        max-width: 100%;
+        width: 350px;
+        max-height: 230px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    .help-text {
+        display: block;
+        color: #666;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .field-error {
+        display: block;
+        color: #b42318;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-save {
+        background: #287747;
+    }
+
+    .btn-back {
+        background: #606a63;
+    }
+
+    @@media (max-width: 600px) {
+        .form-card {
+            padding: 20px 15px;
+        }
+
+            .form-card h1 {
+                font-size: 22px;
+            }
+
+        .form-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        <h1>Tedbir İçeriğini Güncelle Paneli</h1>
+
+        <form asp-area="Admin"
+              asp-controller="Destekler"
+              asp-action="TarimCevreIklimOrganikTarimGuncelle"
+              asp-route-id="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="field-error"></div>
+
+            <div class="form-group">
+                <label asp-for="SayfaEtiketi">Sayfa Etiketi</label>
+                <input asp-for="SayfaEtiketi" class="form-control" />
+                <span asp-validation-for="SayfaEtiketi"
+                      class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SayfaBasligi">Sayfa Başlığı</label>
+                <input asp-for="SayfaBasligi" class="form-control" />
+                <span asp-validation-for="SayfaBasligi"
+                      class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisEtiketi">Giriş Etiketi</label>
+                <input asp-for="GirisEtiketi" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisBasligi">Giriş Başlığı</label>
+                <input asp-for="GirisBasligi" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GirisAciklamasi">Giriş Açıklaması</label>
+                <textarea asp-for="GirisAciklamasi"
+                          class="form-control"></textarea>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <label asp-for="Bolum1Baslik">Bölüm 1 Başlığı</label>
+                <input asp-for="Bolum1Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum1Aciklama">Bölüm 1 Açıklaması</label>
+                <textarea asp-for="Bolum1Aciklama"
+                          class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum2Baslik">Bölüm 2 Başlığı</label>
+                <input asp-for="Bolum2Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum2Aciklama">Bölüm 2 Açıklaması</label>
+                <textarea asp-for="Bolum2Aciklama"
+                          class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum3Baslik">Bölüm 3 Başlığı</label>
+                <input asp-for="Bolum3Baslik" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bolum3Aciklama">Bölüm 3 Açıklaması</label>
+                <textarea asp-for="Bolum3Aciklama"
+                          class="form-control"></textarea>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <label>Mevcut Görsel</label>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+                {
+                    <img id="resimOnizleme"
+                         class="current-image"
+                         src="@Url.Content(Model.ResimUrl)"
+                         alt="Mevcut tedbir görseli" />
+                }
+                else
+                {
+                    <img id="resimOnizleme"
+                         class="current-image"
+                         src=""
+                         alt="Yeni seçilen görselin önizlemesi"
+                         style="display:none;" />
+
+                    <p id="resimYok">Henüz görsel tanımlanmamış.</p>
+                }
+
+                <label for="ResimDosyasi">Yeni Görsel Seç</label>
+
+                <input type="file"
+                       id="ResimDosyasi"
+                       name="ResimDosyasi"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <small class="help-text">
+                    JPG, JPEG, PNG veya WEBP. En fazla 5 MB.
+                    Yeni görsel seçmezsen mevcut görsel korunur.
+                </small>
+
+                <span class="field-error" id="resimHata"></span>
+                <span class="field-error">
+                    @Html.ValidationMessage("ResimDosyasi")
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Sıra</label>
+                <input asp-for="Sira"
+                       type="number"
+                       min="0"
+                       class="form-control" />
+                <span asp-validation-for="Sira"
+                      class="field-error"></span>
+            </div>
+
+            <div class="form-group checkbox-row">
+                <input asp-for="Aktif" />
+                <label asp-for="Aktif" style="margin:0;">
+                    Aktif olarak yayımla
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save">
+                    Değişiklikleri Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Destekler"
+                   asp-action="TarimCevreIklimOrganikTarimIndex"
+                   class="btn btn-back">
+                    Listeye Dön
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const resimInput = document.getElementById("ResimDosyasi");
+    const resimOnizleme = document.getElementById("resimOnizleme");
+    const resimHata = document.getElementById("resimHata");
+    const resimYok = document.getElementById("resimYok");
+
+    resimInput.addEventListener("change", function () {
+        resimHata.textContent = "";
+
+        const dosya = this.files && this.files[0];
+
+        if (!dosya) return;
+
+        const izinVerilen = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        const uzanti = dosya.name.split(".").pop().toLowerCase();
+        const izinliUzantilar = ["jpg", "jpeg", "png", "webp"];
+
+        if (!izinliUzantilar.includes(uzanti) ||
+            !izinVerilen.includes(dosya.type)) {
+            resimHata.textContent =
+                "JPG, JPEG, PNG veya WEBP formatında bir resim seçin.";
+            this.value = "";
+            return;
+        }
+
+        if (dosya.size > 5 * 1024 * 1024) {
+            resimHata.textContent =
+                "Resim boyutu en fazla 5 MB olabilir.";
+            this.value = "";
+            return;
+        }
+
+        resimOnizleme.src = URL.createObjectURL(dosya);
+        resimOnizleme.style.display = "block";
+
+        if (resimYok) {
+            resimYok.style.display = "none";
+        }
+    });
+</script>

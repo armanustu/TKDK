@@ -1,0 +1,58 @@
+﻿@model TKDK.Entity.Entities.Baskanlik
+@{
+    ViewData["Title"] = "Baskanlik";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="k-content">
+    <div class="k-panel">
+
+        <div class="k-panel-title">
+            @Model.Baslik
+        </div>
+
+        <div class="k-president">
+
+            <img src="@Model.ResimUrl"
+                 alt="TKDK Başkanı">
+
+            <div>
+
+                <h2>
+                    @Model.AdSoyad / @Model.Unvan
+                </h2>
+
+                <p>
+                    @Model.Aciklama
+                </p>
+
+                <p style="margin-top:7px">
+                    @Model.Aciklama2
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <h2 class="k-section-title">
+        Görev, Yetki ve Sorumluluklar
+    </h2>
+
+    <p class="k-section-note">
+        Kurumun en üst amiri olan Başkan, Kurumun icrasından ve
+        emri altındaki tüm faaliyet ve işlemlerinden Bakana karşı
+        sorumlu olup, aşağıdaki görev, yetki ve sorumluluklara
+        sahiptir:
+    </p>
+
+
+    <ul class="k-list">
+
+        @Html.Raw(Model.GorevYetkiSorumluluklar)
+
+    </ul>
+
+</main>

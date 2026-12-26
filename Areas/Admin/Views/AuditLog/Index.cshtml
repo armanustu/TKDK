@@ -1,0 +1,662 @@
+﻿
+@model TKDK.Areas.Admin.Models.AuditLogListeViewModel
+
+@{
+    ViewData["Title"] = "Denetim Kayıtları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .audit-container {
+        width: 100%;
+        max-width: 1500px;
+        margin: 35px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .audit-header {
+        background: linear-gradient(135deg, #173d2b, #286044);
+        color: white;
+        padding: 28px 30px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 18px rgba(23,61,43,.13);
+    }
+
+        .audit-header h2 {
+            font-weight: 750;
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        .audit-header p {
+            margin: 0;
+            color: rgba(255,255,255,.85);
+            font-size: 14px;
+        }
+
+    .audit-panel {
+        background: #fff;
+        border: 1px solid #e2e9e4;
+        border-radius: 13px;
+        padding: 25px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.045);
+        margin-bottom: 25px;
+        min-width: 0;
+    }
+
+    .audit-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #173d2b;
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 22px;
+    }
+
+        .audit-panel-title::before {
+            content: "";
+            width: 5px;
+            height: 23px;
+            border-radius: 5px;
+            background: #286044;
+        }
+
+    .audit-label {
+        display: block;
+        color: #344b3c;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .audit-input {
+        width: 100%;
+        min-height: 45px;
+        border: 1px solid #dce5df;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: #26392d;
+        background: #fff;
+        outline: none;
+        transition: .2s;
+    }
+
+        .audit-input:focus {
+            border-color: #286044;
+            box-shadow: 0 0 0 3px rgba(40,96,68,.10);
+        }
+
+    .audit-btn {
+        min-height: 44px;
+        padding: 10px 19px;
+        border: 1px solid #173d2b;
+        border-radius: 7px;
+        background: #173d2b;
+        color: #fff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+        white-space: nowrap;
+    }
+
+        .audit-btn:hover {
+            background: #286044;
+            border-color: #286044;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .audit-btn-light {
+        min-height: 44px;
+        padding: 10px 17px;
+        border: 1px solid #dce5df;
+        border-radius: 7px;
+        background: #edf2ee;
+        color: #173d2b;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+        white-space: nowrap;
+    }
+
+        .audit-btn-light:hover {
+            background: #dce8df;
+            color: #173d2b;
+        }
+
+    .audit-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #edf3ee;
+        color: #173d2b;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .audit-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e5ebe6;
+        border-radius: 9px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .audit-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+        .audit-table thead {
+            background: #173d2b;
+            color: white;
+        }
+
+        .audit-table th {
+            padding: 16px 13px;
+            font-size: 13px;
+            font-weight: 650;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .audit-table td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #e9eeea;
+            vertical-align: middle;
+            color: #425348;
+            font-size: 13px;
+        }
+
+        .audit-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .audit-table tbody tr {
+            transition: background .2s;
+        }
+
+            .audit-table tbody tr:hover {
+                background: #f3f7f4;
+            }
+
+    .audit-id {
+        color: #829187;
+        font-weight: 700;
+    }
+
+    .audit-user {
+        color: #173d2b;
+        font-weight: 700;
+    }
+
+    .audit-description {
+        min-width: 260px;
+        max-width: 430px;
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+    }
+
+    .audit-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #e8f1ea;
+        color: #205537;
+        border: 1px solid #d7e6da;
+        border-radius: 20px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .audit-date {
+        white-space: nowrap;
+        color: #56695d;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .audit-empty {
+        text-align: center;
+        padding: 45px 15px !important;
+        color: #78877d !important;
+    }
+
+        .audit-empty strong {
+            display: block;
+            color: #173d2b;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+    /* Mobil işlem kartları */
+    .audit-mobile-list {
+        display: none;
+    }
+
+    .audit-mobile-card {
+        border: 1px solid #e2eae4;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 13px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,.025);
+    }
+
+    .audit-mobile-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 13px;
+        flex-wrap: wrap;
+    }
+
+    .audit-mobile-id {
+        color: #849188;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .audit-mobile-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 0;
+        border-bottom: 1px solid #edf1ee;
+        overflow-wrap: anywhere;
+    }
+
+        .audit-mobile-row:last-child {
+            border-bottom: none;
+        }
+
+    .audit-mobile-label {
+        color: #819087;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+
+    .audit-mobile-value {
+        color: #34483b;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .audit-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 25px;
+    }
+
+    .audit-page {
+        min-width: 37px;
+        min-height: 37px;
+        padding: 8px 12px;
+        border: 1px solid #dce5df;
+        border-radius: 7px;
+        color: #173d2b;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .audit-page:hover {
+            background: #edf3ee;
+            color: #173d2b;
+            border-color: #286044;
+        }
+
+        .audit-page.active {
+            background: #173d2b;
+            color: white;
+            border-color: #173d2b;
+        }
+
+    @@media (max-width: 768px) {
+        .audit-container {
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+        .audit-header {
+            padding: 22px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+            .audit-header h2 {
+                font-size: 21px;
+            }
+
+            .audit-header p {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+        .audit-panel {
+            padding: 17px 14px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+        }
+
+        .audit-panel-title {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .audit-filter-buttons {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+            .audit-filter-buttons .audit-btn,
+            .audit-filter-buttons .audit-btn-light {
+                flex: 1;
+            }
+
+        .audit-table-wrapper {
+            display: none;
+        }
+
+        .audit-mobile-list {
+            display: block;
+        }
+
+        .audit-summary {
+            font-size: 12px;
+        }
+
+        .audit-pagination {
+            gap: 5px;
+        }
+
+        .audit-page {
+            min-width: 34px;
+            min-height: 34px;
+            padding: 7px 9px;
+            font-size: 12px;
+        }
+    }
+
+    @@media (max-width: 380px) {
+        .audit-container {
+            padding: 0 9px;
+        }
+
+        .audit-panel {
+            padding: 14px 11px;
+        }
+
+        .audit-header h2 {
+            font-size: 19px;
+        }
+
+        .audit-mobile-card {
+            padding: 13px;
+        }
+    }
+</style>
+
+<div class="audit-container">
+
+    <div class="audit-header">
+        <h2>Denetim Kayıtları</h2>
+        <p>Sistemde gerçekleştirilen kullanıcı ve yönetim işlemlerinin geçmişini buradan takip edebilirsiniz.</p>
+    </div>
+
+    <!-- Filtreleme -->
+    <div class="audit-panel">
+
+        <h5 class="audit-panel-title">Denetim Kaydı Filtreleme</h5>
+
+        <form asp-area="Admin"
+              asp-controller="AuditLog"
+              asp-action="Index"
+              method="get">
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-4">
+                    <label class="audit-label">İşlem Türü</label>
+                    <input type="text"
+                           name="islem"
+                           value="@Model.Islem"
+                           class="audit-input"
+                           placeholder="Örn: Rol Değiştirme" />
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="audit-label">Başlangıç Tarihi</label>
+                    <input type="date"
+                           name="baslangicTarihi"
+                           value="@Model.BaslangicTarihi?.ToString(" yyyy-MM-dd")"
+                           class="audit-input" />
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="audit-label">Bitiş Tarihi</label>
+                    <input type="date"
+                           name="bitisTarihi"
+                           value="@Model.BitisTarihi?.ToString(" yyyy-MM-dd")"
+                           class="audit-input" />
+                </div>
+
+                <div class="col-12 col-md-2 d-flex align-items-end">
+                    <div class="audit-filter-buttons d-flex gap-2 w-100">
+                        <button type="submit" class="audit-btn flex-fill">
+                            Filtrele
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="AuditLog"
+                           asp-action="Index"
+                           class="audit-btn-light flex-fill">
+                            Temizle
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+        <div asp-validation-summary="All"
+             class="text-danger mt-3">
+        </div>
+
+    </div>
+
+    <!-- İşlem geçmişi -->
+    <div class="audit-panel">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <h5 class="audit-panel-title mb-0">İşlem Geçmişi</h5>
+
+            <span class="audit-summary">
+                Toplam @Model.ToplamKayit kayıt
+            </span>
+
+        </div>
+
+        @if (Model.Kayitlar.Any())
+        {
+            <!-- Masaüstü tablo -->
+        <div class="audit-table-wrapper">
+
+            <table class="audit-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>İşlemi Yapan</th>
+                        <th>Etkilenen Kullanıcı</th>
+                        <th>İşlem</th>
+                        <th>Açıklama</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var kayit in Model.Kayitlar)
+                        {
+                    <tr>
+                        <td class="audit-id">@kayit.Id</td>
+
+                        <td>
+                            <span class="audit-user">@kayit.YapanKullanici</span>
+                        </td>
+
+                        <td>@kayit.EtkilenenKullanici</td>
+
+                        <td>
+                            <span class="audit-badge">@kayit.Islem</span>
+                        </td>
+
+                        <td class="audit-description">@kayit.Aciklama</td>
+
+                        <td class="audit-date">
+                            @kayit.Tarih.ToString("dd.MM.yyyy HH:mm:ss")
+                        </td>
+                    </tr>
+                        }
+                </tbody>
+
+            </table>
+
+        </div>
+
+ <!-- Mobil kart görünümü -->
+        <div class="audit-mobile-list">
+
+            @foreach (var kayit in Model.Kayitlar)
+                {
+            <div class="audit-mobile-card">
+
+                <div class="audit-mobile-top">
+                    <span class="audit-mobile-id">Kayıt #@kayit.Id</span>
+                    <span class="audit-badge">@kayit.Islem</span>
+                </div>
+
+                <div class="audit-mobile-row">
+                    <span class="audit-mobile-label">İşlemi Yapan</span>
+                    <span class="audit-mobile-value audit-user">
+                        @kayit.YapanKullanici
+                    </span>
+                </div>
+
+                <div class="audit-mobile-row">
+                    <span class="audit-mobile-label">Etkilenen Kullanıcı</span>
+                    <span class="audit-mobile-value">
+                        @kayit.EtkilenenKullanici
+                    </span>
+                </div>
+
+                <div class="audit-mobile-row">
+                    <span class="audit-mobile-label">Açıklama</span>
+                    <span class="audit-mobile-value">
+                        @kayit.Aciklama
+                    </span>
+                </div>
+
+                <div class="audit-mobile-row">
+                    <span class="audit-mobile-label">İşlem Tarihi</span>
+                    <span class="audit-mobile-value">
+                        @kayit.Tarih.ToString("dd.MM.yyyy HH:mm:ss")
+                    </span>
+                </div>
+
+            </div>
+                }
+
+        </div>
+        }
+        else
+        {
+        <div class="audit-empty">
+            <strong>Henüz denetim kaydı bulunmuyor.</strong>
+            Seçtiğiniz filtrelere uygun bir işlem geçmişi bulunamadı.
+        </div>
+        }
+
+        <!-- Sayfalama -->
+        @if (Model.ToplamSayfa > 1)
+        {
+        <div class="audit-pagination">
+
+            @if (Model.MevcutSayfa > 1)
+                {
+            <a class="audit-page"
+               asp-area="Admin"
+               asp-controller="AuditLog"
+               asp-action="Index"
+               asp-route-islem="@Model.Islem"
+               asp-route-baslangicTarihi="@Model.BaslangicTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-bitisTarihi="@Model.BitisTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-sayfa="@(Model.MevcutSayfa - 1)">
+                Önceki
+            </a>
+                }
+
+            @for (int i = 1; i <= Model.ToplamSayfa; i++)
+                {
+            <a class="audit-page @(i == Model.MevcutSayfa ? "active" : "")"
+               asp-area="Admin"
+               asp-controller="AuditLog"
+               asp-action="Index"
+               asp-route-islem="@Model.Islem"
+               asp-route-baslangicTarihi="@Model.BaslangicTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-bitisTarihi="@Model.BitisTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-sayfa="@i">
+                @i
+            </a>
+                }
+
+            @if (Model.MevcutSayfa < Model.ToplamSayfa)
+                {
+            <a class="audit-page"
+               asp-area="Admin"
+               asp-controller="AuditLog"
+               asp-action="Index"
+               asp-route-islem="@Model.Islem"
+               asp-route-baslangicTarihi="@Model.BaslangicTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-bitisTarihi="@Model.BitisTarihi?.ToString(" yyyy-MM-dd")"
+               asp-route-sayfa="@(Model.MevcutSayfa + 1)">
+                Sonraki
+            </a>
+                }
+
+        </div>
+        }
+
+    </div>
+
+</div>

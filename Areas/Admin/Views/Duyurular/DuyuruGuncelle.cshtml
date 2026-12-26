@@ -1,0 +1,328 @@
+﻿
+@model TKDK.Entity.Entities.Duyuru
+
+@{
+    ViewData["Title"] = "Duyuru Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .success-message {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        background: #dcfce7;
+        border: 1px solid #86efac;
+        color: #166534;
+        border-radius: 7px;
+        font-size: 14px;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .form-header {
+        background: #1e3a5f;
+        color: white;
+        padding: 22px 30px;
+    }
+
+        .form-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .form-header p {
+            margin: 7px 0 0;
+            font-size: 14px;
+            color: #dbeafe;
+        }
+
+    .form-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+    .required {
+        color: #dc2626;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="date"],
+    .form-group input[type="time"],
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        background: #fff;
+        color: #111827;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+    .form-group textarea {
+        min-height: 180px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .date-time-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .active-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 7px;
+    }
+
+        .active-box input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .active-box label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+    .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #dc2626;
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .form-btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-save {
+        background: #2563eb;
+        color: white;
+    }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+        }
+
+    .btn-cancel {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+        .btn-cancel:hover {
+            background: #d1d5db;
+        }
+
+    @@media (max-width: 700px) {
+        .form-container {
+            margin: 20px 12px;
+        }
+
+        .form-body {
+            padding: 20px;
+        }
+
+        .form-header {
+            padding: 20px;
+        }
+
+            .form-header h1 {
+                font-size: 21px;
+            }
+
+        .date-time-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+
+        .form-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="form-container">
+
+    <div class="form-header">
+
+        @if (TempData["Basari"] != null)
+        {
+            <div class="success-message">
+                @TempData["Basari"]
+            </div>
+        }
+
+        <h1>Duyuru Güncelle</h1>
+        <p>Mevcut duyuru bilgilerini düzenleyebilirsiniz.</p>
+
+    </div>
+
+    <div class="form-body">
+
+        <form asp-area="Admin"
+              asp-controller="Duyurular"
+              asp-action="DuyuruGuncelle"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Baslik">
+                    Başlık <span class="required">*</span>
+                </label>
+
+                <input asp-for="Baslik"
+                       type="text"
+                       placeholder="Duyuru başlığını giriniz" />
+
+                <span asp-validation-for="Baslik"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Ozet">
+                    Özet <span class="required">*</span>
+                </label>
+
+                <input asp-for="Ozet"
+                       type="text"
+                       placeholder="Duyuru için kısa bir açıklama giriniz" />
+
+                <span asp-validation-for="Ozet"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Icerik">
+                    İçerik <span class="required">*</span>
+                </label>
+
+                <textarea asp-for="Icerik"
+                          placeholder="Duyuru içeriğini giriniz"></textarea>
+
+                <span asp-validation-for="Icerik"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="date-time-row">
+
+                <div class="form-group">
+                    <label asp-for="Tarih">
+                        Tarih <span class="required">*</span>
+                    </label>
+
+                    <input asp-for="Tarih" type="date" />
+
+                    <span asp-validation-for="Tarih"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Saat">Saat</label>
+
+                    <input asp-for="Saat" type="time" />
+
+                    <span asp-validation-for="Saat"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <div class="active-box">
+
+                    <input asp-for="Aktif" type="checkbox" />
+
+                    <label asp-for="Aktif">
+                        Duyuru aktif olarak yayınlansın
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="form-buttons">
+
+                <a asp-area="Admin"
+                   asp-controller="Duyurular"
+                   asp-action="DuyuruIndex"
+                   class="form-btn btn-cancel">
+                    Vazgeç
+                </a>
+
+                <button type="submit"
+                        class="form-btn btn-save">
+                    Güncelle
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+

@@ -1,0 +1,63 @@
+﻿@model List<TKDK.Entity.Entities.Duyuru>
+
+@{
+    ViewData["Title"] = "Destek Duyuruları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var duyurular = Model?
+        .Where(x => x.Aktif)
+        .OrderByDescending(x => x.Tarih)
+        .ToList()
+        ?? new List<TKDK.Entity.Entities.Duyuru>();
+}
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/assets/contracts.jpg')">
+    <div>
+        <span>Destek Duyuruları</span>
+        <h1>Duyurular</h1>
+    </div>
+</section>
+
+<main class="page-main">
+
+    <h1 class="page-title">Destek Duyuruları</h1>
+
+    <div class="title-line"></div>
+
+    @if (duyurular.Any())
+    {
+        foreach (var duyuru in duyurular)
+        {
+            <div class="notice-row">
+
+                <div class="datebox">
+                    <b>@duyuru.Tarih.ToString("dd")</b>
+                    <span>@duyuru.Tarih.ToString("MM.yyyy")</span>
+                </div>
+
+                <div class="notice-content">
+                    <h3>@duyuru.Baslik</h3>
+
+                    <p>@duyuru.Ozet</p>
+
+                    @if (!string.IsNullOrWhiteSpace(duyuru.Icerik))
+                    {
+                        <details class="notice-detail">
+                            <summary>Detayları Gör</summary>
+                            <p>@duyuru.Icerik</p>
+                        </details>
+                    }
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="notice-empty">
+            <p>Şu anda yayımlanmış bir destek duyurusu bulunmamaktadır.</p>
+        </div>
+    }
+
+</main>

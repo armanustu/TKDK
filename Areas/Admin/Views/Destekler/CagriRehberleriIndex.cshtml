@@ -1,0 +1,288 @@
+﻿@model List<TKDK.Entity.Entities.CagriRehberi>
+@{
+    ViewData["Title"] = "CagriRehberleriIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+        .page-header h1 {
+            color: #174d35;
+            font-size: 27px;
+            margin: 0;
+        }
+
+    .table-wrapper {
+        overflow-x: auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px #0000000d;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8ece9;
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: #174d35;
+            color: white;
+        }
+
+        .admin-table tr:hover td {
+            background: #f7faf8;
+        }
+
+    /* İşlem butonlarını aynı hizada tut */
+    .actions {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+        /* Sil formunun varsayılan boşluklarını kaldır */
+        .actions form {
+            display: flex;
+            align-items: stretch;
+            margin: 0;
+            padding: 0;
+        }
+
+    /* Detay, Güncelle ve Sil butonlarının ortak boyutu */
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 76px;
+        height: 36px;
+        padding: 0 10px;
+        margin: 0;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        line-height: 1;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .btn-detail {
+        background: #2878a8;
+    }
+
+    .btn-edit {
+        background: #d99717;
+    }
+
+    .btn-delete {
+        background: #c73535;
+    }
+
+    .btn-action:hover {
+        filter: brightness(.92);
+        color: white;
+    }
+
+    .status-active {
+        color: #187344;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #c73535;
+        font-weight: bold;
+    }
+
+    .alert-success {
+        padding: 13px 16px;
+        background: #e7f6ed;
+        color: #176b3a;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .empty-message {
+        padding: 25px;
+        text-align: center;
+        color: #667085;
+    }
+
+    /* Yeni kayıt ekleme butonu */
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 10px 20px;
+        background: #2563eb;
+        color: #fff !important;
+        border: 1px solid #2563eb;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: background .2s ease, transform .2s ease;
+        white-space: nowrap;
+    }
+
+        .btn-add:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
+    .btn-add-icon {
+        font-size: 21px;
+        line-height: 1;
+        font-weight: 400;
+    }
+
+    @@media (max-width: 600px) {
+        .page-container {
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .page-header {
+            align-items: stretch;
+        }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+        .btn-add {
+            width: 100%;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 10px;
+        }
+    }
+</style>
+<div class="page-container">
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    <div class="table-wrapper">
+        @if (Model != null && Model.Any())
+        {
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Başlık</th>
+                        <th>Yayın Tarihi</th>
+                        <th>Sıra</th>
+                        <th>Durum</th>
+                        <th style="text-align:center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rehber in Model)
+                    {
+                        <tr>
+                            <td>@rehber.Id</td>
+                            <td>@rehber.Baslik</td>
+                            <td>@rehber.YayinTarihi.ToString("dd.MM.yyyy")</td>
+                            <td>@rehber.Sira</td>
+                            <td>
+                                @if (rehber.Aktif)
+                                {
+                                    <span class="status-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="status-passive">Pasif</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="CagriRehberleriEkle"
+                                       class="btn-add">
+                                        + Yeni Rehber Ekle
+                                    </a>
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="CagriRehberleriDetay"
+                                       asp-route-id="@rehber.Id"
+                                       class="btn-action btn-detail">
+                                        Detay
+                                    </a>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Destekler"
+                                       asp-action="CagriRehberleriGuncelle"
+                                       asp-route-id="@rehber.Id"
+                                       class="btn-action btn-edit">
+                                        Güncelle
+                                    </a>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="Destekler"
+                                          asp-action="CagriRehberleriSil"
+                                          asp-route-id="@rehber.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Bu rehberi silmek istediğinize emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn-action btn-delete">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-message">
+                Henüz başvuru rehberi kaydı bulunmuyor.
+            </div>
+        }
+    </div>
+</div>
+

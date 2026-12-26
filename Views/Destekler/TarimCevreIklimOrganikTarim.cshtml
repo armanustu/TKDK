@@ -1,0 +1,152 @@
+﻿@model TKDK.Entity.Entities.TarimCevreIklimOrganikTarim
+
+@{
+    ViewData["Title"] = Model.SayfaBasligi;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* Sadece mobil görünüm düzenlemeleri */
+    @@media (max-width: 576px) {
+
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .support-main {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding-left: 12px;
+            padding-right: 12px;
+            overflow-x: hidden;
+        }
+
+        .support-intro {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+            .support-intro > div {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .support-intro img {
+                display: block;
+                max-width: 100%;
+                height: auto;
+                object-fit: cover;
+            }
+
+            .support-intro h2,
+            .support-intro p,
+            .support-card h2,
+            .support-card p {
+                overflow-wrap: anywhere;
+                word-wrap: break-word;
+            }
+
+        .support-list {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .support-card {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+            .support-card > div:last-child {
+                min-width: 0;
+            }
+
+        .support-bottom {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .support-bottom a {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
+    }
+</style>
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/Resimler/hero.jpg')">
+    <div>
+        <span>@Model.SayfaEtiketi</span>
+        <h1>@Model.SayfaBasligi</h1>
+    </div>
+</section>
+
+<main class="support-main">
+    <div class="support-intro">
+        <div>
+            <span class="support-kicker">@Model.GirisEtiketi</span>
+            <h2>@Model.GirisBasligi</h2>
+            <p>@Model.GirisAciklamasi</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ResimUrl))
+        {
+            <img src="@Url.Content(Model.ResimUrl)"
+                 alt="@Model.GirisBasligi" />
+        }
+    </div>
+
+    <div class="support-list">
+        <article class="support-card">
+            <div class="support-icon">01</div>
+            <div>
+                <h2>@Model.Bolum1Baslik</h2>
+                <p>@Model.Bolum1Aciklama</p>
+            </div>
+        </article>
+
+        <article class="support-card">
+            <div class="support-icon">02</div>
+            <div>
+                <h2>@Model.Bolum2Baslik</h2>
+                <p>@Model.Bolum2Aciklama</p>
+            </div>
+        </article>
+
+        <article class="support-card">
+            <div class="support-icon">03</div>
+            <div>
+                <h2>@Model.Bolum3Baslik</h2>
+                <p>@Model.Bolum3Aciklama</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="support-bottom">
+        <a asp-controller="Destekler" asp-action="CagriIlanlariIndex">
+            Başvuru Çağrı İlanları
+        </a>
+
+        <a asp-controller="Destekler" asp-action="CagriRehberleriIndex">
+            Başvuru Çağrı Rehberleri
+        </a>
+
+        <a asp-controller="Duyurular" asp-action="DestekDuyurulari">
+            Destek Duyuruları
+        </a>
+    </div>
+</main>

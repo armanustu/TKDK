@@ -1,0 +1,259 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.CagriRehberi
+
+@{
+    ViewData["Title"] = "Başvuru Rehberi Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    .form-title {
+        color: #1e3a5f;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .form-description {
+        color: #64748b;
+        margin-bottom: 28px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        box-sizing: border-box;
+        font-size: 15px;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .file-info {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0 25px;
+    }
+
+        .checkbox-row label {
+            margin: 0;
+            font-weight: 600;
+        }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 150px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .btn-submit {
+        background: #2563eb;
+        color: white;
+    }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+    .btn-cancel {
+        background: #64748b;
+        color: white;
+    }
+
+        .btn-cancel:hover {
+            background: #475569;
+        }
+
+    .validation-summary-errors {
+        color: #b91c1c;
+        background: #fef2f2;
+        padding: 12px 18px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+    }
+
+    .field-validation-error {
+        display: block;
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .input-validation-error {
+        border-color: #dc2626;
+    }
+
+    @@media (max-width: 650px) {
+        .form-card {
+            padding: 20px 16px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-title {
+            font-size: 22px;
+        }
+
+        .form-actions > * {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        <h1 class="form-title">Yeni Başvuru Rehberi Ekle</h1>
+
+        <p class="form-description">
+            Rehber bilgilerini doldurun ve yayınlanacak PDF dosyasını seçin.
+        </p>
+
+        <form asp-area="Admin"
+              asp-controller="CagriRehberleri"
+              asp-action="Ekle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"></div>
+
+            <div class="form-group">
+                <label asp-for="Baslik">Rehber Başlığı</label>
+                <input asp-for="Baslik"
+                       class="form-control"
+                       placeholder="Örn. Başvuru Hazırlama Rehberi" />
+                <span asp-validation-for="Baslik"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama"
+                          class="form-control"
+                          placeholder="Rehber hakkında kısa bir açıklama yazın."></textarea>
+                <span asp-validation-for="Aciklama"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="pdfDosyasi">PDF Dosyası</label>
+                <input type="file"
+                       id="pdfDosyasi"
+                       name="pdfDosyasi"
+                       class="form-control"
+                       accept=".pdf,application/pdf"
+                       required />
+                <small class="file-info">
+                    Yalnızca PDF dosyası seçin. En fazla 10 MB.
+                </small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="YayinTarihi">Yayın Tarihi</label>
+                    <input asp-for="YayinTarihi"
+                           type="date"
+                           class="form-control" />
+                    <span asp-validation-for="YayinTarihi"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Sira">Listeleme Sırası</label>
+                    <input asp-for="Sira"
+                           type="number"
+                           min="0"
+                           class="form-control" />
+                    <span asp-validation-for="Sira"></span>
+                </div>
+            </div>
+
+            <div class="checkbox-row">
+                <input asp-for="Aktif" />
+                <label asp-for="Aktif">Yayında göster</label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="CagriRehberleri"
+                   asp-action="Index"
+                   class="btn-cancel">
+                    Listeye Dön
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

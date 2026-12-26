@@ -1,0 +1,243 @@
+﻿
+
+@model IEnumerable<TKDK.Entity.Entities.Protokol>
+
+@{
+    ViewData["Title"] = "Protokol İmzalayan Bankalar";
+    /* Layout = null; */
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4f6f9;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px #0000000d;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin: 0;
+            color: #285d36;
+            font-size: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-detail {
+            background: #2879b9;
+        }
+
+        .btn-edit {
+            background: #e5a323;
+            color: #222;
+        }
+
+        .btn-delete {
+            background: #d9534f;
+        }
+
+        .btn-add {
+            background: #278447;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e6e9ed;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #285d36;
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: #f7faf7;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .active {
+            background: #d9f2df;
+            color: #17652b;
+        }
+
+        .passive {
+            background: #f8dddd;
+            color: #9b2222;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+        }
+
+        @@media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .page-container {
+                padding: 16px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h2>Protokol İmzalayan Bankalar</h2>
+
+            <a asp-area="Admin"
+               asp-controller="Destekler"
+               asp-action="ProtokolEkle"
+               class="btn btn-add">
+                + Yeni Banka Ekle
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Banka Adı</th>
+                        <th>Web Adresi</th>
+                        <th>Sıra</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.BankaAdi</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(item.WebAdresi))
+                                    {
+                                        <a href="@item.WebAdresi"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            Web sitesini aç
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>Belirtilmemiş</span>
+                                    }
+                                </td>
+                                <td>@item.Sira</td>
+                                <td>
+                                    @if (item.Aktif)
+                                    {
+                                        <span class="status active">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status passive">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <a asp-area="Admin"
+                                           asp-controller="Destekler"
+                                           asp-action="ProtokolDetay"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-detail">Detay</a>
+
+                                        <a asp-area="Admin"
+                                           asp-controller="Destekler"
+                                           asp-action="ProtokolGuncelle"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-edit">Güncelle</a>
+
+                                        <a asp-area="Admin"
+                                           asp-controller="Destekler"
+                                           asp-action="ProtokolSil"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-delete">Sil</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Henüz protokol kaydı bulunmuyor.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+

@@ -1,0 +1,643 @@
+﻿
+:root {
+    --green: #21834b;
+    --green-dark: #155b39;
+    --green-light: #eaf5ed;
+    --navy: #193b60;
+    --text: #34465b;
+    --muted: #77869a;
+    --border: #dce5e8;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ANA SAYFA */
+
+.login-page {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 35px 20px;
+    overflow: hidden;
+    background: #244d3b;
+}
+
+
+    .login-page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image: url("/resimler/kirsalkalkinma.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .login-page::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: url("/resimler/kirsalkalkinma.jpg");
+        background-position: center center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+/* ESKİ TANITIM ALANI */
+
+.welcome-panel,
+.welcome-overlay,
+.welcome-content {
+    display: none;
+}
+
+/* FORM ALANI */
+
+.form-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+}
+
+/* GİRİŞ KARTI */
+
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    padding: 42px;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .95);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .25);
+    backdrop-filter: blur(5px);
+}
+
+.mobile-brand {
+    display: none;
+}
+
+/* BAŞLIK */
+
+.login-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 32px;
+}
+
+.user-icon {
+    display: grid;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    place-items: center;
+    color: var(--white);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #42a95d, #197344);
+    box-shadow: 0 7px 16px rgba(33, 131, 75, .2);
+}
+
+    .user-icon svg {
+        width: 31px;
+        height: 31px;
+    }
+
+.login-heading h2 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.login-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM ALANLARI */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+    .form-group > label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334b61;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    min-width: 0;
+    gap: 12px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfdfc;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+    .input-wrap:focus-within {
+        border-color: var(--green);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(33, 131, 75, .09);
+    }
+
+    .input-wrap > svg {
+        flex: 0 0 21px;
+        width: 21px;
+        height: 21px;
+        color: #71869a;
+    }
+
+    .input-wrap input {
+        width: 100%;
+        min-width: 0;
+        height: 52px;
+        padding: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+    }
+
+        .input-wrap input::placeholder {
+            color: #9aa7b5;
+        }
+
+.password-toggle {
+    flex-shrink: 0;
+    padding: 6px 0 6px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .password-toggle:hover {
+        color: var(--green-dark);
+    }
+
+/* FORM SEÇENEKLERİ */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 2px 0 27px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #526579;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .remember-option input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--green);
+    }
+
+.form-options a {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+    .form-options a:hover,
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+/* GİRİŞ BUTONU */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #2c9953, #187346);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(33, 131, 75, .17);
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+
+    .login-button:hover {
+        filter: brightness(.96);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(33, 131, 75, .22);
+    }
+
+.button-arrow {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* AYIRICI */
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #91a0ad;
+    font-size: 12px;
+}
+
+    .separator::before,
+    .separator::after {
+        flex: 1;
+        height: 1px;
+        background: #e8eeeb;
+        content: "";
+    }
+
+/* KAYIT BUTONU */
+
+.register-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 12px;
+    border: 1px solid #2d9254;
+    border-radius: 9px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+    .register-button:hover {
+        background: var(--green-light);
+    }
+
+/* GÜVENLİK BİLGİSİ */
+
+.security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid #e6efe8;
+    border-radius: 9px;
+    background: #f6faf7;
+}
+
+.info-icon {
+    display: grid;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcefe1;
+    color: var(--green-dark);
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+.security-note p {
+    margin: 0;
+    color: #667b70;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* GERİ DÖNÜŞ */
+
+.back-link {
+    display: block;
+    margin-top: 24px;
+    color: #6c7d8b;
+    font-size: 12px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* HATA MESAJLARI */
+
+.message-error,
+.validation-error:not(:empty) {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #f2c5c5;
+    border-radius: 8px;
+    background: #fff1f1;
+    color: #a32929;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.field-error {
+    display: block;
+    margin-top: 6px;
+    color: #b42318;
+    font-size: 12px;
+}
+
+/* ALT BİLGİ */
+
+.login-footer {
+    display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .login-page {
+        padding: 28px 16px;
+    }
+
+    .login-card {
+        max-width: 440px;
+        padding: 35px;
+    }
+}
+
+/* MOBİL */
+
+@media (max-width: 760px) {
+    .login-page {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 22px 0;
+    }
+
+        /* Fotoğrafın tamamı görünür, oranı korunur */
+        .login-page::after {
+            background-size: contain;
+            background-position: center center;
+        }
+
+    .form-panel {
+        width: 100%;
+        padding: 0;
+    }
+
+    /* Kart ekranın tamamını kaplamaz */
+    .login-card {
+        width: 86%;
+        max-width: 360px;
+        padding: 24px 19px;
+        margin: 0 auto;
+        border-radius: 15px;
+    }
+
+    .login-heading {
+        gap: 11px;
+        margin-bottom: 23px;
+    }
+
+    .user-icon {
+        flex: 0 0 45px;
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+    }
+
+        .user-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+    .login-heading h2 {
+        font-size: 21px;
+    }
+
+    .login-heading p {
+        font-size: 11px;
+    }
+
+    .form-group {
+        margin-bottom: 17px;
+    }
+
+        .form-group > label {
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+    .input-wrap {
+        min-height: 46px;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+        .input-wrap > svg {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .input-wrap input {
+            height: 44px;
+            font-size: 12px;
+        }
+
+            .input-wrap input::placeholder {
+                font-size: 11px;
+            }
+
+    .password-toggle {
+        padding-left: 4px;
+        font-size: 10px;
+    }
+
+    .form-options {
+        gap: 9px;
+        margin: 2px 0 20px;
+    }
+
+    .remember-option {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+        .remember-option input {
+            width: 15px;
+            height: 15px;
+        }
+
+    .form-options a {
+        font-size: 10px;
+    }
+
+    .login-button {
+        min-height: 45px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .button-arrow {
+        font-size: 19px;
+    }
+
+    .separator {
+        gap: 10px;
+        margin: 18px 0;
+        font-size: 10px;
+    }
+
+    .register-button {
+        min-height: 42px;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .security-note {
+        gap: 8px;
+        margin-top: 19px;
+        padding: 10px;
+    }
+
+    .info-icon {
+        flex-basis: 19px;
+        width: 19px;
+        height: 19px;
+        font-size: 12px;
+    }
+
+    .security-note p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .back-link {
+        margin-top: 17px;
+        font-size: 10px;
+    }
+
+    .message-error,
+    .validation-error:not(:empty) {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .field-error {
+        font-size: 10px;
+    }
+}
+
+/* DAR TELEFONLAR */
+
+@media (max-width: 380px) {
+    .login-page {
+        padding: 16px 0;
+    }
+
+    .login-card {
+        width: 88%;
+        max-width: 330px;
+        padding: 20px 14px;
+    }
+
+    .login-heading {
+        gap: 8px;
+        margin-bottom: 19px;
+    }
+
+    .user-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+        .user-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+    .login-heading h2 {
+        font-size: 18px;
+    }
+
+    .login-heading p {
+        font-size: 10px;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .form-options a,
+        .remember-option {
+            font-size: 10px;
+        }
+
+    .input-wrap {
+        gap: 6px;
+        padding: 0 8px;
+    }
+
+        .input-wrap input {
+            font-size: 11px;
+        }
+
+    .password-toggle {
+        font-size: 9px;
+    }
+}

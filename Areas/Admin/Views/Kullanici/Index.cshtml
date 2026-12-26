@@ -1,0 +1,626 @@
+﻿@model List<TKDK.Areas.Admin.Models.KullaniciListeViewModel>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int toplamKullanici = Model?.Count ?? 0;
+    int aktifKullanici = Model?.Count(x => !x.Kilitli) ?? 0;
+    int pasifKullanici = Model?.Count(x => x.Kilitli) ?? 0;
+}
+
+<div class="container-fluid user-page py-4">
+
+    <!-- SAYFA BAŞLIĞI -->
+    <div class="user-hero mb-4">
+        <div>
+            <span class="hero-label">ADMİN PANELİ</span>
+            <h2>Kullanıcı Yönetimi</h2>
+            <p>Sistem kullanıcılarını, rollerini ve hesap durumlarını yönetin.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Kullanici"
+           asp-action="Ekle"
+           class="btn-add-user">
+            <i class="bi bi-person-plus-fill"></i>
+            Yeni Kullanıcı Ekle
+        </a>
+    </div>
+
+    <!-- BİLDİRİMLER -->
+    @if (TempData["BasariliMesaj"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show custom-alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["BasariliMesaj"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["HataMesaji"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show custom-alert">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            @TempData["HataMesaji"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- İSTATİSTİK KARTLARI -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon total-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div>
+                    <span>Toplam Kullanıcı</span>
+                    <h3>@toplamKullanici</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon active-icon">
+                    <i class="bi bi-person-check-fill"></i>
+                </div>
+                <div>
+                    <span>Aktif Kullanıcı</span>
+                    <h3>@aktifKullanici</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon passive-icon">
+                    <i class="bi bi-person-x-fill"></i>
+                </div>
+                <div>
+                    <span>Pasif Kullanıcı</span>
+                    <h3>@pasifKullanici</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KULLANICI TABLOSU -->
+    <div class="user-card">
+
+        <div class="user-card-header">
+            <div>
+                <h5><i class="bi bi-person-lines-fill me-2"></i>Kullanıcı Listesi</h5>
+                <small>Kullanıcı hesapları ve yetki işlemleri</small>
+            </div>
+
+            <span class="user-count">
+                @toplamKullanici Kayıt
+            </span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table user-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Kullanıcı Adı</th>
+                        <th>E-posta</th>
+                        <th>Rol</th>
+                        <th>Hesap Durumu</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var kullanici in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="user-name">
+                                        <div class="user-avatar">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <span>@kullanici.KullaniciAdi</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="email-text">
+                                        @(string.IsNullOrEmpty(kullanici.Email)
+                                            ? "-"
+                                            : kullanici.Email)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (kullanici.Rol == "Admin")
+                                    {
+                                        <span class="role-badge admin-badge">Admin</span>
+                                    }
+                                    else if (kullanici.Rol == "Editor")
+                                    {
+                                        <span class="role-badge editor-badge">Editor</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="role-badge reader-badge">Okuyucu</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (kullanici.Kilitli)
+                                    {
+                                        <span class="status-badge passive-status">
+                                            <span></span> Pasif
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge active-status">
+                                            <span></span> Aktif
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center action-column">
+
+                                    @if (kullanici.Rol != "Admin")
+                                    {
+                                        <div class="action-buttons">
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Kullanici"
+                                               asp-action="RolDegistir"
+                                               asp-route-id="@kullanici.Id"
+                                               class="action-btn role-btn"
+                                               title="Rol Değiştir">
+                                                <i class="bi bi-arrow-left-right"></i>
+                                                Rol
+                                            </a>
+
+                                            <a asp-area="Admin"
+                                               asp-controller="Kullanici"
+                                               asp-action="SifreSifirla"
+                                               asp-route-id="@kullanici.Id"
+                                               class="action-btn password-btn"
+                                               title="Şifre Sıfırla">
+                                                <i class="bi bi-key-fill"></i>
+                                                Şifre
+                                            </a>
+
+                                            <form asp-area="Admin"
+                                                  asp-controller="Kullanici"
+                                                  asp-action="DurumDegistir"
+                                                  method="post"
+                                                  class="d-inline">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@kullanici.Id" />
+
+                                                @if (kullanici.Kilitli)
+                                                {
+                                                    <button type="submit"
+                                                            class="action-btn activate-btn"
+                                                            onclick="return confirm('Bu hesabı aktifleştirmek istiyor musunuz?');">
+                                                        <i class="bi bi-unlock-fill"></i>
+                                                        Aktifleştir
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            class="action-btn deactivate-btn"
+                                                            onclick="return confirm('Bu hesabı pasifleştirmek istiyor musunuz?');">
+                                                        <i class="bi bi-lock-fill"></i>
+                                                        Pasifleştir
+                                                    </button>
+                                                }
+
+                                            </form>
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="admin-info">
+                                            <i class="bi bi-shield-lock-fill"></i>
+                                            Yönetici hesabı
+                                        </span>
+                                    }
+
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="empty-row">
+                                <i class="bi bi-people"></i>
+                                <p>Henüz kayıtlı personel bulunmuyor.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+
+    .user-page {
+        padding-left: 25px;
+        padding-right: 25px;
+        color: #26372d;
+    }
+
+    /* BAŞLIK */
+
+    .user-hero {
+        background: linear-gradient(120deg, #173d2b, #285b40);
+        border-radius: 14px;
+        padding: 30px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        box-shadow: 0 5px 18px rgba(23,61,43,.12);
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #c6e1ce;
+        font-weight: 700;
+    }
+
+    .user-hero h2 {
+        font-size: 27px;
+        font-weight: 700;
+        margin: 8px 0;
+    }
+
+    .user-hero p {
+        margin: 0;
+        color: #dce9df;
+        font-size: 14px;
+    }
+
+    .btn-add-user {
+        background: #ffffff;
+        color: #173d2b !important;
+        padding: 13px 21px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        white-space: nowrap;
+        transition: .2s;
+        border: 1px solid white;
+    }
+
+        .btn-add-user:hover {
+            background: #e6f0e9;
+            transform: translateY(-2px);
+        }
+
+    /* İSTATİSTİKLER */
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e7eee9;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        height: 100%;
+        box-shadow: 0 3px 12px rgba(0,0,0,.035);
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .total-icon {
+        background: #e8f0eb;
+        color: #173d2b;
+    }
+
+    .active-icon {
+        background: #e5f5eb;
+        color: #198754;
+    }
+
+    .passive-icon {
+        background: #fceaea;
+        color: #dc3545;
+    }
+
+    .stat-card span {
+        font-size: 13px;
+        color: #78847d;
+    }
+
+    .stat-card h3 {
+        font-size: 25px;
+        font-weight: 700;
+        color: #173d2b;
+        margin: 3px 0 0;
+    }
+
+    /* TABLO KARTI */
+
+    .user-card {
+        background: white;
+        border-radius: 13px;
+        border: 1px solid #e8eee9;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    }
+
+    .user-card-header {
+        background: #173d2b;
+        color: white;
+        padding: 19px 23px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .user-card-header h5 {
+            margin: 0 0 5px;
+            font-weight: 700;
+        }
+
+        .user-card-header small {
+            color: #d3e4d8;
+        }
+
+    .user-count {
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 20px;
+        padding: 7px 13px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* TABLO */
+
+    .user-table {
+        min-width: 1050px;
+    }
+
+        .user-table thead th {
+            background: #edf3ef;
+            color: #173d2b;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 17px 15px;
+            border-bottom: 1px solid #dce7df;
+            white-space: nowrap;
+        }
+
+        .user-table tbody td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 13px;
+        }
+
+        .user-table tbody tr:hover {
+            background: #f8fbf9;
+        }
+
+    .user-name {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: #26372d;
+        white-space: nowrap;
+    }
+
+    .user-avatar {
+        width: 34px;
+        height: 34px;
+        background: #e8f0eb;
+        color: #173d2b;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+    }
+
+    .email-text {
+        color: #68766e;
+    }
+
+    /* ROL ROZETLERİ */
+
+    .role-badge,
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .admin-badge {
+        background: #fce8e8;
+        color: #b4232e;
+    }
+
+    .editor-badge {
+        background: #e6efff;
+        color: #2457a7;
+    }
+
+    .reader-badge {
+        background: #edf0f2;
+        color: #53616b;
+    }
+
+    .active-status {
+        background: #e6f5eb;
+        color: #198754;
+    }
+
+    .passive-status {
+        background: #fce9e9;
+        color: #c02c38;
+    }
+
+    .status-badge span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 7px;
+    }
+
+    /* İŞLEM BUTONLARI */
+
+    .action-column {
+        min-width: 390px;
+        white-space: nowrap;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .action-btn {
+        min-height: 34px;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.95);
+        }
+
+    .role-btn {
+        background: #e8f0eb;
+        color: #173d2b;
+    }
+
+    .password-btn {
+        background: #e8effb;
+        color: #2457a7;
+    }
+
+    .activate-btn {
+        background: #e3f4e9;
+        color: #198754;
+    }
+
+    .deactivate-btn {
+        background: #fbe9e9;
+        color: #c02c38;
+    }
+
+    .admin-info {
+        color: #78847d;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* BOŞ LİSTE */
+
+    .empty-row {
+        text-align: center;
+        padding: 45px !important;
+        color: #829087;
+    }
+
+        .empty-row i {
+            font-size: 35px;
+            color: #aab9ae;
+        }
+
+        .empty-row p {
+            margin: 10px 0 0;
+        }
+
+    .custom-alert {
+        border-radius: 9px;
+    }
+
+    /* MOBİL */
+
+    @@media (max-width: 768px) {
+
+        .user-page {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .user-hero {
+            padding: 22px;
+        }
+
+            .user-hero h2 {
+                font-size: 22px;
+            }
+
+        .btn-add-user {
+            width: 100%;
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .user-card-header {
+            padding: 16px;
+        }
+    }
+</style>

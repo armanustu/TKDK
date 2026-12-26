@@ -1,0 +1,297 @@
+﻿
+@model TKDK.Entity.Entities.SozlesmeDokumani
+
+@{
+    ViewData["Title"] = "Sözleşme Dokümanı Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px #00000012;
+        overflow: hidden;
+        width: calc(100% - 30px);
+    }
+
+    .form-header {
+        background: #1e3a5f;
+        color: #ffffff;
+        padding: 22px 30px;
+    }
+
+        .form-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            margin: 8px 0 0;
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+    .form-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+        min-width: 0;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #2563eb20;
+            outline: none;
+        }
+
+    textarea.form-control {
+        min-height: 180px;
+        resize: vertical;
+    }
+
+    .help-text {
+        display: block;
+        margin-top: 7px;
+        color: #6b7280;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .active-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+        margin-bottom: 25px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+    }
+
+        .active-box input {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .active-box label {
+            margin: 0;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+        }
+
+    .text-danger {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+    }
+
+    .validation-summary {
+        margin-bottom: 22px;
+        padding: 12px 16px;
+        border-radius: 7px;
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 22px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .form-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 11px 22px;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .btn-save {
+        background: #2563eb;
+        color: #ffffff;
+    }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+    .btn-cancel {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+        .btn-cancel:hover {
+            background: #d1d5db;
+            color: #111827;
+        }
+
+    @@media (max-width: 700px) {
+        .form-container {
+            margin: 20px auto;
+            width: calc(100% - 24px);
+        }
+
+        .form-header {
+            padding: 20px;
+        }
+
+            .form-header h2 {
+                font-size: 21px;
+            }
+
+        .form-body {
+            padding: 20px;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+
+        .form-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    @@media (max-width: 380px) {
+        .form-header h2 {
+            font-size: 19px;
+        }
+
+        .form-body {
+            padding: 15px;
+        }
+
+        .form-control {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h2>Yeni Sözleşme Dokümanı Ekle</h2>
+        <p>Sözleşme dokümanı bilgilerini doldurarak yeni bir kayıt oluşturabilirsiniz.</p>
+    </div>
+
+    <div class="form-body">
+
+        <form asp-area="Admin"
+              asp-controller="Basvuru"
+              asp-action="SozlesmeEkle"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Baslik">Doküman Başlığı</label>
+                <input asp-for="Baslik"
+                       class="form-control"
+                       placeholder="Doküman başlığını giriniz" />
+                <span asp-validation-for="Baslik" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Aciklama">Açıklama</label>
+                <textarea asp-for="Aciklama"
+                          class="form-control"
+                          placeholder="Doküman hakkında açıklama giriniz"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="pdfDosyasi">PDF Dosyası</label>
+                <input type="file"
+                       id="pdfDosyasi"
+                       name="pdfDosyasi"
+                       class="form-control"
+                       accept=".pdf,application/pdf"
+                       required />
+                <small class="help-text">
+                    Yalnızca PDF dosyası yükleyiniz. En fazla 10 MB.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sira">Sıra</label>
+                <input asp-for="Sira"
+                       type="number"
+                       min="0"
+                       class="form-control"
+                       placeholder="Gösterim sırasını giriniz" />
+                <span asp-validation-for="Sira" class="text-danger"></span>
+                <small class="help-text">
+                    Küçük sıra numaraları listede önce gösterilir.
+                </small>
+            </div>
+
+            <div class="active-box">
+                <input asp-for="Aktif" />
+                <label asp-for="Aktif">Aktif olarak yayımla</label>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="form-btn btn-save">
+                    Kaydet
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Basvuru"
+                   asp-action="SozlesmeIndex"
+                   class="form-btn btn-cancel">
+                    Listeye Dön
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

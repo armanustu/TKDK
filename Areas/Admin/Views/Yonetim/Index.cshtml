@@ -1,0 +1,281 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model List<TKDK.Entity.Entities.Yonetim>
+
+@{
+    ViewData["Title"] = "Yönetim";
+   // Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+    .btn-add {
+        background: #6d9224;
+        color: white;
+        padding: 10px 18px;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+        .btn-add:hover {
+            color: white;
+            background: #5c7d1d;
+        }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background: white;
+        border: 1px solid #ddd;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .admin-table th {
+            background: #f5f5f5;
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+    .yonetim-image {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 7px 12px;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 13px;
+        margin-right: 4px;
+    }
+
+    .btn-detail {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-update {
+        background: #f39c12;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        color: white;
+        opacity: .9;
+    }
+
+    .status-active {
+        color: #198754;
+        font-weight: 600;
+    }
+
+    .status-passive {
+        color: #dc3545;
+        font-weight: 600;
+    }
+
+    .delete-form {
+        display: inline;
+    }
+
+</style>
+
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <h2>Yönetim</h2>
+
+        <a asp-area="Admin"
+           asp-controller="Yonetim"
+           asp-action="Ekle"
+           class="btn-add">
+            + Yeni Yönetim Ekle
+        </a>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+
+                    <th>Id</th>
+
+                    <th>Fotoğraf</th>
+
+                    <th>Başlık</th>
+
+                    <th>Ad Soyad</th>
+
+                    <th>Unvan</th>
+
+                    <th>Durum</th>
+
+                    <th>İşlemler</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var yonetim in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @yonetim.Id
+                            </td>
+
+                            <td>
+
+                                @if (!string.IsNullOrEmpty(yonetim.ResimUrl))
+                                {
+                                    <img src="@yonetim.ResimUrl"
+                                         class="yonetim-image"
+                                         alt="@yonetim.AdSoyad">
+                                }
+                                else
+                                {
+                                    <span>Resim yok</span>
+                                }
+
+                            </td>
+
+                            <td>
+                                @yonetim.Baslik
+                            </td>
+
+                            <td>
+                                @yonetim.AdSoyad
+                            </td>
+
+                            <td>
+                                @yonetim.Unvan
+                            </td>
+
+                            <td>
+
+                                @if (yonetim.Aktif)
+                                {
+                                    <span class="status-active">
+                                        Aktif
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-passive">
+                                        Pasif
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a asp-area="Admin"
+                                   asp-controller="Yonetim"
+                                   asp-action="Detay"
+                                   asp-route-id="@yonetim.Id"
+                                   class="btn btn-detail">
+                                    Detay
+                                </a>
+
+                                <a asp-area="Admin"
+                                   asp-controller="Yonetim"
+                                   asp-action="Guncelle"
+                                   asp-route-id="@yonetim.Id"
+                                   class="btn btn-update">
+                                    Güncelle
+                                </a>
+
+                                <form asp-area="Admin"
+                                      asp-controller="Yonetim"
+                                      asp-action="Sil"
+                                      asp-route-id="@yonetim.Id"
+                                      method="post"
+                                      class="delete-form"
+                                      onsubmit="return confirm('Bu yönetim kaydını silmek istediğinize emin misiniz?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-delete">
+                                        Sil
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="7"
+                            style="text-align:center; padding:30px;">
+
+                            Henüz yönetim kaydı bulunmamaktadır.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

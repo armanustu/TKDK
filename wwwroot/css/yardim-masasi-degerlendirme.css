@@ -1,0 +1,456 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+
+/* =========================
+   ANA KUTU
+   ========================= */
+
+.anket-container {
+    width: 900px;
+    max-width: calc(100% - 30px);
+    margin: 70px auto 40px;
+    border: 1px solid #32c0ca;
+    background: #fff;
+}
+
+
+/* =========================
+   BAŞLIK
+   ========================= */
+
+.anket-baslik {
+    width: 100%;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #32c0ca;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 15px;
+}
+
+
+/* =========================
+   AÇIKLAMA
+   ========================= */
+
+.anket-aciklama {
+    width: 100%;
+    text-align: center;
+    padding: 20px 25px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   FORM
+   ========================= */
+
+form {
+    width: 100%;
+    padding: 5px 25px 30px;
+}
+
+
+/* =========================
+   SORULAR
+   ========================= */
+
+.soru {
+    margin-bottom: 20px;
+}
+
+    .soru > label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+
+/* =========================
+   RADIO
+   ========================= */
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+    .radio-group label {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+    }
+
+    .radio-group input {
+        width: 16px;
+        height: 16px;
+        margin: 0 6px 0 0;
+    }
+
+
+/* =========================
+   SELECT
+   ========================= */
+
+.soru select {
+    width: 100%;
+    height: 38px;
+    padding: 5px 10px;
+    border: 1px solid #9aafd0;
+    background: #fff;
+    font-size: 14px;
+}
+
+
+/* =========================
+   TEXTAREA
+   ========================= */
+
+.soru textarea {
+    display: block;
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    border: 1px solid #9aafd0;
+    outline: none;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+    .soru textarea:focus,
+    .soru select:focus {
+        border-color: #32c0ca;
+    }
+
+
+/* =========================
+   CAPTCHA
+   ========================= */
+
+.guvenlik {
+    margin-top: 25px;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.captcha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+
+/* CAPTCHA RESİM */
+
+.captcha-resim {
+    width: 120px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5f8;
+    color: #5da4b7;
+    font-size: 24px;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 4px;
+}
+
+
+/* YENİLE */
+
+.captcha button {
+    width: 75px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: #2d8fbd;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .captcha button:hover {
+        background: #247da5;
+    }
+
+
+/* =========================
+   CAPTCHA INPUT
+   ========================= */
+
+.captcha-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+    .captcha-input label {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .captcha-input input {
+        width: 220px;
+        height: 38px;
+        padding: 5px 10px;
+        border: 1px solid #9aafd0;
+        outline: none;
+        font-size: 14px;
+    }
+
+        .captcha-input input:focus {
+            border-color: #32c0ca;
+        }
+
+
+/* =========================
+   KAYDET
+   ========================= */
+
+.kaydet-alani {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e3e3e3;
+    text-align: center;
+}
+
+.kaydet {
+    width: 500px;
+    max-width: 80%;
+    height: 42px;
+    border: none;
+    background: #32c0ca;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .kaydet:hover {
+        background: #27adb7;
+    }
+
+
+/* ==========================
+   TABLET
+   ========================== */
+
+@media (max-width: 768px) {
+
+    .anket-container {
+        width: calc(100% - 20px);
+        margin-top: 40px;
+    }
+
+    .anket-baslik {
+        min-height: 48px;
+        font-size: 18px;
+    }
+
+    .anket-aciklama {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    form {
+        padding: 5px 15px 20px;
+    }
+
+    .soru > label {
+        font-size: 13px;
+    }
+
+    .radio-group {
+        gap: 15px;
+    }
+
+        .radio-group label {
+            font-size: 13px;
+        }
+
+        .radio-group input {
+            width: 15px;
+            height: 15px;
+        }
+
+    .soru select {
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .soru textarea {
+        min-height: 120px;
+        font-size: 13px;
+    }
+
+    .captcha-resim {
+        width: 110px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .captcha button {
+        width: 70px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+    .captcha-input label {
+        font-size: 13px;
+    }
+
+    .captcha-input input {
+        width: 180px;
+        height: 36px;
+    }
+
+    .kaydet {
+        width: 70%;
+        height: 38px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================
+   TELEFON
+   ========================== */
+
+@media (max-width: 480px) {
+
+    .anket-container {
+        width: calc(100% - 10px);
+        margin: 20px auto;
+    }
+
+    .anket-baslik {
+        height: auto;
+        min-height: 45px;
+        line-height: 1.4;
+        padding: 10px;
+        font-size: 15px;
+    }
+
+    .anket-aciklama {
+        padding: 15px 10px;
+        font-size: 12px;
+    }
+
+    form {
+        padding: 5px 10px 15px;
+    }
+
+    .soru {
+        margin-bottom: 18px;
+    }
+
+        .soru > label {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+    .radio-group {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+        .radio-group label {
+            font-size: 12px;
+        }
+
+        .radio-group input {
+            width: 15px;
+            height: 15px;
+        }
+
+    .soru select {
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .soru textarea {
+        min-height: 130px;
+        font-size: 12px;
+    }
+
+
+    /* CAPTCHA */
+
+    .captcha {
+        gap: 15px;
+    }
+
+    .captcha-resim {
+        width: 110px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .captcha button {
+        width: 70px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+
+    /* GÜVENLİK KODU */
+
+    .captcha-input {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+        .captcha-input label {
+            font-size: 12px;
+        }
+
+        .captcha-input input {
+            width: 180px;
+            height: 36px;
+        }
+
+
+    /* KAYDET */
+
+    .kaydet-alani {
+        margin-top: 20px;
+        padding-top: 15px;
+    }
+
+    .kaydet {
+        width: 100%;
+        max-width: 100%;
+        height: 40px;
+        font-size: 13px;
+    }
+}

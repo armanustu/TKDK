@@ -1,0 +1,30 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>TarimBalikcilikUrunleriSil</title>
+</head>
+<body>
+    <form asp-area="Admin"
+          asp-controller="Destekler"
+          asp-action="TarimBalikcilikUrunleriSil"
+          method="post">
+
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <button type="submit" class="btn delete">Evet, Sil</button>
+
+        <a asp-area="Admin"
+           asp-controller="TarimBalikcilikUrunleri"
+           asp-action="Index"
+           class="btn back">Vazgeç</a>
+    </form>
+</body>
+</html>

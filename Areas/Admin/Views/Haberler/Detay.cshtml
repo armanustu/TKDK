@@ -1,0 +1,277 @@
+﻿```cshtml
+@model TKDK.Entity.Entities.Haber
+
+@{
+    ViewData["Title"] = "Haber Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 28px;
+        }
+
+    .detail-card {
+        overflow: hidden;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    }
+
+    .detail-card-header {
+        padding: 18px 22px;
+        background: #1e3a5f;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .detail-card-body {
+        padding: 25px;
+    }
+
+    .detail-row {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 20px;
+        padding: 16px 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+    .detail-label {
+        color: #1e3a5f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .detail-value {
+        color: #374151;
+        font-size: 14px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .detail-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-passive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 38px;
+        min-width: 90px;
+        padding: 9px 15px;
+        border-radius: 6px;
+        border: none;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    .btn-back {
+        background: #64748b;
+        color: white;
+    }
+
+        .btn-back:hover {
+            background: #475569;
+            color: white;
+        }
+
+    .btn-update {
+        background: #f59e0b;
+        color: white;
+    }
+
+        .btn-update:hover {
+            background: #d97706;
+            color: white;
+        }
+
+    .detail-actions {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .empty-message {
+        padding: 35px;
+        text-align: center;
+        color: #6b7280;
+    }
+
+    @@media (max-width: 768px) {
+        .page-container {
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .page-header h1 {
+            font-size: 23px;
+        }
+
+        .detail-card-body {
+            padding: 16px;
+        }
+
+        .detail-row {
+            grid-template-columns: 1fr;
+            gap: 7px;
+        }
+
+        .detail-actions {
+            flex-direction: column;
+        }
+
+            .detail-actions .btn {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Haber Detayı</h1>
+
+        <a asp-area="Admin"
+           asp-controller="Haberler"
+           asp-action="Index"
+           class="btn btn-back">
+            Listeye Dön
+        </a>
+    </div>
+
+    @if (Model == null)
+    {
+        <div class="detail-card">
+            <div class="empty-message">
+                <h3>Haber bulunamadı.</h3>
+                <p>İstenen haber kaydı mevcut değil.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="detail-card">
+
+            <div class="detail-card-header">
+                Haber Bilgileri
+            </div>
+
+            <div class="detail-card-body">
+
+                <div class="detail-row">
+                    <div class="detail-label">Haber ID</div>
+                    <div class="detail-value">@Model.Id</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Haber Başlığı</div>
+                    <div class="detail-value detail-title">@Model.Baslik</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Haber Tarihi</div>
+                    <div class="detail-value">
+                        @Model.Tarih.ToString("dd.MM.yyyy")
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Yayın Durumu</div>
+                    <div class="detail-value">
+                        @if (Model.Aktif)
+                        {
+                            <span class="status status-active">Yayında</span>
+                        }
+                        else
+                        {
+                            <span class="status status-passive">Pasif</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Haber İçeriği</div>
+                    <div class="detail-value">@Model.Icerik</div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ResimYolu))
+                {
+                    <div class="detail-row">
+                        <div class="detail-label">Resim Yolu</div>
+                        <div class="detail-value">@Model.ResimYolu</div>
+                    </div>
+                }
+
+                <div class="detail-actions">
+                    <a asp-area="Admin"
+                       asp-controller="Haberler"
+                       asp-action="Guncelle"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-update">
+                        Haberi Güncelle
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Haberler"
+                       asp-action="Index"
+                       class="btn btn-back">
+                        Listeye Dön
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,182 @@
+﻿
+@model List<TKDK.Entity.Entities.CagriRehberi>
+
+@{
+    ViewData["Title"] = "CagriRehberleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .rehber-belgeleri {
+        max-width: 1150px;
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+        .rehber-belgeleri > h2 {
+            color: #174d35;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+    .rehber-aciklama {
+        color: #667085;
+        margin-bottom: 25px;
+        line-height: 1.7;
+    }
+
+    .rehber-belge {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 22px;
+        margin-bottom: 15px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        box-shadow: 0 4px 14px #00000008;
+    }
+
+    .rehber-belge-ikon {
+        min-width: 55px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fce8e6;
+        color: #b42318;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    .rehber-belge-bilgi {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .rehber-belge-bilgi h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            color: #24352c;
+        }
+
+        .rehber-belge-bilgi p {
+            margin: 0 0 8px;
+            color: #667085;
+        }
+
+        .rehber-belge-bilgi small {
+            color: #7b8490;
+        }
+
+    .rehber-indir {
+        display: inline-block;
+        padding: 11px 16px;
+        background: #176b45;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+        .rehber-indir:hover {
+            background: #105437;
+            color: white;
+        }
+
+    .rehber-dosya-yok {
+        color: #777;
+        font-size: 13px;
+    }
+
+    .rehber-bos {
+        padding: 25px;
+        background: #f7f9f8;
+        border-radius: 8px;
+        color: #667085;
+    }
+
+    @@media (max-width: 700px) {
+        .rehber-belge {
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .rehber-belge-bilgi {
+            flex-basis: calc(100% - 75px);
+        }
+
+        .rehber-belge-islem {
+            width: 100%;
+        }
+
+        .rehber-indir {
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+<section class="rehber-belgeleri">
+    <h2>Güncel Başvuru Rehberleri</h2>
+
+    <p class="rehber-aciklama">
+        Başvuru süreçlerinde kullanılacak güncel rehberleri
+        ve ilgili dokümanları buradan inceleyebilirsiniz.
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="rehber-belge-listesi">
+            @foreach (var rehber in Model)
+            {
+                <article class="rehber-belge">
+                    <div class="rehber-belge-ikon">
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="rehber-belge-bilgi">
+                        <h3>@rehber.Baslik</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(rehber.Aciklama))
+                        {
+                            <p>@rehber.Aciklama</p>
+                        }
+
+                        <small>
+                            Yayın tarihi:
+                            @rehber.YayinTarihi.ToString("dd.MM.yyyy")
+                        </small>
+                    </div>
+
+                    <div class="rehber-belge-islem">
+                        @if (!string.IsNullOrWhiteSpace(rehber.DosyaUrl))
+                        {
+                            <a href="@Url.Content(rehber.DosyaUrl)"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="rehber-indir">
+                                Rehberi Görüntüle
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="rehber-dosya-yok">
+                                Dosya henüz eklenmedi
+                            </span>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="rehber-bos">
+            Henüz yayınlanmış başvuru rehberi bulunmuyor.
+        </div>
+    }
+</section>
+
+
+

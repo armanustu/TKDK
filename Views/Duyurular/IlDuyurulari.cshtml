@@ -1,0 +1,48 @@
+﻿@model List<TKDK.Entity.Entities.Duyuru>
+
+@{
+    ViewData["Title"] = "İl Koordinatörlükleri Duyuruları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="inner-hero"
+         style="background-image:linear-gradient(#0005,#0005),url('/assets/contracts.jpg')">
+    <div>
+        <span>İl Koordinatörlükleri Duyuruları</span>
+        <h1>Koordinatörlük Duyuruları</h1>
+    </div>
+</section>
+
+<main class="page-main">
+
+    <h1 class="page-title">İl Koordinatörlükleri Duyuruları</h1>
+
+    <div class="title-line"></div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var duyuru in Model)
+        {
+            <div class="notice-row">
+
+                <div class="datebox">
+                    <b>@duyuru.Tarih.ToString("dd")</b>
+                    <span>@duyuru.Tarih.ToString("MM.yyyy")</span>
+                </div>
+
+                <div class="notice-content">
+                    <h3>@duyuru.Baslik</h3>
+                    <p>@duyuru.Ozet</p>
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="notice-empty">
+            <p>Şu anda il koordinatörlüklerine ait duyuru bulunmamaktadır.</p>
+        </div>
+    }
+
+</main>

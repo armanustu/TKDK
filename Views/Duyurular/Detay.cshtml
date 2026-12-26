@@ -1,0 +1,64 @@
+﻿@model TKDK.Entity.Entities.Duyuru
+@{
+    ViewData["Title"] = "Detay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/style.css" />
+<link rel="stylesheet" href="~/css/kurumsal.css" />
+<link rel="stylesheet" href="~/css/duyuru-detay.css" />
+
+<div class="duyuru-detay-container">
+
+    <!-- ÜST BİLGİ -->
+    <div class="duyuru-meta">
+
+        <div class="duyuru-tarih">
+            <span>📅</span>
+            @Model.Tarih
+        </div>
+
+        <div class="duyuru-saat">
+            <span>🕐</span>
+            @Model.Saat
+        </div>
+
+        <div class="duyuru-goruntulenme">
+            <span>◉</span>
+            @Model.Goruntulenme
+        </div>
+
+    </div>
+
+
+    <!-- BAŞLIK -->
+    <h1 class="duyuru-baslik">
+        @Model.Baslik
+    </h1>
+
+
+    <!-- MESAJ -->
+    <div class="duyuru-icerik">
+
+        @Html.Raw(Model.Icerik)
+
+    </div>
+
+
+    <!-- PAYLAŞ -->
+    <div class="duyuru-paylas">
+
+        <span>Paylaş:</span>
+
+        <a href="#" class="paylas-facebook">
+            f
+        </a>
+
+        <a href="#" class="paylas-twitter">
+            t
+        </a>
+
+    </div>
+
+</div>
+

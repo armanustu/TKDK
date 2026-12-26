@@ -1,0 +1,222 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model TKDK.Entity.Entities.Yonetim
+
+@{
+    ViewData["Title"] = "Ekle";
+    
+}
+
+<style>
+
+    .form-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border: 1px solid #ddd;
+    }
+
+        .form-container h2 {
+            margin-bottom: 25px;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    textarea.form-control {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .btn-save {
+        background: #6d9224;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-back {
+        display: inline-block;
+        background: #777;
+        color: white;
+        padding: 10px 22px;
+        border-radius: 4px;
+        text-decoration: none;
+        margin-left: 5px;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 13px;
+    }
+
+</style>
+
+
+<div class="form-container">
+
+    <h2>Yönetim Ekle</h2>
+
+    <form asp-area="Admin"
+          asp-controller="Yonetim"
+          asp-action="Ekle"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+
+        <div class="form-group">
+
+            <label asp-for="Baslik">
+                Başlık
+            </label>
+
+            <input asp-for="Baslik"
+                   class="form-control" />
+
+            <span asp-validation-for="Baslik"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label asp-for="AdSoyad">
+                Ad Soyad
+            </label>
+
+            <input asp-for="AdSoyad"
+                   class="form-control" />
+
+            <span asp-validation-for="AdSoyad"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label asp-for="Unvan">
+                Unvan
+            </label>
+
+            <input asp-for="Unvan"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label asp-for="Aciklama">
+                Açıklama
+            </label>
+
+            <textarea asp-for="Aciklama"
+                      class="form-control">
+            </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label asp-for="Aciklama2">
+                Açıklama 2
+            </label>
+
+            <textarea asp-for="Aciklama2"
+                      class="form-control">
+            </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label asp-for="GorevYetkiSorumluluklar">
+                Görev Yetki ve Sorumluluklar
+            </label>
+
+            <textarea asp-for="GorevYetkiSorumluluklar"
+                      class="form-control">
+            </textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Resim
+            </label>
+
+            <input type="file"
+                   name="resim"
+                   class="form-control"
+                   accept="image/*" />
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+
+                <input asp-for="Aktif" />
+
+                Aktif
+
+            </label>
+
+        </div>
+
+
+        <button type="submit"
+                class="btn-save">
+            Kaydet
+        </button>
+
+
+        <a asp-area="Admin"
+           asp-controller="Yonetim"
+           asp-action="Index"
+           class="btn-back">
+            Listeye Dön
+        </a>
+
+    </form>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

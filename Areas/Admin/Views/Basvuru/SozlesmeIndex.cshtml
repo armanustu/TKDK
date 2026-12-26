@@ -1,0 +1,707 @@
+﻿@model List<TKDK.Entity.Entities.SozlesmeDokumani>
+
+@{
+    ViewData["Title"] = "Sözleşme Dokümanları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Sayfa genel ayarları */
+    .sozlesme-index-page {
+        width: 100%;
+        max-width: 1500px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263238;
+        min-width: 0;
+    }
+
+        .sozlesme-index-page *,
+        .sozlesme-index-page *::before,
+        .sozlesme-index-page *::after {
+            box-sizing: border-box;
+        }
+
+        /* Başlık */
+        .sozlesme-index-page .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+            .sozlesme-index-page .page-header h2 {
+                margin: 0;
+                color: #1e3a5f;
+                font-size: 30px;
+                font-weight: 800;
+            }
+
+            .sozlesme-index-page .page-header p {
+                margin: 10px 0 0;
+                color: #64748b;
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+        /* Butonlar */
+        .sozlesme-index-page .btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: background .2s ease;
+        }
+
+            .sozlesme-index-page .btn-add:hover {
+                background: #1d4ed8;
+                color: #fff;
+            }
+
+        .sozlesme-index-page .alert {
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Masaüstü tablo */
+        .sozlesme-index-page .table-container {
+            width: 100%;
+            min-width: 0;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+        }
+
+        .sozlesme-index-page table {
+            width: 100%;
+            margin: 0;
+            border-collapse: collapse;
+            background: #fff;
+            table-layout: auto;
+        }
+
+        .sozlesme-index-page thead {
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+        .sozlesme-index-page th {
+            padding: 16px 12px;
+            background: #1e3a5f;
+            color: #fff;
+            border: 1px solid #334e70;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .sozlesme-index-page td {
+            padding: 15px 12px;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: 14px;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .sozlesme-index-page tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .sozlesme-index-page .text-center {
+            text-align: center;
+        }
+
+        .sozlesme-index-page .document-title {
+            min-width: 160px;
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+
+        .sozlesme-index-page .description {
+            min-width: 150px;
+            max-width: 300px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .sozlesme-index-page .date-column {
+            white-space: nowrap;
+        }
+
+        /* Durum */
+        .sozlesme-index-page .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .sozlesme-index-page .status-active {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .sozlesme-index-page .status-passive {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        /* Büyük işlem butonları */
+        .sozlesme-index-page .action-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .sozlesme-index-page .btn-action {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 85px;
+            min-height: 42px;
+            padding: 10px 13px;
+            border: none;
+            border-radius: 7px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .sozlesme-index-page .btn-detail {
+            background: #64748b;
+        }
+
+            .sozlesme-index-page .btn-detail:hover {
+                background: #475569;
+                color: #fff;
+            }
+
+        .sozlesme-index-page .btn-update {
+            background: #f59e0b;
+            color: #fff;
+        }
+
+            .sozlesme-index-page .btn-update:hover {
+                background: #d97706;
+                color: #fff;
+            }
+
+        .sozlesme-index-page .btn-delete {
+            background: #dc2626;
+            color: #fff;
+        }
+
+            .sozlesme-index-page .btn-delete:hover {
+                background: #b91c1c;
+                color: #fff;
+            }
+
+        /* PDF */
+        .sozlesme-index-page .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 13px;
+            border: 2px solid #dc2626;
+            border-radius: 7px;
+            color: #dc2626;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+            .sozlesme-index-page .btn-pdf:hover {
+                background: #dc2626;
+                color: #fff;
+            }
+
+        /* Boş liste */
+        .sozlesme-index-page .empty-message {
+            padding: 40px 20px;
+            text-align: center;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* Panele dönüş */
+        .sozlesme-index-page .btn-panel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            margin-top: 24px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: #64748b;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .sozlesme-index-page .btn-panel:hover {
+                background: #475569;
+                color: #fff;
+            }
+
+    /* Tablet */
+    @@media (max-width: 992px) {
+        .sozlesme-index-page {
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+            .sozlesme-index-page .page-header h2 {
+                font-size: 26px;
+            }
+            /* Mobilde kart görünümüne geçmeden önce tabloyu sıkıştır */
+            .sozlesme-index-page th,
+            .sozlesme-index-page td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .sozlesme-index-page .btn-action {
+                min-width: 72px;
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+    }
+
+    /* Telefon: tablo yerine kart görünümü */
+    @@media (max-width: 768px) {
+        .sozlesme-index-page {
+            width: 100%;
+            max-width: 100%;
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+            .sozlesme-index-page .page-header {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+                .sozlesme-index-page .page-header h2 {
+                    font-size: 23px;
+                    line-height: 1.35;
+                    overflow-wrap: anywhere;
+                }
+
+                .sozlesme-index-page .page-header p {
+                    font-size: 14px;
+                }
+
+            .sozlesme-index-page .btn-add {
+                width: 100%;
+                min-height: 46px;
+                white-space: normal;
+            }
+
+            .sozlesme-index-page .table-container {
+                background: transparent;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            /* Başlık satırını gizle */
+            .sozlesme-index-page table,
+            .sozlesme-index-page tbody {
+                display: block;
+                width: 100%;
+            }
+
+            .sozlesme-index-page thead {
+                display: none;
+            }
+
+            .sozlesme-index-page tbody tr {
+                display: block;
+                width: 100%;
+                margin-bottom: 18px;
+                padding: 10px 14px;
+                background: #fff;
+                border: 1px solid #e5e7eb;
+                border-radius: 10px;
+                box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+            }
+
+                .sozlesme-index-page tbody tr:hover {
+                    background: #fff;
+                }
+
+            .sozlesme-index-page tbody td {
+                display: grid;
+                grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
+                align-items: start;
+                gap: 10px;
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+                padding: 12px 0;
+                border: none;
+                border-bottom: 1px solid #e5e7eb;
+                font-size: 14px;
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+
+                .sozlesme-index-page tbody td:last-child {
+                    border-bottom: none;
+                }
+                /* Sütun başlıklarını kartta göster */
+                .sozlesme-index-page tbody td:nth-child(1)::before {
+                    content: "ID";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(2)::before {
+                    content: "Sıra";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(3)::before {
+                    content: "Doküman Başlığı";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(4)::before {
+                    content: "Açıklama";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(5)::before {
+                    content: "Yayın Tarihi";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(6)::before {
+                    content: "Durum";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(7)::before {
+                    content: "PDF";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+                .sozlesme-index-page tbody td:nth-child(8)::before {
+                    content: "İşlemler";
+                    font-weight: 700;
+                    color: #1e3a5f;
+                }
+
+            .sozlesme-index-page .document-title,
+            .sozlesme-index-page .description {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .sozlesme-index-page .action-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 8px;
+                min-width: 0;
+                width: 100%;
+            }
+
+            .sozlesme-index-page .btn-action {
+                flex: 1 1 85px;
+                min-width: 0;
+                min-height: 42px;
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .sozlesme-index-page .btn-pdf {
+                min-height: 40px;
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+            /* Boş liste satırı */
+            .sozlesme-index-page tbody td.empty-message {
+                display: block;
+                padding: 25px 10px;
+                text-align: center;
+            }
+
+                .sozlesme-index-page tbody td.empty-message::before {
+                    content: none;
+                }
+
+            .sozlesme-index-page .btn-panel {
+                width: 100%;
+            }
+    }
+
+    @@media (max-width: 380px) {
+        .sozlesme-index-page {
+            padding: 0 8px;
+        }
+
+            .sozlesme-index-page .page-header h2 {
+                font-size: 21px;
+            }
+
+            .sozlesme-index-page tbody tr {
+                padding: 8px 10px;
+            }
+
+            .sozlesme-index-page tbody td {
+                grid-template-columns: minmax(85px, 35%) minmax(0, 1fr);
+                gap: 7px;
+                font-size: 13px;
+            }
+
+            .sozlesme-index-page .btn-action {
+                flex-basis: 75px;
+                font-size: 12px;
+            }
+        /* Yatay taşmayı engelle */
+        .sozlesme-index-page {
+            width: 100%;
+            max-width: 1500px;
+            min-width: 0;
+            overflow-x: clip;
+        }
+
+            .sozlesme-index-page .page-header,
+            .sozlesme-index-page .table-container,
+            .sozlesme-index-page .btn-panel {
+                max-width: 100%;
+                min-width: 0;
+            }
+
+        @@media (max-width: 768px) {
+            html,
+            body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .sozlesme-index-page {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 10px;
+                padding-right: 10px;
+                overflow-x: clip;
+            }
+
+                .sozlesme-index-page .table-container {
+                    width: 100%;
+                    overflow-x: clip;
+                }
+
+                .sozlesme-index-page table {
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                .sozlesme-index-page img,
+                .sozlesme-index-page input,
+                .sozlesme-index-page select,
+                .sozlesme-index-page textarea {
+                    max-width: 100%;
+                }
+        }
+    }
+</style>
+
+<main class="sozlesme-index-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Sözleşme Dokümanları</h2>
+            <p>
+                Sözleşme dokümanlarını görüntüleyebilir,
+                güncelleyebilir veya silebilirsiniz.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Basvuru"
+           asp-action="SozlesmeEkle"
+           class="btn-add">
+            + Yeni Doküman Ekle
+        </a>
+    </div>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Hata"]
+        </div>
+    }
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sıra</th>
+                    <th>Doküman Başlığı</th>
+                    <th>Açıklama</th>
+                    <th>Yayın Tarihi</th>
+                    <th>Durum</th>
+                    <th>PDF</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">@item.Id</td>
+
+                            <td class="text-center">@item.Sira</td>
+
+                            <td class="document-title">
+                                @item.Baslik
+                            </td>
+
+                            <td class="description">
+                                @(string.IsNullOrWhiteSpace(item.Aciklama)
+                                    ? "-"
+                                    : item.Aciklama)
+                            </td>
+
+                            <td class="date-column">
+                                @item.YayinTarihi.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                @if (item.Aktif)
+                                {
+                                    <span class="status status-active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="status status-passive">Pasif</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.DosyaUrl))
+                                {
+                                    <a href="@item.DosyaUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn-pdf">
+                                        PDF Aç
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span style="color:#64748b;">Dosya yok</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-area="Admin"
+                                       asp-controller="Basvuru"
+                                       asp-action="SozlesmeDetay"
+                                       asp-route-id="@item.Id"
+                                       class="btn-action btn-detail">
+                                        Detay
+                                    </a>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Basvuru"
+                                       asp-action="SozlesmeGuncelle"
+                                       asp-route-id="@item.Id"
+                                       class="btn-action btn-update">
+                                        Güncelle
+                                    </a>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Basvuru"
+                                       asp-action="SozlesmeSil"
+                                       asp-route-id="@item.Id"
+                                       class="btn-action btn-delete">
+                                        Sil
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            Henüz sözleşme dokümanı eklenmemiş.
+                            <br />
+                            <a asp-area="Admin"
+                               asp-controller="Basvuru"
+                               asp-action="SozlesmeEkle"
+                               class="btn-add"
+                               style="margin-top:15px;">
+                                + İlk Dokümanı Ekle
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Basvuru"
+       asp-action="Index"
+       class="btn-panel">
+        ← Panele Dön
+    </a>
+
+</main>

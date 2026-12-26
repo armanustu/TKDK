@@ -1,0 +1,195 @@
+﻿@model TKDK.Entity.Entities.Duyuru
+
+@{
+    ViewData["Title"] = "İl Duyurusu Detay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .detail-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.08);
+        overflow: hidden;
+    }
+
+    .detail-header {
+        padding: 22px 30px;
+        background: #1e3a5f;
+        color: white;
+    }
+
+        .detail-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .detail-header p {
+            margin: 8px 0 0;
+            color: #dbeafe;
+        }
+
+    .detail-body {
+        padding: 30px;
+    }
+
+    .detail-row {
+        padding: 16px 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .detail-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+
+    .detail-value {
+        color: #374151;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-passive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .detail-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .detail-btn {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .btn-back {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    .btn-update {
+        background: #f59e0b;
+        color: white;
+    }
+
+    @@media (max-width: 700px) {
+        .detail-container {
+            margin: 20px 12px;
+        }
+
+        .detail-body {
+            padding: 20px;
+        }
+
+        .detail-buttons {
+            flex-direction: column;
+        }
+
+        .detail-btn {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-header">
+        <h1>İl Duyurusu Detayı</h1>
+        <p>Duyurunun kayıtlı bilgileri</p>
+    </div>
+
+    <div class="detail-body">
+
+        <div class="detail-row">
+            <span class="detail-label">Duyuru ID</span>
+            <div class="detail-value">@Model.Id</div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Başlık</span>
+            <div class="detail-value">@Model.Baslik</div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Özet</span>
+            <div class="detail-value">@Model.Ozet</div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">İçerik</span>
+            <div class="detail-value">@Model.Icerik</div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Tarih</span>
+            <div class="detail-value">
+                @Model.Tarih.ToString("dd.MM.yyyy")
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Saat</span>
+            <div class="detail-value">@Model.Saat</div>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Durum</span>
+            <div class="detail-value">
+                @if (Model.Aktif)
+                {
+                    <span class="status status-active">Aktif</span>
+                }
+                else
+                {
+                    <span class="status status-passive">Pasif</span>
+                }
+            </div>
+        </div>
+
+        <div class="detail-buttons">
+
+            <a asp-area="Admin"
+               asp-controller="Duyurular"
+               asp-action="IlDuyuruIndex"
+               class="detail-btn btn-back">
+                Listeye Dön
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Duyurular"
+               asp-action="IlDuyuruGuncelle"
+               asp-route-id="@Model.Id"
+               class="detail-btn btn-update">
+                Güncelle
+            </a>
+
+        </div>
+
+    </div>
+</div>

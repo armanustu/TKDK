@@ -1,0 +1,57 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yardım Masası Soru ve Şikayet Takip</title>
+
+    <link rel="stylesheet" href="~/css/yardim-masasi-takip.css" />
+</head>
+
+<body>
+
+    <div class="yardim-container">
+
+        <div class="yardim-header">
+            <h1>YARDIM MASASI SORU VE ŞİKAYET TAKİP EKRANI</h1>
+        </div>
+
+        <div class="yardim-content">
+
+            <div class="form-area">
+
+                <label for="referansNo">
+                    Referans No
+                </label>
+
+                <div class="search-row">
+
+                    <input type="text"
+                           id="referansNo"
+                           name="referansNo" />
+
+                    <button type="button">
+                        Sorgula
+                    </button>
+
+                </div>
+
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="home-button">
+                Ana Sayfa Dön
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
